@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATH 184 Exam 3 初学者精讲：二项式定理与生成函数 OGF / 卡特兰数 / EGF (Ch 4, 8)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                tags: 'ams'
+            },
+            options: {
+                renderActions: { addMenu: [] }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root, html[data-theme="dark"] {
+            --bg-page: #0b0f19;
+            --bg-card: #111827;
+            --bg-card-subtle: #162032;
+            --bg-card-hover: #1e293b;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-heading: #f8fafc;
+            --primary: #8b5cf6;
+            --primary-light: #a78bfa;
+            --primary-dark: #6d28d9;
+            --accent-purple: #c084fc;
+            --accent-emerald: #34d399;
+            --accent-amber: #fbbf24;
+            --accent-rose: #f87171;
+            --accent-cyan: #38bdf8;
+            --border-light: #1e293b;
+            --border-highlight: #334155;
+            --code-bg: #1e293b;
+
+            --callout-def-bg: rgba(30, 58, 138, 0.22);
+            --callout-def-border: rgba(59, 130, 246, 0.38);
+            --callout-def-title: #93c5fd;
+
+            --callout-thm-bg: rgba(88, 28, 135, 0.22);
+            --callout-thm-border: rgba(168, 85, 247, 0.38);
+            --callout-thm-title: #d8b4fe;
+
+            --callout-proof-bg: rgba(6, 78, 59, 0.22);
+            --callout-proof-border: rgba(16, 185, 129, 0.38);
+            --callout-proof-title: #6ee7b7;
+
+            --callout-example-bg: rgba(120, 53, 15, 0.22);
+            --callout-example-border: rgba(245, 158, 11, 0.38);
+            --callout-example-title: #fcd34d;
+
+            --callout-tip-bg: rgba(8, 81, 98, 0.22);
+            --callout-tip-border: rgba(6, 182, 212, 0.38);
+            --callout-tip-title: #67e8f9;
+
+            --callout-warn-bg: rgba(127, 29, 29, 0.22);
+            --callout-warn-border: rgba(248, 113, 113, 0.42);
+            --callout-warn-title: #fca5a5;
+
+            --table-header-bg: #162032;
+            --table-row-hover: #1e293b;
+            --table-border: #1e293b;
+
+            --pill-bg: rgba(245, 158, 11, 0.14);
+            --pill-text: #fcd34d;
+            --pill-border: rgba(245, 158, 11, 0.35);
+
+            --hero-bg: linear-gradient(135deg, #030712 0%, #4c1d95 45%, #78350f 100%);
+            --hero-border: rgba(255, 255, 255, 0.08);
+            --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+            --grid-cell-bg: #1e293b;
+            --grid-cell-stroke: #475569;
+        }
+
+        html[data-theme="light"] {
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-card-subtle: #f8fafc;
+            --bg-card-hover: #f1f5f9;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --text-heading: #0f172a;
+            --primary: #6d28d9;
+            --primary-light: #8b5cf6;
+            --primary-dark: #4c1d95;
+            --accent-purple: #7c3aed;
+            --accent-emerald: #059669;
+            --accent-amber: #d97706;
+            --accent-rose: #e11d48;
+            --accent-cyan: #0284c7;
+            --border-light: #e2e8f0;
+            --border-highlight: #cbd5e1;
+            --code-bg: #f1f5f9;
+
+            --callout-def-bg: #f0f7ff;
+            --callout-def-border: #bfdbfe;
+            --callout-def-title: #1e40af;
+
+            --callout-thm-bg: #faf5ff;
+            --callout-thm-border: #e9d5ff;
+            --callout-thm-title: #6b21a8;
+
+            --callout-proof-bg: #f0fdf4;
+            --callout-proof-border: #bbf7d0;
+            --callout-proof-title: #166534;
+
+            --callout-example-bg: #fffbeb;
+            --callout-example-border: #fde68a;
+            --callout-example-title: #92400e;
+
+            --callout-tip-bg: #ecfeff;
+            --callout-tip-border: #a5f3fc;
+            --callout-tip-title: #0e7490;
+
+            --callout-warn-bg: #fef2f2;
+            --callout-warn-border: #fecaca;
+            --callout-warn-title: #991b1b;
+
+            --table-header-bg: #f8fafc;
+            --table-row-hover: #f1f5f9;
+            --table-border: #e2e8f0;
+
+            --pill-bg: #fef3c7;
+            --pill-text: #92400e;
+            --pill-border: #fde68a;
+
+            --hero-bg: linear-gradient(135deg, #3b0764 0%, #6d28d9 52%, #b45309 100%);
+            --hero-border: transparent;
+            --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04);
+            --grid-cell-bg: #e2e8f0;
+            --grid-cell-stroke: #cbd5e1;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.78;
+            font-size: 16px;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        mjx-container, .MathJax { color: inherit !important; }
+        a { color: var(--accent-cyan); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code {
+            background: var(--code-bg);
+            padding: 0.12rem 0.4rem;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9em;
+            color: var(--accent-cyan);
+        }
+
+        header.hero {
+            background: var(--hero-bg);
+            border-bottom: 1px solid var(--hero-border);
+            color: white;
+            padding: 2.5rem 2rem 2.3rem;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.25);
+        }
+        .hero-container { max-width: 1220px; margin: 0 auto; }
+
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.15rem;
+            align-items: center;
+        }
+        .top-nav a {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #e2e8f0;
+            padding: 0.32rem 0.78rem;
+            border-radius: 9999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+        .top-nav a:hover, .top-nav a.active {
+            background: rgba(255, 255, 255, 0.26);
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .badge-group { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .badge {
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(8px);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.75rem; line-height: 1.25; color: #ffffff; }
+        .hero p.subtitle { font-size: 1.05rem; color: #cbd5e1; max-width: 960px; line-height: 1.72; }
+
+        .page-layout {
+            max-width: 1300px;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            padding: 0 1.5rem;
+        }
+        aside.toc-sidebar {
+            position: sticky;
+            top: 1.5rem;
+            height: calc(100vh - 3rem);
+            overflow-y: auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.4rem 1rem;
+            box-shadow: var(--shadow-card);
+        }
+        aside.toc-sidebar h3 {
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 0.9rem;
+            padding-left: 0.5rem;
+        }
+        aside.toc-sidebar ul { list-style: none; }
+        aside.toc-sidebar li { margin-bottom: 0.35rem; }
+        aside.toc-sidebar a {
+            display: block;
+            padding: 0.38rem 0.6rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.86rem;
+            border-radius: 6px;
+            transition: all 0.15s ease;
+        }
+        aside.toc-sidebar a:hover { color: var(--accent-amber); background: var(--bg-card-hover); text-decoration: none; }
+        .sub-menu { padding-left: 0.8rem; border-left: 2px solid var(--border-highlight); margin: 0.25rem 0 0.45rem 0.6rem; }
+        .sub-menu a { font-size: 0.81rem; padding: 0.24rem 0.5rem; }
+
+        .mobile-toc {
+            display: none;
+            margin-bottom: 1.25rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 0.85rem 1.1rem;
+        }
+        .mobile-toc summary { cursor: pointer; font-weight: 700; color: var(--text-heading); }
+        .mobile-toc ul { list-style: none; margin-top: 0.6rem; padding-left: 0.2rem; line-height: 1.85; font-size: 0.9rem; }
+
+        main.content-area { min-width: 0; }
+        .module {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-card);
+        }
+        .module h2 {
+            font-size: 1.58rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+        .slide-ref {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent-amber);
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            padding: 0.18rem 0.6rem;
+            border-radius: 9999px;
+        }
+        .module h3 { font-size: 1.26rem; font-weight: 650; color: var(--text-heading); margin: 1.75rem 0 0.9rem; }
+        .module h4 { font-size: 1.06rem; font-weight: 650; color: var(--text-heading); margin: 1.15rem 0 0.6rem; }
+        .module p { margin-bottom: 0.9rem; }
+        .module ul, .module ol { padding-left: 1.35rem; margin-bottom: 0.9rem; }
+        .module li { margin-bottom: 0.42rem; }
+
+        .en-term {
+            display: inline-block;
+            background: var(--pill-bg);
+            color: var(--pill-text);
+            border: 1px solid var(--pill-border);
+            padding: 0.08rem 0.45rem;
+            border-radius: 5px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0 0.12rem;
+        }
+
+        .intuition-banner {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(168, 85, 247, 0.12));
+            border: 1px solid var(--border-highlight);
+            border-left: 5px solid var(--accent-amber);
+            border-radius: 10px;
+            padding: 1.05rem 1.25rem;
+            margin: 1rem 0 1.25rem;
+        }
+        .intuition-banner strong.banner-label {
+            color: var(--accent-amber);
+            display: block;
+            margin-bottom: 0.35rem;
+            font-size: 1.02rem;
+        }
+
+        .callout { border-radius: 8px; padding: 1.15rem 1.3rem; margin: 1.15rem 0; border-left: 5px solid; }
+        .callout-title { font-weight: 700; font-size: 1.03rem; margin-bottom: 0.55rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+        .callout-def { border: 1px solid var(--callout-def-border); border-left: 5px solid #3b82f6; background: var(--callout-def-bg); }
+        .callout-def .callout-title { color: var(--callout-def-title); }
+
+        .callout-thm { border: 1px solid var(--callout-thm-border); border-left: 5px solid var(--accent-purple); background: var(--callout-thm-bg); }
+        .callout-thm .callout-title { color: var(--callout-thm-title); }
+
+        .callout-proof { border: 1px solid var(--callout-proof-border); border-left: 5px solid var(--accent-emerald); background: var(--callout-proof-bg); }
+        .callout-proof .callout-title { color: var(--callout-proof-title); }
+
+        .callout-example { border: 1px solid var(--callout-example-border); border-left: 5px solid var(--accent-amber); background: var(--callout-example-bg); }
+        .callout-example .callout-title { color: var(--callout-example-title); }
+
+        .callout-tip { border: 1px solid var(--callout-tip-border); border-left: 5px solid var(--accent-cyan); background: var(--callout-tip-bg); }
+        .callout-tip .callout-title { color: var(--callout-tip-title); }
+
+        .callout-warn { border: 1px solid var(--callout-warn-border); border-left: 5px solid var(--accent-rose); background: var(--callout-warn-bg); }
+        .callout-warn .callout-title { color: var(--callout-warn-title); }
+
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+        .card-mini { background: var(--bg-card-subtle); border: 1px solid var(--border-highlight); border-radius: 8px; padding: 1rem 1.1rem; }
+
+        .table-container { overflow-x: auto; margin: 1.1rem 0 1.5rem; border-radius: 8px; border: 1px solid var(--border-light); }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: var(--bg-card); }
+        th, td { padding: 0.8rem 0.95rem; text-align: left; border-bottom: 1px solid var(--table-border); vertical-align: top; }
+        th { background-color: var(--table-header-bg); color: var(--text-heading); font-weight: 700; border-bottom: 1px solid var(--border-highlight); }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background-color: var(--table-row-hover); }
+
+        .diagram-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin: 1.15rem 0;
+            overflow-x: auto;
+        }
+        .diagram-caption { text-align: center; font-size: 0.86rem; color: var(--text-muted); margin-top: 0.45rem; }
+
+        .interactive-box {
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-highlight);
+            border-radius: 10px;
+            padding: 1.35rem;
+            margin: 1.35rem 0;
+        }
+        .control-group { display: flex; gap: 0.85rem; align-items: flex-end; flex-wrap: wrap; margin-bottom: 1rem; }
+        .calc-input {
+            background: var(--bg-card);
+            border: 1px solid var(--border-highlight);
+            color: var(--text-heading);
+            padding: 0.45rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.93rem;
+            min-width: 110px;
+        }
+        .calc-btn {
+            background: var(--accent-amber);
+            color: #030712;
+            border: none;
+            padding: 0.5rem 1.1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .calc-btn:hover { opacity: 0.9; }
+        .preset-btn {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-highlight);
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.82rem;
+        }
+        .preset-btn:hover { border-color: var(--accent-amber); color: var(--accent-amber); }
+        .calc-result { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 8px; padding: 1.15rem; overflow-x: auto; }
+
+        details.faq-item {
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 0.9rem 1.2rem;
+            margin-bottom: 0.85rem;
+        }
+        details.faq-item summary {
+            cursor: pointer;
+            font-weight: 650;
+            color: var(--text-heading);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+        details.faq-item[open] { border-color: var(--accent-amber); }
+        .faq-body { margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px dashed var(--border-highlight); }
+
+        @media (max-width: 960px) {
+            .page-layout { grid-template-columns: 1fr; }
+            aside.toc-sidebar { display: none; }
+            .mobile-toc { display: block; }
+            .two-col { grid-template-columns: 1fr; }
+            .module { padding: 1.35rem; }
+            .hero h1 { font-size: 1.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="hero-container">
+        <nav class="top-nav" aria-label="Study Hub Navigation">
+            <a href="../index.html">🏠 返回总览 (Index)</a>
+            <a href="Math184_Exam1_Review_Study_Guide.html">📘 Exam 1 精讲</a>
+            <a href="Math184_Exam2_Review_Study_Guide.html">📗 Exam 2 精讲</a>
+            <a href="Math184_Exam3_Review_Study_Guide.html" class="active">📙 Exam 3 精讲</a>
+            <a href="Math184_Final_Exam_Review_Study_Guide.html">📕 Final 精讲</a>
+            <a href="../pdfs/Exam3Review.pdf" target="_blank">📄 打开 Exam3Review.pdf</a>
+        </nav>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
+            <div class="badge-group">
+                <span class="badge">MATH 184 Combinatorics</span>
+                <span class="badge">Exam 3 Review</span>
+                <span class="badge">39 Slides 零基础拆解</span>
+                <span class="badge">Ch 4 &amp; Ch 8</span>
+            </div>
+            <button id="theme-toggle-btn" onclick="toggleTheme()" style="background: rgba(255,255,255,0.14); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.25); color: white; padding: 0.45rem 0.95rem; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.45rem;">
+                <span id="theme-toggle-icon">🌙</span> <span id="theme-toggle-text">深色模式</span>
+            </button>
+        </div>
+        <h1>MATH 184 Exam 3 初学者保姆级精讲：二项式定理与生成函数 OGF / EGF 全攻略</h1>
+        <p class="subtitle">
+            根据官方复习幻灯片 <a href="../pdfs/Exam3Review.pdf" target="_blank" style="color:#fcd34d; text-decoration:underline;"><code>Exam3Review.pdf</code>（共 39 页）</a> 深度展开。很多同学一到第 8 章就被“生成函数”吓晕，其实它只是一个<strong>“把数字排队装进多项式购物袋，让高中代数替我们数数”</strong>的神器！本讲义用大白话+完整中间步骤拆解 <strong>Ch 4 二项式定理与广义二项展开</strong>、<strong>Ch 8 OGF 递推与部分分式</strong>、<strong>卡特兰数 $\sqrt{1-4x}$ 完整推导</strong>，以及最容易混淆的 <strong>OGF vs EGF（无标号 vs 有标号）与指数复合公式 $B(A(x))$</strong>。
+        </p>
+    </div>
+</header>
+
+<div class="page-layout">
+    <aside class="toc-sidebar">
+        <h3>Exam 3 目录导航</h3>
+        <ul>
+            <li><a href="#sec-overview">0. 考试规则与全章地图</a></li>
+            <li><a href="#sec-ch4">1. Ch 4：二项式定理与相关恒等式</a>
+                <div class="sub-menu">
+                    <a href="#sec-binom-thm">1.1 二项式定理的三种证明直觉</a>
+                    <a href="#sec-binom-apps">1.2 求导技巧 &amp; Vandermonde 卷积</a>
+                    <a href="#sec-unimodal">1.3 比值法与二项系数单峰性</a>
+                    <a href="#sec-multi-gen">1.4 多项式定理 &amp; 非整数广义二项式</a>
+                </div>
+            </li>
+            <li><a href="#sec-ogf">2. Ch 8 上半：普通生成函数 (OGF)</a>
+                <div class="sub-menu">
+                    <a href="#sec-ogf-idea">2.1 什么是生成函数？三大基础工具</a>
+                    <a href="#sec-rec">2.2 五步解线性递推（部分分式详演）</a>
+                    <a href="#sec-ogf-prod">2.3 OGF 乘积与整数划分无穷乘积</a>
+                    <a href="#sec-catalan">2.4 卡特兰数 $C_n$ 的二次方程完整推导</a>
+                    <a href="#sec-ogf-comp">2.5 OGF 复合 $F(G(x))$ 的组合含义</a>
+                </div>
+            </li>
+            <li><a href="#sec-egf">3. Ch 8 下半：指数生成函数 (EGF)</a>
+                <div class="sub-menu">
+                    <a href="#sec-egf-vs-ogf">3.1 OGF vs EGF 终极对比（何时除以 $n!$？）</a>
+                    <a href="#sec-egf-prod">3.2 EGF 乘法公式：为什么多出 $\binom{n}{k}$？</a>
+                    <a href="#sec-egf-comp">3.3 EGF 复合 $B(A(x))$ 指数公式实战</a>
+                </div>
+            </li>
+            <li><a href="#sec-labs">4. 初学者交互实验室</a></li>
+            <li><a href="#sec-practice">5. 易错点辨析与自测练习</a></li>
+        </ul>
+    </aside>
+
+    <main class="content-area">
+        <details class="mobile-toc">
+            <summary>☰ 目录导航 (点击展开章节跳转)</summary>
+            <ul>
+                <li><a href="#sec-overview">0. 考试规则与全章地图</a></li>
+                <li><a href="#sec-ch4">1. Ch 4：二项式定理与广义二项式</a></li>
+                <li><a href="#sec-ogf">2. Ch 8 上半：普通生成函数 (OGF) &amp; 卡特兰数</a></li>
+                <li><a href="#sec-egf">3. Ch 8 下半：指数生成函数 (EGF)</a></li>
+                <li><a href="#sec-labs">4. 初学者交互实验室</a></li>
+                <li><a href="#sec-practice">5. 易错点辨析与自测练习</a></li>
+            </ul>
+        </details>
+
+        <!-- 0. 考试规则 -->
+        <section id="sec-overview" class="module">
+            <h2>
+                <span>0. Exam 3 考试规则与核心思路导图</span>
+                <span class="slide-ref">Slides 1–3</span>
+            </h2>
+            <div class="callout callout-tip">
+                <div class="callout-title">Exam 3 考试基本配置</div>
+                <p style="margin-bottom:0;">
+                    课堂考试：<strong>50 分钟做 4 道大题</strong> · 允许携带 <strong>6 页单面笔记</strong> + 简单计时表 · 随机指定座位。
+                </p>
+            </div>
+            <div class="intuition-banner">
+                <strong class="banner-label">💡 一句话看懂 Exam 3 到底在学啥？</strong>
+                以前我们靠“脑子想怎么分类/双射”来数数；现在遇到递推或者超复杂组合，脑子想不出来怎么办？
+                <br><strong>把数列写成多项式的系数！</strong> Ch 4 先教你“展开乘方并提取系数”（比如广义二项式），Ch 8 再教你“用方程、乘法和复合操作多项式，直接算出现有和未知数列的闭合通项公式”！
+            </div>
+        </section>
+
+        <!-- 1. Ch 4 二项式定理 -->
+        <section id="sec-ch4" class="module">
+            <h2>
+                <span>1. Ch 4：二项式定理、求导技巧与广义二项式</span>
+                <span class="slide-ref">Slides 4–12</span>
+            </h2>
+
+            <h3 id="sec-binom-thm">1.1 二项式定理与三种证明 (<span class="en-term">Binomial Theorem</span>, Slides 5–6)</h3>
+            <div class="callout callout-thm">
+                <div class="callout-title">定理：$(x+y)^n = \sum_{k=0}^n \binom{n}{k} x^k y^{n-k}$ （整数 $n \ge 0$）</div>
+                <p><strong>幻灯片提了 3 种证法，初学者一定要懂第 3 种“组合意义”：</strong></p>
+                <ol style="margin-bottom:0;">
+                    <li><strong>直接展开法 / 组合法（最直观！）：</strong> 把 $(x+y)^n$ 写成 $n$ 个一模一样的括号相乘：$\underbrace{(x+y)(x+y)\cdots(x+y)}_{n \text{ 个}}$。乘开的时候，我们要从这 $n$ 个括号里<strong>每个挑一个字母</strong>（要么挑 $x$，要么挑 $y$）。想凑出 $x^k y^{n-k}$？就等于从 $n$ 个括号里挑出 $k$ 个括号拿 $x$（剩下的 $n-k$ 个自动拿 $y$）——共有 $\binom{n}{k}$ 种挑法，所以系数恰好是 $\binom{n}{k}$！</li>
+                    <li><strong>数学归纳法：</strong> $n=0$ 时两边都为 $1$；从 $n$ 推到 $n+1$ 时把 $(x+y)^{n+1} = (x+y)\sum\binom{n}{k}x^k y^{n-k}$ 乘开，合并同类项并利用帕斯卡恒等式 $\binom{n}{k} + \binom{n}{k-1} = \binom{n+1}{k}$。</li>
+                </ol>
+            </div>
+
+            <h3 id="sec-binom-apps">1.2 两大变形绝招：求导降维 &amp; Vandermonde 卷积 (<span class="en-term">Slides 7–8</span>)</h3>
+            <div class="two-col">
+                <div class="callout callout-proof" style="margin:0;">
+                    <div class="callout-title">绝招 1：先求导，再代入 $x=y=1$ (Slide 7)</div>
+                    <p><strong>怎么证明 $\sum_{k=0}^n k \binom{n}{k} = n 2^{n-1}$？</strong></p>
+                    <ol style="margin-bottom:0;">
+                        <li>写出原式：$(x+y)^n = \sum_{k=0}^n \binom{n}{k} x^k y^{n-k}$；</li>
+                        <li><strong>为什么要对 $x$ 求导？</strong> 因为 $(x^k)' = \mathbf{k} x^{k-1}$，正好把讨厌的系数 $k$ 从天而降！
+                            $$n(x+y)^{n-1} = \sum_{k=0}^n k\binom{n}{k} x^{k-1} y^{n-k}$$</li>
+                        <li>代入 $x = 1,\; y = 1$：左边 $= n(1+1)^{n-1} = n 2^{n-1}$，右边 $= \sum_{k=0}^n k\binom{n}{k}$！✔</li>
+                        <li><em>顺便送两个必背特例：</em> 直接在原式代 $x=1, y=1 \implies \sum \binom{n}{k} = 2^n$；代 $x=-1, y=1 \implies \sum (-1)^k \binom{n}{k} = 0$（奇偶子集一样多！）。</li>
+                    </ol>
+                </div>
+                <div class="callout callout-proof" style="margin:0;">
+                    <div class="callout-title">绝招 2：对比系数得 Vandermonde 恒等式 (Slide 8)</div>
+                    <p>利用幂律 $(x+y)^{n+m} = (x+y)^n (x+y)^m$，两边都用二项式展开：</p>
+                    <ul style="margin-bottom:0;">
+                        <li>左边 $x^k y^{n+m-k}$ 的系数是 $\binom{n+m}{k}$；</li>
+                        <li>右边要凑出 $x^k$，就必须在第一个展开式拿 $x^a$（系数 $\binom{n}{a}$）且在第二个展开式拿 $x^b$（系数 $\binom{m}{b}$，注意 Slide 8 原幻灯片右上角括号印刷误把 $m$ 写成了 $n$，下一行就改回正确 $\binom{m}{b}$ 了！），满足 $a+b=k$：
+                            $$\binom{n+m}{k} = \sum_{a+b=k} \binom{n}{a}\binom{m}{b}$$</li>
+                        <li><strong>大白话组合解释：</strong> 班上有 $n$ 个男生、$m$ 个女生，选 $k$ 个人组队 $\binom{n+m}{k}$，按“选 $a$ 个男生 + $b$ 个女生 ($a+b=k$)”分类相加即可！</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 id="sec-unimodal">1.3 相邻项比值与二项系数单峰性 (<span class="en-term">Unimodality</span>, Slides 9–10)</h3>
+            <div class="callout callout-def">
+                <div class="callout-title">怎么比较 $\binom{n}{k}$ 和 $\binom{n}{k+1}$ 谁大？用比值法（除一下看是否 $\gt 1$）！</div>
+                <p>
+                    $$\frac{\binom{n}{k}}{\binom{n}{k+1}} = \frac{\frac{n!}{k!(n-k)!}}{\frac{n!}{(k+1)!(n-k-1)!}} = \frac{k+1}{n-k}$$
+                </p>
+                <p style="margin-bottom:0;">
+                    当 $\frac{k+1}{n-k} \gt 1 \iff k+1 \gt n-k \iff k \gt \frac{n-1}{2}$ 时，前一项比后一项大（开始下降）！所以二项式系数<strong>就像一座对称的山峰</strong>：在 $k \lt n/2$ 时一路上升，在中间 $k = \lfloor n/2 \rfloor$（和 $\lceil n/2 \rceil$）达到最高峰，在 $k \gt n/2$ 时一路下降！
+                </p>
+            </div>
+
+            <h3 id="sec-multi-gen">1.4 多项式定理 &amp; 非整数广义二项式定理 (<span class="en-term">Slides 11–12</span>)</h3>
+            <div class="two-col">
+                <div class="callout callout-thm" style="margin:0;">
+                    <div class="callout-title">多项式定理 (Slide 11)</div>
+                    <p>如果有 $k$ 个字母 $(x_1 + x_2 + \dots + x_k)^n$，展开后每一项形如 $x_1^{a_1} x_2^{a_2}\cdots x_k^{a_k}$（其中 $a_1 + \dots + a_k = n$），它的系数等于从 $n$ 个括号里挑 $a_1$ 个拿 $x_1$、$a_2$ 个拿 $x_2$……恰好就是 Exam 1 的多项式系数：</p>
+                    $$(x_1+\dots+x_k)^n = \sum_{a_1+\dots+a_k=n} \binom{n}{a_1,\dots,a_k} x_1^{a_1}\cdots x_k^{a_k}$$
+                </div>
+                <div class="callout callout-thm" style="margin:0;">
+                    <div class="callout-title">广义二项式定理（指数 $\alpha$ 不是正整数也行！Slide 12）</div>
+                    <p>把 $\binom{\alpha}{k}$ 用下降阶乘定义成 $\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}$，则对任意实数 $\alpha$（无论负数还是分数 $\frac{1}{2}$！）：</p>
+                    $$(1+x)^\alpha = 1 + \alpha x + \frac{\alpha(\alpha-1)}{2!}x^2 + \dots + \frac{(\alpha)_k}{k!}x^k + \dots$$
+                    <p style="margin-bottom:0; font-size:0.9rem;">
+                        <strong>超级常用负整数特例：</strong> $(1-x)^{-d} = \sum_{k=0}^\infty \binom{k+d-1}{d-1} x^k$！（不信你代 $\alpha=-d$ 和 $-x$ 算算看，正好变成允许重复的选法 $\binom{k+d-1}{k}$！）
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Ch 8 上半：OGF -->
+        <section id="sec-ogf" class="module">
+            <h2>
+                <span>2. Ch 8 上半：普通生成函数 (OGF)、线性递推与卡特兰数</span>
+                <span class="slide-ref">Slides 13–32</span>
+            </h2>
+
+            <h3 id="sec-ogf-idea">2.1 什么是普通生成函数 (OGF)？(<span class="en-term">Slides 13–17</span>)</h3>
+            <div class="intuition-banner">
+                <strong class="banner-label">💡 一句话大白话：生成函数 = “给数列排号的晾衣绳 / 购物袋”</strong>
+                假设我们有一串无穷数列 $a_0, a_1, a_2, \dots$。与其把它们散落在纸上，不如分别挂在 $1, x, x^2, x^3, \dots$ 这些“带编号的挂钩”上，加成一个函数：
+                $$f(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + \dots$$
+                注意：$x$ 本身没有实际数值意义（它只是一个用来占位分格子的<strong>挂钩/标签</strong>！），我们把这种无穷级数叫<strong>普通生成函数 (<span class="en-term">Ordinary Generating Function, OGF</span>)</strong>。
+            </div>
+
+            <div class="callout callout-def">
+                <div class="callout-title">三大基本操作工具（必须像九九乘法表一样熟！Slide 17）</div>
+                <ul style="margin-bottom:0;">
+                    <li><strong>唯一性：</strong> 两个级数相等 $\iff$ 每个位置 $x^n$ 前面的系数 $a_n = b_n$ 全部相等。</li>
+                    <li><strong>等比级数魔法钥匙：</strong> $\displaystyle \frac{1}{1 - cx} = 1 + cx + c^2 x^2 + c^3 x^3 + \dots = \sum_{n=0}^\infty c^n x^n$ （看到分式就靠它变回数列通项！）。</li>
+                    <li><strong>向右移位（乘一个 $x$）：</strong> 若 $F(x) = \sum_{n\ge 0} a_n x^n$，那么 $xF(x) = a_0 x + a_1 x^2 + \dots = \sum_{n\ge 1} a_{n-1} x^n$（<strong>系数全部往右搬了一格！</strong>同理 $x^2 F(x)$ 往右搬两格！）。</li>
+                </ul>
+            </div>
+
+            <h3 id="sec-rec">2.2 五步用 OGF 秒杀线性递推（附部分分式全展开）(<span class="en-term">Slides 18–20</span>)</h3>
+            <div class="callout callout-example">
+                <div class="callout-title">保姆级实战：解递推 $a_0 = 1,\; a_1 = 5$，且对 $n \ge 2$ 有 $a_n = 5a_{n-1} - 6a_{n-2}$</div>
+                <ol style="margin-bottom:0;">
+                    <li><strong>Step 1 设袋子：</strong> 令 $F(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + \dots$。</li>
+                    <li><strong>Step 2 用移位写出递推对齐式（千万小心前两项！）：</strong>
+                        <br>• $\phantom{-5x} F(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + \dots$
+                        <br>• $-5x F(x) = \phantom{a_0 +\,} -5a_0 x - 5a_1 x^2 - 5a_2 x^3 - \dots$
+                        <br>• $+6x^2 F(x) = \phantom{a_0 + a_1 x +\,} +6a_0 x^2 + 6a_1 x^3 + \dots$
+                        <br>把这三行竖着加起来！从 $x^2$ 开始，每一列的系数恰好是 $(a_n - 5a_{n-1} + 6a_{n-2}) = \mathbf{0}$！所以无穷尾巴<strong>全部消光了</strong>，只剩最前面两项：
+                        $$(1 - 5x + 6x^2) F(x) = a_0 + (a_1 - 5a_0)x = 1 + (5 - 5\cdot 1)x = 1$$</li>
+                    <li><strong>Step 3 解出有理函数：</strong>
+                        $$F(x) = \frac{1}{1 - 5x + 6x^2} = \frac{1}{(1 - 2x)(1 - 3x)}$$
+                        <em style="color:var(--accent-cyan);">（💡 初学者神级小技巧：幻灯片用 $(x-r_i)$ 因式分解会多出负号容易算错；如果直接把分母写成 $(1 - 2x)(1 - 3x)$ 的形式，待会直接套 $\frac{1}{1-cx}$ 简直爽到飞起！当然如果题目给了 $x-r_i$，记住 $\frac{1}{x-r} = \frac{-1/r}{1-x/r} = -\sum_{n\ge 0} \frac{1}{r^{n+1}} x^n$！）</em></li>
+                    <li><strong>Step 4 部分分式拆解：</strong> 设 $\frac{1}{(1-2x)(1-3x)} = \frac{A}{1-2x} + \frac{B}{1-3x}$。通分得 $1 = A(1-3x) + B(1-2x)$：
+                        <br>• 代 $x = 1/3$ 消掉 $A$：$1 = B(1 - 2/3) \implies \mathbf{B = 3}$；
+                        <br>• 代 $x = 1/2$ 消掉 $B$：$1 = A(1 - 3/2) \implies \mathbf{A = -2}$。</li>
+                    <li><strong>Step 5 展开读出 $x^n$ 系数：</strong>
+                        $$F(x) = \frac{-2}{1-2x} + \frac{3}{1-3x} = -2\sum_{n\ge 0} 2^n x^n + 3\sum_{n\ge 0} 3^n x^n \implies \mathbf{a_n = 3^{n+1} - 2^{n+1}}$$
+                        <em>验算前几项：</em> $n=0 \implies 3-2=1$ ✔；$n=1 \implies 9-4=5$ ✔；$n=2 \implies 27-8=19 = 5(5)-6(1)$ ✔！</li>
+                </ol>
+            </div>
+
+            <h3 id="sec-ogf-prod">2.3 OGF 乘法法则与整数划分数 OGF (<span class="en-term">Slides 21–24</span>)</h3>
+            <div class="callout callout-thm">
+                <div class="callout-title">OGF 乘法公式：$A(x)B(x) = C(x) \implies c_k = \sum_{n+m=k} a_n b_m$</div>
+                <p>
+                    <strong>大白话理解（无标号物品拼装）：</strong> 假设 $a_n$ 是“大小为 $n$ 的零件 A 有几种”，$b_m$ 是“大小为 $m$ 的零件 B 有几种”。把它们的 OGF 乘起来，由于多项式乘法指数相加 $x^n \cdot x^m = x^{n+m}$，所以 $x^k$ 的系数 $c_k$ 正好是<strong>“选 1 个 A 和 1 个 B，使得两者大小加起来等于 $k$”</strong>的总方案数！
+                </p>
+                <p style="margin-bottom:0;">
+                    <strong>应用到整数划分 (Slide 22)：</strong> 把 $n$ 拆成若干个 1、若干个 2、若干个 3……之和（$n = 1\cdot c_1 + 2\cdot c_2 + 3\cdot c_3 + \dots$）。选几个 1 的 OGF 是 $1 + x + x^2 + \dots = \frac{1}{1-x}$；选几个 2 的 OGF 是 $1 + x^2 + x^4 + \dots = \frac{1}{1-x^2}$；以此类推，全部乘起来就是：
+                    $$\sum_{n=0}^\infty p(n)\,x^n = \frac{1}{(1-x)(1-x^2)(1-x^3)\cdots} = \prod_{k=1}^\infty \frac{1}{1-x^k}$$
+                </p>
+            </div>
+
+            <h3 id="sec-catalan">2.4 卡特兰数 $C_n$：Dyck 路径、二次方程与 $\sqrt{1-4x}$ 完整推导 (<span class="en-term">Slides 25–29</span>)</h3>
+            <div class="diagram-panel">
+                <div>
+                    <svg width="240" height="175" viewBox="0 0 240 175" aria-label="Catalan Dyck path n=3">
+                        <g transform="translate(30, 15)">
+                            <rect x="0" y="0" width="135" height="135" fill="var(--grid-cell-bg)" stroke="var(--grid-cell-stroke)" stroke-width="1.5"/>
+                            <line x1="45" y1="0" x2="45" y2="135" stroke="var(--grid-cell-stroke)"/>
+                            <line x1="90" y1="0" x2="90" y2="135" stroke="var(--grid-cell-stroke)"/>
+                            <line x1="0" y1="45" x2="135" y2="45" stroke="var(--grid-cell-stroke)"/>
+                            <line x1="0" y1="90" x2="135" y2="90" stroke="var(--grid-cell-stroke)"/>
+                            <!-- Diagonal y=x from (0,135) to (135,0) -->
+                            <line x1="0" y1="135" x2="135" y2="0" stroke="var(--accent-rose)" stroke-dasharray="5 4" stroke-width="2"/>
+                            <!-- Dyck path U U R U R R -> (()()) -->
+                            <polyline points="0,135 0,90 0,45 45,45 45,0 90,0 135,0" fill="none" stroke="var(--accent-emerald)" stroke-width="4" stroke-linejoin="round"/>
+                            <circle cx="0" cy="135" r="4" fill="var(--accent-amber)"/>
+                            <circle cx="135" cy="0" r="4" fill="var(--accent-amber)"/>
+                            <text x="-10" y="150" font-size="11" fill="var(--text-muted)">(0,0)</text>
+                            <text x="122" y="-3" font-size="11" fill="var(--text-muted)">(n,n)</text>
+                            <text x="95" y="95" font-size="11" fill="var(--accent-rose)">不能越过 y=x</text>
+                        </g>
+                    </svg>
+                    <div class="diagram-caption">Dyck 路径（每一步向上 ↑='(' 或向右 →=')'，保持在红线 $y=x$ 上方！）<br><span style="font-size:0.78rem;">（注：Slide 25 文字误写为 up-left，实际平面直角坐标系中是从 $(0,0)$ 到 $(n,n)$ 向上/向右不穿过 $x=y$）</span></div>
+                </div>
+
+                <div>
+                    <svg width="245" height="175" viewBox="0 0 245 175" aria-label="Catalan First Return Decomposition">
+                        <text x="122" y="25" font-size="13" font-weight="700" fill="var(--accent-amber)" text-anchor="middle">Slide 26: 盯住第 1 个 "(" 的匹配位置！</text>
+                        <rect x="20" y="48" width="205" height="48" rx="8" fill="var(--bg-card)" stroke="var(--border-highlight)"/>
+                        <text x="122" y="79" font-size="19" font-family="monospace" font-weight="700" fill="var(--text-heading)" text-anchor="middle">(   A   )   B</text>
+                        <text x="72" y="122" font-size="12" fill="var(--accent-cyan)" text-anchor="middle">里面 k-1 对</text>
+                        <text x="72" y="138" font-size="12" fill="var(--accent-cyan)" text-anchor="middle">Cₖ₋₁ 种</text>
+                        <text x="176" y="122" font-size="12" fill="var(--accent-emerald)" text-anchor="middle">外面 n-k 对</text>
+                        <text x="176" y="138" font-size="12" fill="var(--accent-emerald)" text-anchor="middle">Cₙ₋ₖ 种</text>
+                        <text x="122" y="164" font-size="12" fill="var(--text-muted)" text-anchor="middle">⇒ Cₙ = ∑ Cₖ₋₁ Cₙ₋ₖ (n ≥ 1), C₀ = 1</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="callout callout-proof">
+                <div class="callout-title">完整补全 Slide 27–29：从 $xH^2(x) - H(x) + 1 = 0$ 推导出 $C_n = \frac{1}{n+1}\binom{2n}{n}$！</div>
+                <ol style="margin-bottom:0;">
+                    <li><strong>把递推翻译成 OGF 方程：</strong> 设 $H(x) = \sum_{n=0}^\infty C_n x^n$。把 $H(x)$ 自己乘自己，由 OGF 乘法法则，$x^n$ 前的系数正好是 $\sum_{k=0}^n C_k C_{n-k} = C_{n+1}$！所以：
+                        $$H^2(x) = C_1 + C_2 x + C_3 x^2 + \dots \implies xH^2(x) = C_1 x + C_2 x^2 + \dots = H(x) - C_0 = H(x) - 1$$
+                        移项得二次方程：$\mathbf{x H^2(x) - H(x) + 1 = 0}$。</li>
+                    <li><strong>用求根公式并确定正负号：</strong> $H(x) = \frac{1 \pm \sqrt{1 - 4x}}{2x}$。
+                        <br><em>为什么只能取减号 $-$？</em> 因为 $H(0) = C_0 = 1$ 必须是<strong>有限的常数</strong>！当 $x \to 0$ 时，如果分子选 $+$，分子趋近 $1+1=2$ 而分母趋近 $0$，分数爆炸成 $\infty$（不合法！）；只有选 $-$ 号，分子分母同趋近 $0$，洛必达极限才等于 $1$！故 $H(x) = \frac{1 - \sqrt{1-4x}}{2x}$。</li>
+                    <li><strong>把 $\sqrt{1-4x} = (1-4x)^{1/2}$ 用广义二项式展开（Slide 29 跳步这里全补齐！）：</strong>
+                        第 $n$ 项（$n \ge 1$）的系数是 $\binom{1/2}{n} (-4)^n$：
+                        $$\binom{1/2}{n}(-4)^n = \frac{\frac{1}{2}\left(-\frac{1}{2}\right)\left(-\frac{3}{2}\right)\cdots\left(-\frac{2n-3}{2}\right)}{n!} (-4)^n$$
+                        数一下分子一共有 $n-1$ 个负号，再乘上 $(-4)^n$ 里的 $n$ 个负号，总共有 $2n-1$ 个负号 $\implies$ 整体带一个<strong>负号 $-$</strong>！
+                        把分母上的 $n$ 个 $2$（共 $2^n$）和 $4^n = 2^n \cdot 2^n$ 约掉一个 $2^n$，留下 $2^n$ 乘到分子上的奇数 $1\cdot 3\cdot 5\cdots(2n-3)$：
+                        $$-\frac{2^n \cdot 1\cdot 3\cdot 5\cdots(2n-3)}{n!} = -\frac{2\cdot [2^{n-1}(n-1)! \cdot 1\cdot 3\cdot 5\cdots(2n-3)]}{n!\,(n-1)!} = -\frac{2\,(2n-2)!}{n!\,(n-1)!} = -\frac{2}{n}\binom{2n-2}{n-1}$$
+                        （注：把 $(2n-2)!$ 拆成“偶数项乘积 $2^{n-1}(n-1)!$”和“奇数项乘积 $1\cdot 3\cdots(2n-3)$”是经典阶乘神技！）</li>
+                    <li><strong>代回 $H(x) = \frac{1 - \sqrt{1-4x}}{2x}$：</strong>
+                        $$1 - \sqrt{1-4x} = \sum_{n=1}^\infty \frac{2}{n}\binom{2n-2}{n-1} x^n \implies \frac{1 - \sqrt{1-4x}}{2x} = \sum_{n=1}^\infty \frac{1}{n}\binom{2n-2}{n-1} x^{n-1} = \sum_{m=0}^\infty \frac{1}{m+1}\binom{2m}{m} x^m$$
+                        比较 $x^n$ 系数即得：$\mathbf{C_n = \frac{1}{n+1}\binom{2n}{n}}$！✔</li>
+                </ol>
+            </div>
+
+            <h3 id="sec-ogf-comp">2.5 OGF 复合 $F(G(x))$ 的组合解释 (<span class="en-term">Slides 30–32</span>)</h3>
+            <div class="callout callout-def">
+                <div class="callout-title">OGF 复合：$F(G(x))$ （要求 $b_0 = G(0) = 0$，保证无穷多项相加有意义！）</div>
+                <p>设 $F(x) = \sum_{k\ge 0} a_k x^k$，$G(x) = \sum_{m\ge 1} b_m x^m$。把 $G(x)$ 塞进 $F$ 里：$F(G(x)) = a_0 + a_1 G(x) + a_2 G(x)^2 + \dots$。</p>
+                <ul style="margin-bottom:0;">
+                    <li><strong>$G(x)^k$ 的 $x^n$ 系数 $c_{n,k}$：</strong> 代表用 $k$ 个<strong>排好顺序的</strong> $B$-结构拼出总大小为 $n$ 的方案数；</li>
+                    <li><strong>$F(G(x))$ 的 $x^n$ 系数 $c_n = \sum_k a_k c_{n,k}$：</strong> 代表先造出<strong>一串排好顺序的 $B$-结构</strong>（总大小为 $n$），再在这串结构上面盖一层 $A$-结构（比如 $F(x)=\frac{1}{1-x}$ 时 $a_k \equiv 1$，就代表“任意长度的有序 $B$-结构序列”！）</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 3. Ch 8 下半：EGF -->
+        <section id="sec-egf" class="module">
+            <h2>
+                <span>3. Ch 8 下半：指数生成函数 (EGF) 与指数复合定理</span>
+                <span class="slide-ref">Slides 33–39</span>
+            </h2>
+
+            <h3 id="sec-egf-vs-ogf">3.1 为什么发明 EGF？OGF vs EGF 终极对照 (<span class="en-term">Slides 33–34</span>)</h3>
+            <div class="intuition-banner">
+                <strong class="banner-label">💡 一句话看懂何时用 OGF、何时用 EGF（全场最核心区别！）</strong>
+                • <strong>OGF（普通生成函数 $\sum a_n x^n$）：</strong> 物体<strong>没有编号（Unlabeled）</strong>！就像拿 2 块相同砖头 + 3 块相同砖头拼成 5 块砖，不用考虑“哪块是 1 号砖”。
+                <br>• <strong>EGF（指数生成函数 $\sum a_n \frac{x^n}{n!}$）：</strong> 物体<strong>有编号 $1, 2, \dots, n$（Labeled）</strong>！比如把 5 名<strong>有名字的同学</strong>分成两组：不仅左边 2 人右边 3 人，还要从 5 人里挑出哪 2 个人去左边——多了一个 <strong>$\binom{5}{2}$</strong>！而 EGF 分母上的 $n!$ 正好自动帮你变出这个 $\binom{n}{k}$！
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>对比维度</th>
+                            <th>普通生成函数 (OGF)</th>
+                            <th>指数生成函数 (EGF)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>定义形式</strong></td>
+                            <td>$F(x) = \sum_{n=0}^\infty a_n x^n$</td>
+                            <td>$F(x) = \sum_{n=0}^\infty a_n \frac{x^n}{n!}$</td>
+                        </tr>
+                        <tr>
+                            <td><strong>适用对象</strong></td>
+                            <td><strong>无标号</strong>组合结构（总和拆解、整数划分、括号）</td>
+                            <td><strong>有标号</strong>集合 $[n]$（排列、环、集合划分、有标号图）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>$a_n \equiv 1$ 时</strong></td>
+                            <td>$\frac{1}{1-x}$</td>
+                            <td>$e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots$</td>
+                        </tr>
+                        <tr>
+                            <td><strong>$a_n = n$ 时</strong></td>
+                            <td>$\frac{x}{(1-x)^2}$</td>
+                            <td>$x e^x = \sum_{n\ge 0} n \frac{x^n}{n!}$</td>
+                        </tr>
+                        <tr>
+                            <td><strong>数列移位运算</strong></td>
+                            <td>$x F(x) = \sum_{n\ge 1} a_{n-1} x^n$（乘 $x$ 右移）</td>
+                            <td>$F'(x) = \sum_{n\ge 0} a_{n+1} \frac{x^n}{n!}$（<strong>求导直接左移！</strong>）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>收敛性</strong></td>
+                            <td>仅当 $a_n$ 至多指数增长才收敛</td>
+                            <td>因为分母有 $n!$，连阶乘增长的数列也能收敛！</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 id="sec-egf-prod">3.2 EGF 乘法公式：为什么多出一个 $\binom{n}{k}$？(<span class="en-term">Slides 35–37</span>)</h3>
+            <div class="callout callout-thm">
+                <div class="callout-title">EGF 乘法定理：$C(x) = A(x) B(x) \implies c_n = \sum_{k=0}^n \binom{n}{k} a_k b_{n-k}$</div>
+                <p><strong>代数推导（Slide 36 展开）：</strong></p>
+                $$A(x)B(x) = \left(\sum_{k=0}^\infty a_k \frac{x^k}{k!}\right)\left(\sum_{m=0}^\infty b_m \frac{x^m}{m!}\right) = \sum_{n=0}^\infty x^n \sum_{k+m=n} \frac{a_k b_m}{k!\, m!} = \sum_{n=0}^\infty \frac{x^n}{n!} \sum_{k=0}^n \underbrace{\frac{n!}{k!\,(n-k)!}}_{\binom{n}{k}} a_k b_{n-k}$$
+                <p style="margin-bottom:0;">
+                    <strong>组合解释（Slide 37）：</strong> 给一个有编号集合 $[n]$，想把它拆成两份，一份建 $A$-结构、另一份建 $B$-结构：先从 $[n]$ 里挑出 $k$ 个编号分给 $A$（<strong>$\binom{n}{k}$</strong> 种挑法！），这 $k$ 个编号建 $A$-结构（$a_k$ 种），剩下 $n-k$ 个编号建 $B$-结构（$b_{n-k}$ 种）！
+                </p>
+            </div>
+
+            <h3 id="sec-egf-comp">3.3 EGF 复合定理 $B(A(x))$（指数公式）(<span class="en-term">Slides 38–39</span>)</h3>
+            <div class="callout callout-thm">
+                <div class="callout-title">定理 (Slide 38–39)：设 $A(x) = \sum_{n\ge 1} a_n \frac{x^n}{n!}$（$a_0=0$）与 $B(x) = \sum_{k\ge 0} b_k \frac{x^k}{k!}$</div>
+                <p>则复合 EGF $C(x) = B(A(x))$ 中 $\frac{x^n}{n!}$ 前面的系数 $c_n$ 精确等于：</p>
+                <p style="font-weight:700; color:var(--accent-amber);">
+                    把有编号集合 $[n]$ 划分为若干个“无序的非空子集”，在每个子集内部装上一种 $A$-结构，最后在这堆子集整体上装一种 $B$-结构的总方案数！
+                </p>
+                <p style="margin-bottom:0; font-size:0.93rem;">
+                    <em>为什么 $B(x)$ 里会有 $\frac{1}{k!}$ 自动消去子集的顺序？</em> 看 $b_k \frac{A(x)^k}{k!}$：分子 $A(x)^k$ 代表“把 $[n]$ 分进 <strong>$k$ 个有编号（有序）的组</strong>，每组建 $A$-结构”；再除以 $k!$，恰好把这 $k$ 个组之间的顺序擦掉，变成“<strong>$k$ 个无序集合</strong>”（即集合划分！），最后再乘上 $b_k$ 给这 $k$ 个集合整体套上 $B$-结构！
+                </p>
+            </div>
+
+            <div class="callout callout-example">
+                <div class="callout-title">两个一学就通的 EGF 秒杀实战（考试高频！）</div>
+                <ul style="margin-bottom:0;">
+                    <li><strong>实战 1：贝尔数 $B(n)$ 的 EGF 是 $e^{e^x - 1}$！</strong>
+                        <br>• 我们要把 $[n]$ 划分成任意个非空子集，每个子集里什么额外结构都不用加（即 $a_m = 1$ 对 $m \ge 1 \implies A(x) = x + \frac{x^2}{2!} + \dots = e^x - 1$）；
+                        <br>• 对这 $k$ 个子集整体也不加额外排序（$b_k = 1 \implies B(x) = e^x$）；
+                        <br>• 直接套 $B(A(x))$：$\sum_{n\ge 0} B(n)\frac{x^n}{n!} = \mathbf{e^{e^x - 1}}$！一行出答案！</li>
+                    <li><strong>实战 2：利用置换 $=$ 集合划分 + 环，秒出 $n!$ 与错排 $D_n$ 的 EGF！</strong>
+                        <br>• 任何置换 $[n]$ 都是把 $[n]$ 分成若干个子集，每个子集围成一个<strong>循环</strong>（长为 $m$ 的圈有 $a_m = (m-1)!$ 种！）。所以单个循环的 EGF 是 $A(x) = \sum_{m\ge 1} (m-1)!\frac{x^m}{m!} = \sum_{m\ge 1}\frac{x^m}{m} = -\ln(1-x)$！
+                        <br>• 如果允许 1-环（所有置换），$B(x)=e^x \implies e^{-\ln(1-x)} = \frac{1}{1-x} = \sum n!\frac{x^n}{n!}$ ✔！
+                        <br>• 如果是<strong>错排 $D_n$（禁止 1-环！）</strong>，只需把 $x$（即 $m=1$ 的项）从 $A(x)$ 里抠掉：$A_{\text{der}}(x) = -\ln(1-x) - x$，套 $e^{A_{\text{der}}(x)} = \mathbf{\frac{e^{-x}}{1-x}}$！一秒推出全错排 EGF！</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 4. 交互实验室 -->
+        <section id="sec-labs" class="module">
+            <h2>
+                <span>4. 初学者交互实验室 (Interactive Beginner Labs)</span>
+                <span class="slide-ref">代数自动推演</span>
+            </h2>
+
+            <!-- Lab 1: Binomial Unimodality & Generalized Expansion -->
+            <div class="interactive-box">
+                <h3 style="margin-top:0; color: var(--accent-cyan);">实验 1：二项式系数单峰柱状图 &amp; 广义二项展开计算器</h3>
+                <p style="font-size:0.92rem; color:var(--text-muted);">直观查看 $(1+x)^n$ 系数“先升后降”的对称山峰形状，或输入任意分数/负数 $\alpha$ 查看广义展开前几项！</p>
+                <div class="control-group">
+                    <div>
+                        <label style="font-size:0.84rem; font-weight:600;">整数 $n$ (单峰柱状图, 2–14):</label><br>
+                        <input id="e3-binom-n" class="calc-input" type="number" min="2" max="14" value="8">
+                    </div>
+                    <button class="calc-btn" onclick="runBinomLab()">画出二项系数峰图</button>
+                </div>
+                <div id="e3-binom-result" class="calc-result" style="margin-bottom:1.1rem;">初始化中...</div>
+
+                <div class="control-group">
+                    <div>
+                        <label style="font-size:0.84rem; font-weight:600;">任意指数 $\alpha$（如 0.5, -2, -3, 1.5）:</label><br>
+                        <input id="e3-gen-a" class="calc-input" type="text" value="0.5">
+                    </div>
+                    <button class="calc-btn" onclick="runGenBinomLab()">展开 $(1+x)^\alpha$ 前 6 项</button>
+                </div>
+                <div id="e3-gen-result" class="calc-result">初始化中...</div>
+            </div>
+
+            <!-- Lab 2: 2nd-Order Recurrence OGF Solver -->
+            <div class="interactive-box">
+                <h3 style="margin-top:0; color: var(--accent-amber);">实验 2：二阶线性递推 OGF 5 步自动求解器 (Slides 18–20)</h3>
+                <p style="font-size:0.92rem; color:var(--text-muted);">输入递推 $a_n = c_1 a_{n-1} + c_2 a_{n-2}$ 与初值 $a_0, a_1$，自动生成 5 步 OGF 方程、部分分式拆分与前 8 项核对！</p>
+                <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+                    <button class="preset-btn" onclick="setRecPreset(1, 5, 5, -6)">例题: aₙ=5aₙ₋₁-6aₙ₋₂ (a₀=1,a₁=5)</button>
+                    <button class="preset-btn" onclick="setRecPreset(0, 1, 1, 1)">斐波那契: aₙ=aₙ₋₁+aₙ₋₂ (0,1)</button>
+                    <button class="preset-btn" onclick="setRecPreset(1, 4, 4, -4)">重根演示: aₙ=4aₙ₋₁-4aₙ₋₂ (1,4)</button>
+                </div>
+                <div class="control-group">
+                    <div><label style="font-size:0.82rem; font-weight:600;">$a_0$:</label><br><input id="e3-a0" class="calc-input" type="number" value="1" style="min-width:75px;"></div>
+                    <div><label style="font-size:0.82rem; font-weight:600;">$a_1$:</label><br><input id="e3-a1" class="calc-input" type="number" value="5" style="min-width:75px;"></div>
+                    <div><label style="font-size:0.82rem; font-weight:600;">$c_1$ ($a_{n-1}$系数):</label><br><input id="e3-c1" class="calc-input" type="number" value="5" style="min-width:85px;"></div>
+                    <div><label style="font-size:0.82rem; font-weight:600;">$c_2$ ($a_{n-2}$系数):</label><br><input id="e3-c2" class="calc-input" type="number" value="-6" style="min-width:85px;"></div>
+                    <button class="calc-btn" onclick="runRecLab()">5 步生成 OGF 与通项</button>
+                </div>
+                <div id="e3-rec-result" class="calc-result">初始化中...</div>
+            </div>
+
+            <!-- Lab 3: Catalan Dyck Paths Explorer -->
+            <div class="interactive-box">
+                <h3 style="margin-top:0; color: var(--accent-emerald);">实验 3：卡特兰数 Dyck 路径与合法括号枚举器 (Slides 25–26)</h3>
+                <p style="font-size:0.92rem; color:var(--text-muted);">选择对数 $n$（$1 \le n \le 4$），列出全部 $C_n$ 个合法括号序列、对应网格路径，并标注“第一对括号拆解 <code>(A)B</code>”！</p>
+                <div class="control-group">
+                    <div>
+                        <label style="font-size:0.84rem; font-weight:600;">选择 $n$:</label><br>
+                        <select id="e3-cat-n" class="calc-input" onchange="runCatLab()">
+                            <option value="1">n = 1 (C₁ = 1)</option>
+                            <option value="2">n = 2 (C₂ = 2)</option>
+                            <option value="3" selected>n = 3 (C₃ = 5)</option>
+                            <option value="4">n = 4 (C₄ = 14)</option>
+                        </select>
+                    </div>
+                    <button class="calc-btn" onclick="runCatLab()">生成全部路径</button>
+                </div>
+                <div id="e3-cat-result" class="calc-result">初始化中...</div>
+            </div>
+        </section>
+
+        <!-- 5. 自测与避坑 -->
+        <section id="sec-practice" class="module">
+            <h2>
+                <span>5. 易错点辨析与初学者自测练习</span>
+                <span class="slide-ref">Self-Check Q&amp;A</span>
+            </h2>
+
+            <details class="faq-item">
+                <summary>
+                    <span>易错辨析 1：到底什么时候用 OGF，什么时候用 EGF？最简单判断口诀是什么？</span>
+                    <span style="color: var(--accent-amber);">[点击展开对比]</span>
+                </summary>
+                <div class="faq-body">
+                    <ul style="margin-bottom:0;">
+                        <li><strong>看物体是不是彼此“贴了不同号码牌 1, 2, ..., n”：</strong>
+                            <br>• 买苹果香蕉梨凑 10 个水果（同类水果长一样，只关心拿几个）、整数划分、递推数列、括号序列 $\implies$ <strong>OGF</strong>（系数直接 $a_n x^n$，相加凑总数）。
+                            <br>• 把 10 个不同字母排成单词、把 $[n]$ 分组再每组排序/围圈、有标号图的连通分支 $\implies$ <strong>EGF</strong>（系数带 $\frac{x^n}{n!}$，因为选出哪 $k$ 个编号归左组必须自带 $\binom{n}{k}$！）。
+                        </li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>自测题 2（Ch 4 求导与代数技巧）：计算组合恒等式 $\sum_{k=0}^n \frac{1}{k+1}\binom{n}{k}$ 的闭合值！</span>
+                    <span style="color: var(--accent-amber);">[点击展开解答]</span>
+                </summary>
+                <div class="faq-body">
+                    <p style="margin-bottom:0;">
+                        <strong>既然 $k$ 在分子用求导，那 $k+1$ 在分母当然用“积分”！</strong>
+                        <br>从 $(1+x)^n = \sum_{k=0}^n \binom{n}{k} x^k$ 出发，两边从 $0$ 到 $1$ 做定积分：
+                        $$\int_0^1 (1+x)^n\,dx = \sum_{k=0}^n \binom{n}{k} \int_0^1 x^k\,dx \implies \left[\frac{(1+x)^{n+1}}{n+1}\right]_0^1 = \sum_{k=0}^n \frac{1}{k+1}\binom{n}{k}$$
+                        所以答案等于 $\mathbf{\frac{2^{n+1} - 1}{n+1}}$！（验算 $n=2$：$1 + \frac{2}{2} + \frac{1}{3} = \frac{7}{3} = \frac{2^3-1}{3}$ ✔！）
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>自测题 3（OGF 水果选购问题）：有无数个苹果（只能买偶数个）、香蕉（最多买 2 个）和橙子（只能买 1 的倍数即任意个）。求凑出 $n$ 个水果的方案数闭合公式！</span>
+                    <span style="color: var(--accent-amber);">[点击展开解答]</span>
+                </summary>
+                <div class="faq-body">
+                    <p style="margin-bottom:0;">
+                        水果无标号，用 OGF 乘法：
+                        <br>• 苹果（偶数个）：$1 + x^2 + x^4 + \dots = \frac{1}{1-x^2}$；
+                        <br>• 香蕉（至多 2 个）：$1 + x + x^2 = \frac{1-x^3}{1-x}$；
+                        <br>• 橙子（任意个）：$1 + x + x^2 + \dots = \frac{1}{1-x}$。
+                        <br>全部乘起来化简！注意 $(1+x+x^2)$ 先留着或注意到 $\frac{1+x+x^2}{(1-x^2)(1-x)}$：
+                        $$F(x) = \frac{1+x+x^2}{(1-x)^2(1+x)} \quad \text{（或者如果是“任意个苹果+香蕉最多1个+...”就更容易约分）}$$
+                        让我们看一个经典的<strong>约分神例</strong>（若苹果买偶数个 $\frac{1}{1-x^2}$，香蕉买至多 1 个 $(1+x)$，橙子买 3 的倍数 $\frac{1}{1-x^3}$ 等）：只要出现 $(1+x)$ 和 $\frac{1}{1-x^2} = \frac{1}{(1-x)(1+x)}$，它们会直接约掉变成 $\frac{1}{(1-x)^2} = \sum (n+1)x^n$！在题目里遇到 $(1+x+x^2)$ 时则可以用 $\frac{1}{(1-x)^2}$ 的移位直接求系数 $[x^n] \frac{1+x+x^2}{1-x^2} \frac{1}{1-x}$！
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>自测题 4（EGF 实战）：用 $A, B, C, D$ 四个字母组成长度为 $n$ 的字符串，要求字母 $A$ 出现<strong>偶数次</strong>，字母 $B$ 出现<strong>至少 1 次</strong>，$C, D$ 次数任意。求方案数 $c_n$！</span>
+                    <span style="color: var(--accent-amber);">[点击展开解答]</span>
+                </summary>
+                <div class="faq-body">
+                    <p><strong>字符串的位置 $1, 2, \dots, n$ 是“有标号的”，所以选 EGF！</strong></p>
+                    <ol style="margin-bottom:0;">
+                        <li>每个字母对应位置集合的 EGF：
+                            <br>• $A$（偶数个位置）：$1 + \frac{x^2}{2!} + \frac{x^4}{4!} + \dots = \frac{e^x + e^{-x}}{2}$；
+                            <br>• $B$（至少 1 个位置）：$x + \frac{x^2}{2!} + \dots = e^x - 1$；
+                            <br>• $C$（任意）：$e^x$；$D$（任意）：$e^x$。</li>
+                        <li>把四个 EGF 乘起来：
+                            $$F(x) = \frac{e^x + e^{-x}}{2} \cdot (e^x - 1) \cdot e^{2x} = \frac{1}{2}\big(e^{4x} - e^{3x} + e^{2x} - e^x\big)$$</li>
+                        <li>读出 $\frac{x^n}{n!}$ 前的系数（利用 $e^{kx} = \sum_{n\ge 0} k^n \frac{x^n}{n!}$）：
+                            $$\mathbf{c_n = \frac{4^n - 3^n + 2^n - 1}{2}} \quad (n \ge 1)$$
+                            <em>验算 $n=1$：</em> 只有 $B$ 能出现，共 $1$ 种；公式给出 $\frac{4-3+2-1}{2} = 1$ ✔！</li>
+                    </ol>
+                </div>
+            </details>
+        </section>
+    </main>
+</div>
+
+<script>
+    function setTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem('math184-theme', theme); } catch (e) {}
+        const icon = document.getElementById('theme-toggle-icon');
+        const text = document.getElementById('theme-toggle-text');
+        if (theme === 'dark') {
+            if (icon) icon.textContent = '🌙';
+            if (text) text.textContent = '深色模式';
+        } else {
+            if (icon) icon.textContent = '☀️';
+            if (text) text.textContent = '浅色模式';
+        }
+        typesetNode(document.body);
+    }
+    function toggleTheme() {
+        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        setTheme(cur === 'dark' ? 'light' : 'dark');
+    }
+    function typesetNode(node) {
+        if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise(node ? [node] : undefined).catch(function(){});
+        }
+    }
+
+    function comb(n, k) {
+        if (k < 0 || k > n) return 0;
+        k = Math.min(k, n - k);
+        let r = 1;
+        for (let i = 1; i <= k; i++) r = (r * (n - i + 1)) / i;
+        return Math.round(r);
+    }
+
+    // Lab 1a: Binomial unimodality bar chart
+    function runBinomLab() {
+        const n = Math.max(2, Math.min(14, parseInt(document.getElementById('e3-binom-n').value, 10) || 8));
+        const out = document.getElementById('e3-binom-result');
+        const vals = Array.from({length: n + 1}, (_, k) => comb(n, k));
+        const maxVal = Math.max(...vals);
+        const barW = 28, gap = 6;
+        const svgW = (n + 1) * (barW + gap) + 30;
+        const svgH = 150;
+        let svg = `<svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}">`;
+        vals.forEach((v, k) => {
+            const h = Math.max(6, Math.round((v / maxVal) * 95));
+            const x = 15 + k * (barW + gap);
+            const y = 115 - h;
+            const isPeak = (v === maxVal);
+            const fill = isPeak ? 'var(--accent-amber)' : 'var(--accent-cyan)';
+            svg += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="3" fill="${fill}" opacity="0.85"/>`;
+            svg += `<text x="${x + barW/2}" y="${y - 4}" font-size="10" fill="var(--text-heading)" text-anchor="middle">${v}</text>`;
+            svg += `<text x="${x + barW/2}" y="133" font-size="11" fill="var(--text-muted)" text-anchor="middle">${k}</text>`;
+        });
+        svg += `</svg>`;
+        out.innerHTML = `
+            <div style="margin-bottom:0.45rem;"><strong>$n=${n}$ 的二项式系数山峰（最高点在 $k = ${Math.floor(n/2)}$${n%2===1 ? ` 和 ${Math.ceil(n/2)}` : ''}，最大值 $= ${maxVal}$）：</strong></div>
+            <div style="overflow-x:auto;">${svg}</div>
+        `;
+        typesetNode(out);
+    }
+
+    // Lab 1b: Generalized binomial (1+x)^alpha
+    function runGenBinomLab() {
+        const a = parseFloat(document.getElementById('e3-gen-a').value);
+        const out = document.getElementById('e3-gen-result');
+        if (isNaN(a)) {
+            out.innerHTML = '<span style="color:var(--accent-rose);">请输入有效的数字指数 $\\alpha$。</span>';
+            typesetNode(out);
+            return;
+        }
+        const terms = ['1'];
+        let coef = 1;
+        for (let k = 1; k <= 5; k++) {
+            coef = coef * (a - k + 1) / k;
+            const rounded = Math.abs(coef - Math.round(coef)) < 1e-9 ? Math.round(coef) : Number(coef.toFixed(4));
+            if (rounded === 0) continue;
+            const sign = rounded >= 0 ? ' + ' : ' - ';
+            const absVal = Math.abs(rounded);
+            terms.push(`${sign}${absVal === 1 ? '' : absVal}${k === 1 ? 'x' : `x^{${k}}`}`);
+        }
+        out.innerHTML = `
+            <div><strong>$(1 + x)^{${a}} = ${terms.join('')} + \\cdots$</strong></div>
+            <div style="font-size:0.88rem; color:var(--text-muted); margin-top:0.35rem;">公式通项第 $k$ 项系数：$\\binom{${a}}{k} = \\frac{(${a})_k}{k!}$</div>
+        `;
+        typesetNode(out);
+    }
+
+    // Lab 2: Recurrence OGF solver
+    function setRecPreset(a0, a1, c1, c2) {
+        document.getElementById('e3-a0').value = a0;
+        document.getElementById('e3-a1').value = a1;
+        document.getElementById('e3-c1').value = c1;
+        document.getElementById('e3-c2').value = c2;
+        runRecLab();
+    }
+    function runRecLab() {
+        const a0 = parseFloat(document.getElementById('e3-a0').value);
+        const a1 = parseFloat(document.getElementById('e3-a1').value);
+        const c1 = parseFloat(document.getElementById('e3-c1').value);
+        const c2 = parseFloat(document.getElementById('e3-c2').value);
+        const out = document.getElementById('e3-rec-result');
+        if ([a0, a1, c1, c2].some(isNaN)) return;
+
+        // First 8 terms directly by recurrence
+        const seq = [a0, a1];
+        for (let n = 2; n < 8; n++) seq.push(c1 * seq[n - 1] + c2 * seq[n - 2]);
+
+        const num0 = a0;
+        const num1 = a1 - c1 * a0;
+        const numStr = `${num0}${num1 >= 0 ? (num1 === 0 ? '' : ` + ${num1}x`) : ` - ${Math.abs(num1)}x`}`;
+        const denStr = `1 ${c1 >= 0 ? `- ${c1}x` : `+ ${Math.abs(c1)}x`} ${c2 >= 0 ? `- ${c2}x^2` : `+ ${Math.abs(c2)}x^2`}`;
+
+        const disc = c1 * c1 + 4 * c2;
+        let solHtml = '';
+        if (disc > 1e-9) {
+            const r1 = (c1 + Math.sqrt(disc)) / 2;
+            const r2 = (c1 - Math.sqrt(disc)) / 2;
+            const A = (num0 * r1 + num1) / (r1 - r2);
+            const B = (num0 * r2 + num1) / (r2 - r1);
+            const fmt = v => Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : v.toFixed(3);
+            solHtml = `
+                <div><strong>特征根（直接拆成 $1 - \\alpha x$）：</strong> $\\alpha_1 = ${fmt(r1)},\\; \\alpha_2 = ${fmt(r2)}$</div>
+                <div style="margin-top:0.35rem;"><strong>部分分式：</strong> $F(x) = \\frac{${fmt(A)}}{1 - (${fmt(r1)})x} + \\frac{${fmt(B)}}{1 - (${fmt(r2)})x}$</div>
+                <div style="margin-top:0.35rem; color:var(--accent-emerald); font-weight:700;">闭合通项公式：$a_n = (${fmt(A)})\\cdot (${fmt(r1)})^n + (${fmt(B)})\\cdot (${fmt(r2)})^n$</div>
+            `;
+        } else if (Math.abs(disc) <= 1e-9) {
+            const r = c1 / 2;
+            const A = num0;
+            const B = num1 + num0 * r;
+            const fmt = v => Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : v.toFixed(3);
+            solHtml = `
+                <div><strong>重根情况 ($\Delta = 0$)：</strong> 分母 $= (1 - (${fmt(r)})x)^2$</div>
+                <div style="margin-top:0.35rem;"><strong>部分分式：</strong> $F(x) = \\frac{${fmt(A)}}{1 - (${fmt(r)})x} + \\frac{${fmt(B)}x}{(1 - (${fmt(r)})x)^2}$</div>
+                <div style="margin-top:0.35rem; color:var(--accent-emerald); font-weight:700;">闭合通项公式：$a_n = \\big(${fmt(A)} + (${fmt(B)})n\\big)\\cdot (${fmt(r)})^n$ （提示：$\\frac{x}{(1-rx)^2} = \\sum n r^{n-1} x^n$！）</div>
+            `;
+        } else {
+            solHtml = `<div style="color:var(--accent-amber);">判别式 $\\Delta = ${disc} < 0$，分母有复共轭根（可用复数指数 / 三角形式求解）。</div>`;
+        }
+
+        out.innerHTML = `
+            <div style="margin-bottom:0.45rem;"><strong>Step 1–3 OGF 方程：</strong> $\\big(${denStr}\\big) F(x) = ${numStr} \\implies F(x) = \\dfrac{${numStr}}{${denStr}}$</div>
+            ${solHtml}
+            <div style="margin-top:0.5rem; font-size:0.9rem; color:var(--text-muted);">递推前 8 项核对 ($n=0\\dots 7$)：<code>${seq.join(', ')}</code></div>
+        `;
+        typesetNode(out);
+    }
+
+    // Lab 3: Catalan Dyck Paths
+    function genDyck(n) {
+        const res = [];
+        function bt(open, close, cur) {
+            if (cur.length === 2 * n) { res.push(cur); return; }
+            if (open < n) bt(open + 1, close, cur + '(');
+            if (close < open) bt(open, close + 1, cur + ')');
+        }
+        bt(0, 0, '');
+        return res;
+    }
+    function runCatLab() {
+        const n = parseInt(document.getElementById('e3-cat-n').value, 10) || 3;
+        const out = document.getElementById('e3-cat-result');
+        const list = genDyck(n);
+        const cards = list.map((s, idx) => {
+            // Find first return split (A)B
+            let bal = 0, splitIdx = 0;
+            for (let i = 0; i < s.length; i++) {
+                bal += (s[i] === '(' ? 1 : -1);
+                if (bal === 0) { splitIdx = i; break; }
+            }
+            const partA = s.slice(1, splitIdx);
+            const partB = s.slice(splitIdx + 1);
+
+            // Mini SVG grid
+            const cell = 14;
+            const sz = n * cell;
+            let pts = [`0,${sz}`];
+            let x = 0, y = 0;
+            for (const ch of s) {
+                if (ch === '(') y++; else x++;
+                pts.push(`${x * cell},${sz - y * cell}`);
+            }
+            const svg = `
+                <svg width="${sz + 10}" height="${sz + 10}" viewBox="-5 -5 ${sz + 10} ${sz + 10}">
+                    <rect x="0" y="0" width="${sz}" height="${sz}" fill="var(--grid-cell-bg)" stroke="var(--grid-cell-stroke)" stroke-width="1"/>
+                    <line x1="0" y1="${sz}" x2="${sz}" y2="0" stroke="var(--accent-rose)" stroke-dasharray="2 2" stroke-width="1"/>
+                    <polyline points="${pts.join(' ')}" fill="none" stroke="var(--accent-emerald)" stroke-width="2.3" stroke-linejoin="round"/>
+                </svg>
+            `;
+            return `
+                <div style="background:var(--bg-card-subtle); border:1px solid var(--border-highlight); border-radius:8px; padding:0.6rem 0.75rem; display:flex; align-items:center; gap:0.75rem;">
+                    ${svg}
+                    <div style="font-size:0.84rem;">
+                        <div><strong>#${idx+1}:</strong> <code>${s}</code></div>
+                        <div style="color:var(--text-muted); font-size:0.78rem;">拆解: <code>(${partA || '∅'})${partB || '∅'}</code></div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        out.innerHTML = `
+            <div style="margin-bottom:0.65rem;"><strong>$n = ${n}$ 共枚举出 $C_{${n}} = ${list.length}$ 条 Dyck 路径 / 括号匹配：</strong></div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:0.65rem;">${cards}</div>
+        `;
+        typesetNode(out);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        let savedTheme = 'dark';
+        try { savedTheme = localStorage.getItem('math184-theme') || 'dark'; } catch (e) {}
+        setTheme(savedTheme);
+        runBinomLab();
+        runGenBinomLab();
+        runRecLab();
+        runCatLab();
+        document.querySelectorAll('details').forEach(el => {
+            el.addEventListener('toggle', () => { if (el.open) typesetNode(el); });
+        });
+    });
+</script>
+</body>
+</html>

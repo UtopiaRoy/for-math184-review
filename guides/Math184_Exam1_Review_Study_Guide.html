@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATH 184 Exam 1 初学者精讲：归纳法、鸽巢原理、基础计数与球盒模型 (Ch 1–3, 5)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                tags: 'ams'
+            },
+            options: {
+                renderActions: { addMenu: [] }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root, html[data-theme="dark"] {
+            --bg-page: #0b0f19;
+            --bg-card: #111827;
+            --bg-card-subtle: #162032;
+            --bg-card-hover: #1e293b;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-heading: #f8fafc;
+            --primary: #3b82f6;
+            --primary-light: #60a5fa;
+            --primary-dark: #1d4ed8;
+            --accent-purple: #c084fc;
+            --accent-emerald: #34d399;
+            --accent-amber: #fbbf24;
+            --accent-rose: #f87171;
+            --accent-cyan: #38bdf8;
+            --border-light: #1e293b;
+            --border-highlight: #334155;
+            --code-bg: #1e293b;
+
+            --callout-def-bg: rgba(30, 58, 138, 0.22);
+            --callout-def-border: rgba(59, 130, 246, 0.38);
+            --callout-def-title: #93c5fd;
+
+            --callout-thm-bg: rgba(88, 28, 135, 0.22);
+            --callout-thm-border: rgba(168, 85, 247, 0.38);
+            --callout-thm-title: #d8b4fe;
+
+            --callout-proof-bg: rgba(6, 78, 59, 0.22);
+            --callout-proof-border: rgba(16, 185, 129, 0.38);
+            --callout-proof-title: #6ee7b7;
+
+            --callout-example-bg: rgba(120, 53, 15, 0.22);
+            --callout-example-border: rgba(245, 158, 11, 0.38);
+            --callout-example-title: #fcd34d;
+
+            --callout-tip-bg: rgba(8, 81, 98, 0.22);
+            --callout-tip-border: rgba(6, 182, 212, 0.38);
+            --callout-tip-title: #67e8f9;
+
+            --callout-warn-bg: rgba(127, 29, 29, 0.22);
+            --callout-warn-border: rgba(248, 113, 113, 0.42);
+            --callout-warn-title: #fca5a5;
+
+            --table-header-bg: #162032;
+            --table-row-hover: #1e293b;
+            --table-border: #1e293b;
+
+            --pill-bg: rgba(59, 130, 246, 0.15);
+            --pill-text: #93c5fd;
+            --pill-border: rgba(59, 130, 246, 0.35);
+
+            --hero-bg: linear-gradient(135deg, #030712 0%, #172554 48%, #0f4c5c 100%);
+            --hero-border: rgba(255, 255, 255, 0.08);
+            --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+            --grid-cell-bg: #1e293b;
+            --grid-cell-stroke: #334155;
+        }
+
+        html[data-theme="light"] {
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-card-subtle: #f8fafc;
+            --bg-card-hover: #f1f5f9;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --text-heading: #0f172a;
+            --primary: #1d4ed8;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e3a8a;
+            --accent-purple: #7c3aed;
+            --accent-emerald: #059669;
+            --accent-amber: #d97706;
+            --accent-rose: #e11d48;
+            --accent-cyan: #0284c7;
+            --border-light: #e2e8f0;
+            --border-highlight: #cbd5e1;
+            --code-bg: #f1f5f9;
+
+            --callout-def-bg: #f0f7ff;
+            --callout-def-border: #bfdbfe;
+            --callout-def-title: #1e40af;
+
+            --callout-thm-bg: #faf5ff;
+            --callout-thm-border: #e9d5ff;
+            --callout-thm-title: #6b21a8;
+
+            --callout-proof-bg: #f0fdf4;
+            --callout-proof-border: #bbf7d0;
+            --callout-proof-title: #166534;
+
+            --callout-example-bg: #fffbeb;
+            --callout-example-border: #fde68a;
+            --callout-example-title: #92400e;
+
+            --callout-tip-bg: #ecfeff;
+            --callout-tip-border: #a5f3fc;
+            --callout-tip-title: #0e7490;
+
+            --callout-warn-bg: #fef2f2;
+            --callout-warn-border: #fecaca;
+            --callout-warn-title: #991b1b;
+
+            --table-header-bg: #f8fafc;
+            --table-row-hover: #f1f5f9;
+            --table-border: #e2e8f0;
+
+            --pill-bg: #e0f2fe;
+            --pill-text: #0369a1;
+            --pill-border: #bae6fd;
+
+            --hero-bg: linear-gradient(135deg, #0f172a 0%, #1e40af 52%, #0284c7 100%);
+            --hero-border: transparent;
+            --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04);
+            --grid-cell-bg: #e2e8f0;
+            --grid-cell-stroke: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.78;
+            font-size: 16px;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        mjx-container, .MathJax { color: inherit !important; }
+        a { color: var(--accent-cyan); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code {
+            background: var(--code-bg);
+            padding: 0.12rem 0.4rem;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9em;
+            color: var(--accent-cyan);
+        }
+
+        header.hero {
+            background: var(--hero-bg);
+            border-bottom: 1px solid var(--hero-border);
+            color: white;
+            padding: 2.5rem 2rem 2.3rem;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.25);
+        }
+        .hero-container { max-width: 1220px; margin: 0 auto; }
+
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.15rem;
+            align-items: center;
+        }
+        .top-nav a {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #e2e8f0;
+            padding: 0.32rem 0.78rem;
+            border-radius: 9999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+        .top-nav a:hover, .top-nav a.active {
+            background: rgba(255, 255, 255, 0.26);
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .badge-group { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .badge {
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(8px);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.75rem; line-height: 1.25; color: #ffffff; }
+        .hero p.subtitle { font-size: 1.05rem; color: #cbd5e1; max-width: 960px; line-height: 1.72; }
+
+        .page-layout {
+            max-width: 1300px;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            padding: 0 1.5rem;
+        }
+        aside.toc-sidebar {
+            position: sticky;
+            top: 1.5rem;
+            height: calc(100vh - 3rem);
+            overflow-y: auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.4rem 1rem;
+            box-shadow: var(--shadow-card);
+        }
+        aside.toc-sidebar h3 {
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 0.9rem;
+            padding-left: 0.5rem;
+        }
+        aside.toc-sidebar ul { list-style: none; }
+        aside.toc-sidebar li { margin-bottom: 0.35rem; }
+        aside.toc-sidebar a {
+            display: block;
+            padding: 0.38rem 0.6rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.86rem;
+            border-radius: 6px;
+            transition: all 0.15s ease;
+        }
+        aside.toc-sidebar a:hover { color: var(--accent-cyan); background: var(--bg-card-hover); text-decoration: none; }
+        .sub-menu { padding-left: 0.8rem; border-left: 2px solid var(--border-highlight); margin: 0.25rem 0 0.45rem 0.6rem; }
+        .sub-menu a { font-size: 0.81rem; padding: 0.24rem 0.5rem; }
+
+        .mobile-toc {
+            display: none;
+            margin-bottom: 1.25rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 0.85rem 1.1rem;
+        }
+        .mobile-toc summary { cursor: pointer; font-weight: 700; color: var(--text-heading); }
+        .mobile-toc ul { list-style: none; margin-top: 0.6rem; padding-left: 0.2rem; line-height: 1.85; font-size: 0.9rem; }
+
+        main.content-area { min-width: 0; }
+        .module {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-card);
+        }
+        .module h2 {
+            font-size: 1.58rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+        .slide-ref {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            padding: 0.18rem 0.6rem;
+            border-radius: 9999px;
+        }
+        .module h3 { font-size: 1.26rem; font-weight: 650; color: var(--text-heading); margin: 1.75rem 0 0.9rem; }
+        .module h4 { font-size: 1.06rem; font-weight: 650; color: var(--text-heading); margin: 1.15rem 0 0.6rem; }
+        .module p { margin-bottom: 0.9rem; }
+        .module ul, .module ol { padding-left: 1.35rem; margin-bottom: 0.9rem; }
+        .module li { margin-bottom: 0.42rem; }
+
+        .en-term {
+            display: inline-block;
+            background: var(--pill-bg);
+            color: var(--pill-text);
+            border: 1px solid var(--pill-border);
+            padding: 0.08rem 0.45rem;
+            border-radius: 5px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0 0.12rem;
+        }
+
+        .intuition-banner {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(168, 85, 247, 0.12));
+            border: 1px solid var(--border-highlight);
+            border-left: 5px solid var(--accent-cyan);
+            border-radius: 10px;
+            padding: 1.05rem 1.25rem;
+            margin: 1rem 0 1.25rem;
+        }
+        .intuition-banner strong.banner-label {
+            color: var(--accent-cyan);
+            display: block;
+            margin-bottom: 0.35rem;
+            font-size: 1.02rem;
+        }
+
+        .callout { border-radius: 8px; padding: 1.15rem 1.3rem; margin: 1.15rem 0; border-left: 5px solid; }
+        .callout-title { font-weight: 700; font-size: 1.03rem; margin-bottom: 0.55rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+        .callout-def { border: 1px solid var(--callout-def-border); border-left: 5px solid var(--primary); background: var(--callout-def-bg); }
+        .callout-def .callout-title { color: var(--callout-def-title); }
+
+        .callout-thm { border: 1px solid var(--callout-thm-border); border-left: 5px solid var(--accent-purple); background: var(--callout-thm-bg); }
+        .callout-thm .callout-title { color: var(--callout-thm-title); }
+
+        .callout-proof { border: 1px solid var(--callout-proof-border); border-left: 5px solid var(--accent-emerald); background: var(--callout-proof-bg); }
+        .callout-proof .callout-title { color: var(--callout-proof-title); }
+
+        .callout-example { border: 1px solid var(--callout-example-border); border-left: 5px solid var(--accent-amber); background: var(--callout-example-bg); }
+        .callout-example .callout-title { color: var(--callout-example-title); }
+
+        .callout-tip { border: 1px solid var(--callout-tip-border); border-left: 5px solid var(--accent-cyan); background: var(--callout-tip-bg); }
+        .callout-tip .callout-title { color: var(--callout-tip-title); }
+
+        .callout-warn { border: 1px solid var(--callout-warn-border); border-left: 5px solid var(--accent-rose); background: var(--callout-warn-bg); }
+        .callout-warn .callout-title { color: var(--callout-warn-title); }
+
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+        .card-mini { background: var(--bg-card-subtle); border: 1px solid var(--border-highlight); border-radius: 8px; padding: 1rem 1.1rem; }
+
+        .step-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.95rem;
+            margin-bottom: 0.9rem;
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 0.95rem 1.15rem;
+        }
+        .step-num {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.85rem;
+        }
+        .step-content { flex: 1; min-width: 0; }
+
+        .table-container { overflow-x: auto; margin: 1.1rem 0 1.5rem; border-radius: 8px; border: 1px solid var(--border-light); }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: var(--bg-card); }
+        th, td { padding: 0.8rem 0.95rem; text-align: left; border-bottom: 1px solid var(--table-border); vertical-align: top; }
+        th { background-color: var(--table-header-bg); color: var(--text-heading); font-weight: 700; border-bottom: 1px solid var(--border-highlight); }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background-color: var(--table-row-hover); }
+
+        .diagram-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin: 1.15rem 0;
+            overflow-x: auto;
+        }
+        .diagram-caption { text-align: center; font-size: 0.86rem; color: var(--text-muted); margin-top: 0.45rem; }
+
+        .interactive-box {
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-highlight);
+            border-radius: 10px;
+            padding: 1.35rem;
+            margin: 1.35rem 0;
+        }
+        .control-group { display: flex; gap: 0.85rem; align-items: flex-end; flex-wrap: wrap; margin-bottom: 1rem; }
+        .calc-input {
+            background: var(--bg-card);
+            border: 1px solid var(--border-highlight);
+            color: var(--text-heading);
+            padding: 0.45rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.93rem;
+            min-width: 120px;
+        }
+        .calc-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .calc-btn:hover { background: var(--primary-light); }
+        .calc-result { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 8px; padding: 1.15rem; overflow-x: auto; }
+
+        details.faq-item {
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 0.9rem 1.2rem;
+            margin-bottom: 0.85rem;
+        }
+        details.faq-item summary {
+            cursor: pointer;
+            font-weight: 650;
+            color: var(--text-heading);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+        details.faq-item[open] { border-color: var(--accent-cyan); }
+        .faq-body { margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px dashed var(--border-highlight); }
+
+        @media (max-width: 960px) {
+            .page-layout { grid-template-columns: 1fr; }
+            aside.toc-sidebar { display: none; }
+            .mobile-toc { display: block; }
+            .two-col { grid-template-columns: 1fr; }
+            .module { padding: 1.35rem; }
+            .hero h1 { font-size: 1.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="hero-container">
+        <nav class="top-nav" aria-label="Study Hub Navigation">
+            <a href="../index.html">🏠 返回总览 (Index)</a>
+            <a href="Math184_Exam1_Review_Study_Guide.html" class="active">📘 Exam 1 精讲</a>
+            <a href="Math184_Exam2_Review_Study_Guide.html">📗 Exam 2 精讲</a>
+            <a href="Math184_Exam3_Review_Study_Guide.html">📙 Exam 3 精讲</a>
+            <a href="Math184_Final_Exam_Review_Study_Guide.html">📕 Final 精讲</a>
+            <a href="../pdfs/Exam1Review.pdf" target="_blank">📄 打开 Exam1Review.pdf</a>
+        </nav>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
+            <div class="badge-group">
+                <span class="badge">MATH 184 Combinatorics</span>
+                <span class="badge">Exam 1 Review</span>
+                <span class="badge">64 Slides 零基础拆解</span>
+                <span class="badge">Ch 1, Ch 2, Ch 3 &amp; Ch 5 (前半)</span>
+            </div>
+            <button id="theme-toggle-btn" onclick="toggleTheme()" style="background: rgba(255,255,255,0.14); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.25); color: white; padding: 0.45rem 0.95rem; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.45rem;">
+                <span id="theme-toggle-icon">🌙</span> <span id="theme-toggle-text">深色模式</span>
+            </button>
+        </div>
+        <h1>MATH 184 Exam 1 初学者保姆级精讲：归纳法、鸽巢原理、基础计数与球盒模型</h1>
+        <p class="subtitle">
+            根据官方复习幻灯片 <a href="../pdfs/Exam1Review.pdf" target="_blank" style="color:#93c5fd; text-decoration:underline;"><code>Exam1Review.pdf</code>（共 64 页）</a> 逐页重制。为了让零基础同学<strong>一看就懂、一学就会</strong>，本讲义把教授幻灯片里省略的“为什么”、“怎么想出来的”和“考场怎么下笔”全部用生活比喻、可视化图解和保姆级手算例题补齐，涵盖 <strong>Ch 2 数学归纳法</strong>、<strong>Ch 1 鸽巢原理</strong>、<strong>Ch 3 基础计数与多项式系数</strong>、以及 <strong>Ch 5 球盒模型、隔板法、斯特林数与贝尔数</strong>。
+        </p>
+    </div>
+</header>
+
+<div class="page-layout">
+    <aside class="toc-sidebar">
+        <h3>Exam 1 目录导航</h3>
+        <ul>
+            <li><a href="#sec-overview">0. 考试规则与全章地图</a></li>
+            <li><a href="#sec-ch2">1. Ch 2：数学归纳法（多米诺骨牌）</a>
+                <div class="sub-menu">
+                    <a href="#sec-ind-normal">1.1 普通归纳法与得分 5 步模板</a>
+                    <a href="#sec-ind-strong">1.2 强归纳法：什么时候用？</a>
+                </div>
+            </li>
+            <li><a href="#sec-ch1">2. Ch 1：鸽巢原理（抽屉原理）</a>
+                <div class="sub-menu">
+                    <a href="#sec-php-basic">2.1 基础鸽巢与 4 步破题法</a>
+                    <a href="#sec-php-apps">2.2 几何装箱 &amp; Dirichlet 逼近补全</a>
+                    <a href="#sec-php-gen">2.3 广义鸽巢原理与临界值构造</a>
+                </div>
+            </li>
+            <li><a href="#sec-ch3">3. Ch 3：基础计数与双计数法</a>
+                <div class="sub-menu">
+                    <a href="#sec-rules">3.1 加法、乘法、指数与广义乘法</a>
+                    <a href="#sec-falling">3.2 不重复排列与下降阶乘 $(n)_k$</a>
+                    <a href="#sec-flowers">3.3 算两次：花束排法与多项式系数</a>
+                    <a href="#sec-binom">3.4 二项式系数 $\binom{n}{k}$ 与核心性质</a>
+                </div>
+            </li>
+            <li><a href="#sec-ch5">4. Ch 5：球盒模型、隔板法与斯特林/贝尔数</a>
+                <div class="sub-menu">
+                    <a href="#sec-4cases">4.1 球与盒子的“可区分性”四象限</a>
+                    <a href="#sec-stars">4.2 相同球放不同盒：隔板法 (Compositions)</a>
+                    <a href="#sec-stirling">4.3 编号球放无编号盒：集合划分与 $S(n,k)$</a>
+                    <a href="#sec-bell">4.4 贝尔数 $B(n)$ 与 $x^n = \sum S(n,k)(x)_k$</a>
+                </div>
+            </li>
+            <li><a href="#sec-labs">5. 初学者交互实验室</a></li>
+            <li><a href="#sec-practice">6. 易错点辨析与自测练习</a></li>
+        </ul>
+    </aside>
+
+    <main class="content-area">
+        <details class="mobile-toc">
+            <summary>☰ 目录导航 (点击展开章节跳转)</summary>
+            <ul>
+                <li><a href="#sec-overview">0. 考试规则与全章地图</a></li>
+                <li><a href="#sec-ch2">1. Ch 2：数学归纳法</a></li>
+                <li><a href="#sec-ch1">2. Ch 1：鸽巢原理</a></li>
+                <li><a href="#sec-ch3">3. Ch 3：基础计数与双计数法</a></li>
+                <li><a href="#sec-ch5">4. Ch 5：球盒模型与 $S(n,k)$ / $B(n)$</a></li>
+                <li><a href="#sec-labs">5. 初学者交互实验室</a></li>
+                <li><a href="#sec-practice">6. 易错点辨析与自测练习</a></li>
+            </ul>
+        </details>
+
+        <!-- 0. 考试规则 -->
+        <section id="sec-overview" class="module">
+            <h2>
+                <span>0. Exam 1 考试规则与全章知识地图</span>
+                <span class="slide-ref">Slides 1–3</span>
+            </h2>
+            <div class="callout callout-tip">
+                <div class="callout-title">Exam 1 考试基本配置</div>
+                <div class="two-col">
+                    <div class="card-mini">
+                        <ul style="margin-bottom:0;">
+                            <li><strong>题量与时间：</strong> 课堂考试，<strong>50 分钟做 4 道大题</strong>（平均每题约 12.5 分钟，思路一定要条件反射！）。</li>
+                            <li><strong>允许携带：</strong> <strong>6 页单面笔记</strong>（<span class="en-term">6 one-sided pages of notes</span>）+ 简单计时表。</li>
+                        </ul>
+                    </div>
+                    <div class="card-mini">
+                        <ul style="margin-bottom:0;">
+                            <li><strong>考试形式：</strong> 随机指定座位，禁用电子设备或其他资料。</li>
+                            <li><strong>核心考点：</strong> Ch 2（归纳法）→ Ch 1（鸽巢原理）→ Ch 3（基本计数）→ Ch 5 前半（球盒、隔板、斯特林与贝尔数）。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="intuition-banner">
+                <strong class="banner-label">💡 这一阶段学什么？一句话串起 4 章：</strong>
+                Exam 1 其实只教了两件事：<strong>① 怎么严密“证明”</strong>（用<strong>归纳法</strong>一步步推，用<strong>鸽巢原理</strong>反证“肯定有重复”）；<strong>② 怎么聪明“数数”</strong>（乘法加法、除掉重复的“算两次”、以及经典的“把球放进盒子里”到底有几种玩法）。
+            </div>
+        </section>
+
+        <!-- 1. Ch 2 数学归纳法 -->
+        <section id="sec-ch2" class="module">
+            <h2>
+                <span>1. Ch 2：数学归纳法（像推倒多米诺骨牌一样证明）</span>
+                <span class="slide-ref">Slides 4–8</span>
+            </h2>
+
+            <div class="intuition-banner">
+                <strong class="banner-label">💡 一分钟大白话直觉：多米诺骨牌游戏</strong>
+                假设前面排着无穷多张多米诺骨牌 $S_1, S_2, S_3, \dots$。我们不需要一张一张手动推倒它们，只要保证两件事：
+                <br>① <strong>第一张骨牌倒了</strong>（Base Case：$S_1$ 成立）；
+                <br>② <strong>只要前面那张倒了，就一定会把下一张撞倒</strong>（Inductive Step：$S_n \implies S_{n+1}$）。
+                <br>那后面所有骨牌 $S_2, S_3, S_4, \dots$ 全部都会乖乖倒下！
+            </div>
+
+            <div class="diagram-panel">
+                <svg width="560" height="120" viewBox="0 0 560 120" aria-label="Dominoes Induction Visual">
+                    <rect x="20" y="38" width="24" height="58" rx="4" transform="rotate(24 32 96)" fill="var(--accent-cyan)" opacity="0.85"/>
+                    <rect x="85" y="38" width="24" height="58" rx="4" transform="rotate(20 97 96)" fill="var(--accent-cyan)" opacity="0.72"/>
+                    <rect x="155" y="34" width="24" height="58" rx="4" transform="rotate(14 167 96)" fill="var(--primary-light)" opacity="0.75"/>
+                    <rect x="235" y="32" width="24" height="58" rx="4" fill="var(--bg-card)" stroke="var(--accent-amber)" stroke-width="2.5"/>
+                    <rect x="305" y="32" width="24" height="58" rx="4" fill="var(--bg-card)" stroke="var(--accent-purple)" stroke-width="2.5"/>
+                    <rect x="375" y="32" width="24" height="58" rx="4" fill="var(--bg-card)" stroke="var(--text-muted)" stroke-width="1.8" stroke-dasharray="4 3"/>
+                    <text x="38" y="22" font-size="12" fill="var(--accent-cyan)" font-weight="700" text-anchor="middle">S₁ 推倒!</text>
+                    <text x="106" y="22" font-size="12" fill="var(--text-muted)" text-anchor="middle">S₂</text>
+                    <text x="172" y="22" font-size="12" fill="var(--text-muted)" text-anchor="middle">S₃</text>
+                    <text x="247" y="22" font-size="12" fill="var(--accent-amber)" font-weight="700" text-anchor="middle">Sₙ (假设成立)</text>
+                    <text x="322" y="22" font-size="12" fill="var(--accent-purple)" font-weight="700" text-anchor="middle">Sₙ₊₁ (推出!)</text>
+                    <text x="455" y="65" font-size="14" fill="var(--text-muted)">…… 无穷继续</text>
+                    <path d="M 262 55 Q 282 40 298 55" fill="none" stroke="var(--accent-emerald)" stroke-width="2.5"/>
+                    <polygon points="298,55 290,48 292,58" fill="var(--accent-emerald)"/>
+                </svg>
+                <div class="diagram-caption">普通归纳法：推倒 $S_1$ + 证明“$S_n$ 能撞倒 $S_{n+1}$” = 全部成立</div>
+            </div>
+
+            <h3 id="sec-ind-normal">1.1 普通归纳法与得分 5 步模板 (<span class="en-term">Mathematical Induction</span>, Slides 4–6)</h3>
+            <div class="callout callout-def">
+                <div class="callout-title">Kane 教授要求的标准书写 5 步模板（缺一步都可能扣分！）</div>
+                <ol style="margin-bottom:0;">
+                    <li><strong>写明命题：</strong> 先用一句话清晰写出你要证的命题 $S_n$。</li>
+                    <li><strong>声明归纳变量：</strong> 明确写 “We prove this by induction on $n$”（千万别让阅卷老师猜你在对哪个字母做归纳！）。</li>
+                    <li><strong>基础情况 (<span class="en-term">Base Case</span>)：</strong> 验证 $n=1$（或题目要求的最小起点 $n=0$）时 $S_1$ 确实成立。</li>
+                    <li><strong>归纳步骤 (<span class="en-term">Inductive Step</span>)：</strong>
+                        <ul>
+                            <li>明确写 “Assume $S_n$ is true for some $n \ge 1$” —— 这叫<strong>归纳假设 (<span class="en-term">Inductive Hypothesis, IH</span>)</strong>；</li>
+                            <li>利用这个假设，通过严谨推导证明 $S_{n+1}$ 也成立。</li>
+                        </ul>
+                    </li>
+                    <li><strong>下结论：</strong> “By mathematical induction, the claim holds for all $n \ge 1$.”</li>
+                </ol>
+            </div>
+
+            <div class="callout callout-example">
+                <div class="callout-title">手把手例题：用标准 5 步证明 $1 + 2 + \dots + n = \frac{n(n+1)}{2}$</div>
+                <p><strong>命题 $S_n$：</strong> 对所有正整数 $n \ge 1$，有 $1 + 2 + \dots + n = \frac{n(n+1)}{2}$。</p>
+                <p><strong>证明：</strong> 我们对正整数 $n$ 使用数学归纳法（induction on $n$）。</p>
+                <ul style="margin-bottom:0;">
+                    <li><strong>Base Case ($n=1$)：</strong> 左边 $= 1$，右边 $= \frac{1(1+1)}{2} = 1$，左边 $=$ 右边，故 $S_1$ 成立。</li>
+                    <li><strong>Inductive Step：</strong> 假设当 $n$ 时成立（IH），即 $1 + 2 + \dots + n = \frac{n(n+1)}{2}$。我们要证 $n+1$ 时也成立：
+                        $$1 + 2 + \dots + n + (n+1) \stackrel{\text{IH}}{=} \frac{n(n+1)}{2} + (n+1) = (n+1)\left(\frac{n}{2} + 1\right) = \frac{(n+1)(n+2)}{2}$$
+                        这正好是把公式里的 $n$ 换成 $n+1$ 的结果！故 $S_{n+1}$ 成立。</li>
+                    <li><strong>结论：</strong> 由数学归纳法，命题对所有 $n \ge 1$ 成立。</li>
+                </ul>
+            </div>
+
+            <h3 id="sec-ind-strong">1.2 强归纳法 (<span class="en-term">Strong Induction</span>, Slides 7–8)</h3>
+            <div class="intuition-banner">
+                <strong class="banner-label">💡 为什么需要“强”归纳法？</strong>
+                普通归纳法只靠“前一张骨牌 $S_n$”来推倒 $S_{n+1}$。但有些题目（比如把一根木棍折成两半、或者斐波那契数列 $F_n = F_{n-1} + F_{n-2}$），我们需要<strong>同时借助好几张前面的骨牌</strong>（比如同时用到 $n/2$、或者同时用到 $n-1$ 和 $n-2$）。这时候就用强归纳法：<strong>假设比 $n$ 小的“所有”情况 $S_1, S_2, \dots, S_{n-1}$ 全都成立</strong>，来推 $S_n$！
+            </div>
+
+            <div class="two-col">
+                <div class="callout callout-def" style="margin:0;">
+                    <div class="callout-title">强归纳法的逻辑结构</div>
+                    <ol style="margin-bottom:0;">
+                        <li>验证基础情况 $S_1$（如果递推用到前两项，有时需要验证 $S_1, S_2$）。</li>
+                        <li><strong>强归纳假设：</strong> 假设对<strong>所有</strong>满足 $1 \le m \lt n$ 的整数，$S_m$ 都成立。</li>
+                        <li>证明 $S_n$ 也成立。</li>
+                    </ol>
+                </div>
+                <div class="callout callout-warn" style="margin:0;">
+                    <div class="callout-title">⚠ 初学者避坑：基础情况够不够？</div>
+                    <p style="margin-bottom:0;">
+                        做强归纳时一定检查“我用到了哪些比 $n$ 小的项？”比如你要用 $S_{n-1}$ 和 $S_{n-2}$ 来推 $S_n$，那在 $n=2$ 的时候 $n-2=0$ 就越界了！所以此时<strong>必须多验证一个 $n=2$ 作为 Base Case</strong>，归纳步骤从 $n \ge 3$ 开始。
+                    </p>
+                </div>
+            </div>
+
+            <div class="callout callout-example">
+                <div class="callout-title">强归纳法经典例题：任何整数 $n \ge 2$ 都能分解成若干个素数的乘积</div>
+                <ul style="margin-bottom:0;">
+                    <li><strong>Base Case ($n=2$)：</strong> $2$ 本身就是素数（1 个素数的乘积），成立！</li>
+                    <li><strong>Inductive Step：</strong> 设对所有 $2 \le m \lt n$ 命题都成立（IH）。考虑 $n$：
+                        <br>• 如果 $n$ 是素数，它本身就是素数乘积，搞定！
+                        <br>• 如果 $n$ 是合数，就能拆成 $n = a \cdot b$，其中 $2 \le a \lt n$ 且 $2 \le b \lt n$（注意这里 $a, b$ 不是 $n-1$，所以普通归纳法会卡住，必须靠强归纳法！）。由 IH，$a$ 和 $b$ 都能写成素数乘积，把它们乘起来就是 $n$ 的素数乘积！证毕。</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 2. Ch 1 鸽巢原理 -->
+        <section id="sec-ch1" class="module">
+            <h2>
+                <span>2. Ch 1：鸽巢原理（抽屉原理）</span>
+                <span class="slide-ref">Slides 9–14</span>
+            </h2>
+
+            <div class="intuition-banner">
+                <strong class="banner-label">💡 一分钟大白话直觉：10 只鸽子飞进 9 个笼子</strong>
+                如果我有 $10$ 只鸽子，却只有 $9$ 个笼子，哪怕我再怎么“平均分配”，前 9 个笼子每个放 1 只，第 10 只鸽子还是得找一个笼子挤进去——于是<strong>至少有一个笼子里住着 $\ge 2$ 只鸽子</strong>！
+            </div>
+
+            <h3 id="sec-php-basic">2.1 基础鸽巢原理与 4 步破题法 (<span class="en-term">Pigeonhole Principle</span>, Slides 9–11)</h3>
+            <div class="callout callout-thm">
+                <div class="callout-title">定理：基础鸽巢原理 &amp; 反证法</div>
+                <p>
+                    把 $n$ 只鸽子放进 $m$ 个抽屉里，只要 <strong>$m \lt n$（鸽子比抽屉多）</strong>，就必定有至少一个抽屉里装了 $\ge 2$ 只鸽子。
+                </p>
+                <p style="margin-bottom:0;">
+                    <strong>一行反证法：</strong> 假设每个抽屉最多只有 $1$ 只鸽子，那么全部抽屉里的鸽子总数 $\le 1 \times m = m \lt n$，与“总共有 $n$ 只鸽子”矛盾！
+                </p>
+            </div>
+
+            <div class="callout callout-tip">
+                <div class="callout-title">考场看到“证明至少有两个……相同/相邻/距离很近”时，必问自己 4 个问题 (Slide 11)</div>
+                <ol style="margin-bottom:0;">
+                    <li><strong>谁是鸽子 (<span class="en-term">Pigeons</span>)？</strong>（你要分配的东西，共有多少个 $n$？）</li>
+                    <li><strong>谁是抽屉 (<span class="en-term">Holes</span>)？</strong>（你要划分的类别/区域，共有多少个 $m$？）</li>
+                    <li><strong>怎么放进去 (<span class="en-term">Assignment</span>)？</strong>（每只鸽子按什么规则对应到唯一一个抽屉？必须清晰定义！）</li>
+                    <li><strong>为什么鸽子比抽屉多？</strong>（明确写出不等式 $n \gt m$！）</li>
+                </ol>
+            </div>
+
+            <h3 id="sec-php-apps">2.2 两大经典应用：单位立方体装箱 &amp; Dirichlet 逼近定理 (<span class="en-term">Slides 12–13</span>)</h3>
+
+            <div class="diagram-panel">
+                <div>
+                    <svg width="240" height="190" viewBox="0 0 240 190" aria-label="Unit cube split into 1000 subcubes">
+                        <!-- Outer cube -->
+                        <rect x="40" y="45" width="120" height="120" fill="var(--bg-card)" stroke="var(--accent-cyan)" stroke-width="2"/>
+                        <polygon points="40,45 76,20 196,20 160,45" fill="var(--pill-bg)" stroke="var(--accent-cyan)" stroke-width="1.8"/>
+                        <polygon points="160,45 196,20 196,140 160,165" fill="var(--pill-bg)" stroke="var(--accent-cyan)" stroke-width="1.8"/>
+                        <!-- Grid lines hinting 10x10x10 -->
+                        <line x1="64" y1="45" x2="64" y2="165" stroke="var(--border-highlight)" stroke-dasharray="3 3"/>
+                        <line x1="88" y1="45" x2="88" y2="165" stroke="var(--border-highlight)" stroke-dasharray="3 3"/>
+                        <line x1="40" y1="69" x2="160" y2="69" stroke="var(--border-highlight)" stroke-dasharray="3 3"/>
+                        <line x1="40" y1="93" x2="160" y2="93" stroke="var(--border-highlight)" stroke-dasharray="3 3"/>
+                        <!-- Highlight one 0.1 subcube -->
+                        <rect x="40" y="45" width="24" height="24" fill="rgba(248, 113, 113, 0.28)" stroke="var(--accent-rose)" stroke-width="2"/>
+                        <circle cx="48" cy="54" r="2.8" fill="var(--accent-amber)"/>
+                        <circle cx="57" cy="63" r="2.8" fill="var(--accent-amber)"/>
+                        <text x="100" y="182" font-size="12" fill="var(--text-muted)" text-anchor="middle">10 × 10 × 10 = 1000 个小立方体</text>
+                        <text x="180" y="95" font-size="11" fill="var(--accent-rose)" font-weight="700">边长 0.1</text>
+                    </svg>
+                    <div class="diagram-caption">Slide 13: 1001 个点放进 1000 个小正方体，必有两点同格！</div>
+                </div>
+
+                <div>
+                    <svg width="260" height="190" viewBox="0 0 260 190" aria-label="Dirichlet interval partition">
+                        <line x1="25" y1="85" x2="235" y2="85" stroke="var(--text-main)" stroke-width="2"/>
+                        <!-- ticks for q=4 -->
+                        <line x1="25" y1="76" x2="25" y2="94" stroke="var(--accent-cyan)" stroke-width="2"/>
+                        <line x1="77" y1="76" x2="77" y2="94" stroke="var(--accent-cyan)" stroke-width="2"/>
+                        <line x1="129" y1="76" x2="129" y2="94" stroke="var(--accent-cyan)" stroke-width="2"/>
+                        <line x1="181" y1="76" x2="181" y2="94" stroke="var(--accent-cyan)" stroke-width="2"/>
+                        <line x1="233" y1="76" x2="233" y2="94" stroke="var(--accent-cyan)" stroke-width="2"/>
+                        <!-- highlight 2nd interval -->
+                        <rect x="77" y="70" width="52" height="30" fill="rgba(52, 211, 153, 0.22)" stroke="var(--accent-emerald)" stroke-width="1.5"/>
+                        <circle cx="89" cy="85" r="4" fill="var(--accent-amber)"/>
+                        <circle cx="116" cy="85" r="4" fill="var(--accent-rose)"/>
+                        <text x="25" y="112" font-size="11" fill="var(--text-muted)" text-anchor="middle">0</text>
+                        <text x="77" y="112" font-size="11" fill="var(--text-muted)" text-anchor="middle">1/q</text>
+                        <text x="129" y="112" font-size="11" fill="var(--text-muted)" text-anchor="middle">2/q</text>
+                        <text x="233" y="112" font-size="11" fill="var(--text-muted)" text-anchor="middle">1</text>
+                        <text x="89" y="60" font-size="11" fill="var(--accent-amber)" text-anchor="middle">{iα}</text>
+                        <text x="118" y="60" font-size="11" fill="var(--accent-rose)" text-anchor="middle">{jα}</text>
+                        <text x="130" y="145" font-size="12" fill="var(--accent-emerald)" text-anchor="middle" font-weight="700">两者距离 &lt; 1/q！</text>
+                    </svg>
+                    <div class="diagram-caption">Slide 12: $q+1$ 个小数部分落进 $q$ 个小区间</div>
+                </div>
+            </div>
+
+            <div class="two-col">
+                <div class="callout callout-proof" style="margin:0;">
+                    <div class="callout-title">例 1：单位立方体装箱 (Slide 13)</div>
+                    <p><strong>题目：</strong> 边长为 1 的正方体里任选 $1001$ 个点，证明必有两点距离 $\le \frac{\sqrt{3}}{10}$。</p>
+                    <ul style="margin-bottom:0;">
+                        <li><strong>抽屉（$1000$ 个）：</strong> 把长、宽、高各自 $10$ 等分，整个大立方体切成 $10 \times 10 \times 10 = 1000$ 个边长为 $0.1$ 的小正方体（边界上的点固定归属某一侧，保证每个点进唯一抽屉）。</li>
+                        <li><strong>鸽子（$1001$ 个）：</strong> 给定的 $1001$ 个点。</li>
+                        <li><strong>结果：</strong> 因为 $1001 \gt 1000$，必有两个点落在同一个 $0.1\times 0.1\times 0.1$ 小正方体里！小正方体内最远的两点是对角两端，立体勾股定理得最大距离为 $\sqrt{0.1^2 + 0.1^2 + 0.1^2} = \frac{\sqrt{3}}{10}$。✔</li>
+                    </ul>
+                </div>
+                <div class="callout callout-proof" style="margin:0;">
+                    <div class="callout-title">例 2：Dirichlet 有理逼近定理补全证明 (Slide 12)</div>
+                    <p><strong>定理：</strong> 任意实数 $\alpha$ 和正整数 $q$，存在整数 $n$ 和 $0 \lt m \le q$ 使 $|\alpha - \frac{n}{m}| \le \frac{1}{mq}$。</p>
+                    <ul style="margin-bottom:0;">
+                        <li><strong>鸽子（$q+1$ 个）：</strong> 取 $0, \{\alpha\}, \{2\alpha\}, \dots, \{q\alpha\}$（其中 $\{x\} = x - \lfloor x \rfloor \in [0, 1)$ 是小数部分）。</li>
+                        <li><strong>抽屉（$q$ 个）：</strong> 把区间 $[0, 1)$ 平均分成 $q$ 段：$[\frac{0}{q}, \frac{1}{q}), [\frac{1}{q}, \frac{2}{q}), \dots, [\frac{q-1}{q}, 1)$。</li>
+                        <li><strong>推导：</strong> 因 $q+1 \gt q$，必有 $0 \le i \lt j \le q$ 使 $\{i\alpha\}$ 与 $\{j\alpha\}$ 在同一小段里，因此它们的差小于段长 $\frac{1}{q}$：
+                        $$|\{j\alpha\} - \{i\alpha\}| = |(j\alpha - \lfloor j\alpha\rfloor) - (i\alpha - \lfloor i\alpha\rfloor)| \lt \frac{1}{q}$$
+                        令 $m = j - i$（必有 $1 \le m \le q$），$n = \lfloor j\alpha\rfloor - \lfloor i\alpha\rfloor \in \mathbb{Z}$，即得 $|m\alpha - n| \lt \frac{1}{q}$，两边除以 $m$ 得 $|\alpha - \frac{n}{m}| \le \frac{1}{mq}$！✔</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 id="sec-php-gen">2.3 广义鸽巢原理与临界值构造 (<span class="en-term">Generalized PHP</span>, Slide 14)</h3>
+            <div class="callout callout-thm">
+                <div class="callout-title">定理：广义鸽巢原理（要保证某抽屉至少有 $k$ 只鸽子）</div>
+                <p>
+                    把 $n$ 只鸽子放进 $m$ 个抽屉。只要 <strong>$n \gt (k-1)m$</strong>（等价于整数最小阈值 $n \ge (k-1)m + 1$），就必定至少有一个抽屉里装了<strong>至少 $k$ 只鸽子</strong>！
+                </p>
+                <p style="margin-bottom:0;">
+                    <strong>反证：</strong> 如果每个抽屉最多只有 $k-1$ 只，那总数 $n \le (k-1)m$，矛盾！
+                    <br><strong>💡 记忆口诀：</strong> 先给每个抽屉都发 $k-1$ 只鸽子（刚好用掉 $(k-1)m$ 只，大家都不够 $k$ 只），只要<strong>再多哪怕 $1$ 只鸽子</strong>，这只鸽子无论进哪个抽屉，那个抽屉立刻达到 $k$ 只！
+                </p>
+            </div>
+            <div class="callout callout-warn">
+                <div class="callout-title">⚠ 考场满分提醒：问“最少需要多少人/个”时，必须证明“少 1 个不行”！</div>
+                <p style="margin-bottom:0;">
+                    例如：“最少多少人，才能保证至少有 3 个人出生在同一个月份？”
+                    <br>• 抽屉 $m=12$ 个月，目标 $k=3$，公式给出 $(3-1)\times 12 + 1 = 25$ 人。
+                    <br>• <strong>但要拿满分必须多写一句紧致性反例：</strong> 如果只有 $24$ 人，可以每个月刚好出生 $2$ 个人，这样没有任何一个月有 $\ge 3$ 人，所以 $24$ 不够，答案确为 $25$！
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. Ch 3 基础计数与双计数法 -->
+        <section id="sec-ch3" class="module">
+            <h2>
+                <span>3. Ch 3：基础计数法则、双计数法与多项式/二项式系数</span>
+                <span class="slide-ref">Slides 15–36</span>
+            </h2>
+
+            <h3 id="sec-rules">3.1 加法、乘法、指数与广义乘法法则 (<span class="en-term">Slides 16–22</span>)</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>四大基础法则</th>
+                            <th>大白话怎么区分？</th>
+                            <th>数学公式</th>
+                            <th>Slide 经典例子</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>加法法则</strong><br><span class="en-term">Addition Rule</span></td>
+                            <td><strong>“分类讨论” / 要么A要么B</strong>（两类不能有重叠！）</td>
+                            <td>$|S \cup T| = |S| + |T|$</td>
+                            <td>选 1 门数学课(3门) <strong>或</strong> 1 门CS课(4门) $= 3+4=7$</td>
+                        </tr>
+                        <tr>
+                            <td><strong>乘法法则</strong><br><span class="en-term">Multiplication Rule</span></td>
+                            <td><strong>“分步完成” / 先选A再选B</strong>（步步独立）</td>
+                            <td>$|S \times T| = |S|\cdot|T|$</td>
+                            <td>配一套穿搭：3 件上衣 $\times$ 4 条裤子 $= 12$ 套</td>
+                        </tr>
+                        <tr>
+                            <td><strong>指数法则</strong><br><span class="en-term">Exponent Rule</span></td>
+                            <td>连续做 $k$ 步，每一步都有<strong>完全相同</strong>的 $n$ 种选择</td>
+                            <td>$n^k$</td>
+                            <td>• $n$ 元素集合的子集总数 $= 2^n$（每个元素选“在/不在”2种）<br>• 函数 $f: X \to Y$ 总数 $= |Y|^{|X|}$（每个 $x$ 独立选 $|Y|$ 个去向）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>广义乘法法则</strong><br><span class="en-term">Generalized Mult.</span></td>
+                            <td>第一步有 $n$ 种选法；<strong>无论第一步选谁，第二步都有 $m$ 种选法</strong>（具体选项可变，但<strong>数量 $m$ 不变</strong>！）</td>
+                            <td>$n \cdot m$</td>
+                            <td>从 5 个人选队长再选副队长：$5 \times 4 = 20$（虽然副队长的候选名单随队长是谁而变化，但人数永远是 4！）</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 id="sec-falling">3.2 不重复排列与下降阶乘 $(n)_k$ (<span class="en-term">Falling Factorials</span>, Slides 23–24)</h3>
+            <div class="callout callout-def">
+                <div class="callout-title">定义：下降阶乘 $(n)_k$</div>
+                <p>
+                    用 $n$ 个字母写一个长度为 $k$、且<strong>字母不能重复</strong>的单词：第 1 位有 $n$ 种选法，第 2 位剩 $n-1$ 种，……第 $k$ 位剩 $n-k+1$ 种。这串乘积在组合数学里专门记为<strong>下降阶乘</strong>：
+                    $$(n)_k := n(n-1)(n-2)\cdots(n-k+1) = \frac{n!}{(n-k)!}$$
+                </p>
+                <p style="margin-bottom:0;">
+                    特例：当 $k = n$ 时（把 $n$ 个不同物品全排一遍），$(n)_n = n!$。规定 $0! = 1$，$(n)_0 = 1$。
+                </p>
+            </div>
+
+            <h3 id="sec-flowers">3.3 算两次（Double Counting）：花束排法与多项式系数 (<span class="en-term">Slides 25–34</span>)</h3>
+            <div class="intuition-banner">
+                <strong class="banner-label">💡 什么是“算两次”(Counting in Two Different Ways)？</strong>
+                这是全课程最强的大招之一！当一个东西不好直接数，但把它“贴上标签”就很好数（比如 $5!$）。我们就用<strong>两种办法</strong>去数“贴好标签的方案总数”：办法 1 直接算 $= 5!$；办法 2 先选好“外观颜色”，再给同色物品贴标签。两边结果必须相等，一除就得到答案！
+            </div>
+
+            <div class="diagram-panel">
+                <svg width="520" height="145" viewBox="0 0 520 145" aria-label="Flower Arranging Double Counting">
+                    <text x="15" y="32" font-size="13" font-weight="700" fill="var(--text-heading)">外观颜色排列: R R B B Y</text>
+                    <circle cx="170" cy="27" r="10" fill="var(--accent-rose)"/>
+                    <circle cx="196" cy="27" r="10" fill="var(--accent-rose)"/>
+                    <circle cx="222" cy="27" r="10" fill="var(--primary-light)"/>
+                    <circle cx="248" cy="27" r="10" fill="var(--primary-light)"/>
+                    <circle cx="274" cy="27" r="10" fill="var(--accent-amber)"/>
+
+                    <line x1="150" y1="52" x2="150" y2="85" stroke="var(--accent-cyan)" stroke-width="2"/>
+                    <polygon points="150,88 145,79 155,79" fill="var(--accent-cyan)"/>
+                    <text x="165" y="72" font-size="12" fill="var(--accent-cyan)" font-weight="600">给同色花贴品种标签：2! × 2! × 1! = 4 种贴法</text>
+
+                    <rect x="15" y="95" width="490" height="38" rx="8" fill="var(--bg-card)" stroke="var(--border-highlight)"/>
+                    <text x="260" y="119" font-size="13" fill="var(--text-heading)" text-anchor="middle" font-family="monospace">R₁R₂B₁B₂Y₁  |  R₂R₁B₁B₂Y₁  |  R₁R₂B₂B₁Y₁  |  R₂R₁B₂B₁Y₁</text>
+                </svg>
+                <div class="diagram-caption">Slides 25–30: 每 1 种颜色排列，贴上标签后都会分裂成 $2!\times 2!\times 1! = 4$ 种带标签排列。总共有 $5!=120$ 种带标签排列，故颜色排列 $= \frac{120}{4} = 30$！</div>
+            </div>
+
+            <div class="callout callout-thm">
+                <div class="callout-title">定理：多项式系数 (<span class="en-term">Multinomial Coefficient</span>, Slides 31–34)</div>
+                <p>
+                    如果要把共 $n = a_1 + a_2 + \dots + a_m$ 个物体排成一排，其中第 1 类有 $a_1$ 个（彼此相同），第 2 类有 $a_2$ 个，……第 $m$ 类有 $a_m$ 个：
+                    $$\binom{n}{a_1, a_2, \dots, a_m} := \frac{n!}{a_1!\, a_2!\, \cdots\, a_m!}$$
+                </p>
+                <p style="margin-bottom:0;">
+                    <strong>证明（算两次）：</strong> 给所有物体编号，总排列数有两种算法：① 直接全排 $= n!$；② 先排颜色（设 $X$ 种），再对每类内部分别编号（$a_1! a_2! \dots a_m!$ 种），共 $X \cdot a_1! a_2! \dots a_m!$。两者相等，一除即得！
+                </p>
+            </div>
+
+            <h3 id="sec-binom">3.4 二项式系数 $\binom{n}{k}$ 与三大核心性质 (<span class="en-term">Binomial Coefficients</span>, Slides 35–36)</h3>
+            <div class="callout callout-def">
+                <div class="callout-title">定义与三大基础恒等式（Slide 36 补全直观解释）</div>
+                <p>从 $n$ 个不同物品里选出 $k$ 个（不讲究顺序），记作 $\binom{n}{k} = \text{nCk} = \frac{n!}{k!(n-k)!}$（相当于只分“被选中 $k$ 个”和“没被选中 $n-k$ 个”两类的多项式系数！）。</p>
+                <ul style="margin-bottom:0;">
+                    <li><strong>边界：</strong> $\binom{n}{0} = 1$（什么都不选只有 1 种方案：空集）。</li>
+                    <li><strong>对称性：</strong> $\binom{n}{k} = \binom{n}{n-k}$（从 $n$ 个里“挑走 $k$ 个”，等价于“留下 $n-k$ 个”）。</li>
+                    <li><strong>帕斯卡恒等式 (<span class="en-term">Pascal's Identity</span>)：</strong> $\binom{n}{k} = \binom{n-1}{k} + \binom{n-1}{k-1}$。
+                        <br><em>大白话证明：</em> 盯住第 $n$ 号同学“小明”。从 $n$ 人里选 $k$ 人组队，只有两类互不重叠的情况：<strong>小明不去</strong>（从剩下 $n-1$ 人里选 $k$ 人，有 $\binom{n-1}{k}$ 种），或者<strong>小明去</strong>（再从剩下 $n-1$ 人里选 $k-1$ 人，有 $\binom{n-1}{k-1}$ 种）！</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 4. Ch 5 球盒模型 -->
+        <section id="sec-ch5" class="module">
+            <h2>
+                <span>4. Ch 5：球盒模型、隔板法、斯特林数与贝尔数</span>
+                <span class="slide-ref">Slides 37–64</span>
+            </h2>
+
+            <div class="intuition-banner">
+                <strong class="banner-label">💡 为什么这章最容易考懵？因为只差两个字，公式完全变了！</strong>
+                把 $n$ 个球放进 $k$ 个盒子里，在读题时第一秒就要画出三问Checklist：
+                <br>① <strong>球有没有编号/颜色？</strong>（可区分 vs 不可区分）
+                <br>② <strong>盒子有没有编号/名字？</strong>（可区分 vs 不可区分）
+                <br>③ <strong>盒子能不能是空的？</strong>（允许空盒 vs 必须非空）
+            </div>
+
+            <h3 id="sec-4cases">4.1 球盒模型的四象限总览 (<span class="en-term">Distinguishability</span>, Slides 38–45)</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>球（Balls）</th>
+                            <th>盒（Bins）</th>
+                            <th>允许空盒吗？</th>
+                            <th>对应数学名字 &amp; 公式</th>
+                            <th>所在课程章节</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="2"><strong>可区分</strong><br>(有编号/红蓝绿)</td>
+                            <td rowspan="2"><strong>可区分</strong><br>(1号盒, 2号盒...)</td>
+                            <td>允许空盒</td>
+                            <td><strong>$k^n$</strong>（每个球独立选 $k$ 个盒之一）</td>
+                            <td>Exam 1 (Slide 44)</td>
+                        </tr>
+                        <tr>
+                            <td>不可空盒</td>
+                            <td><strong>满射数量 $= k!\, S(n,k)$</strong>（用容斥原理）</td>
+                            <td>Exam 2 / Ch 7</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2"><strong>不可区分</strong><br>(全是一模一样的白球)</td>
+                            <td rowspan="2"><strong>可区分</strong><br>(1号盒, 2号盒...)</td>
+                            <td>允许空盒</td>
+                            <td><strong>弱组合 (<span class="en-term">Weak Composition</span>)：$\binom{n+k-1}{n}$</strong></td>
+                            <td><strong>Exam 1 重点 (Slide 49)</strong></td>
+                        </tr>
+                        <tr>
+                            <td>不可空盒</td>
+                            <td><strong>正组合 (<span class="en-term">Composition</span>)：$\binom{n-1}{k-1}$</strong></td>
+                            <td><strong>Exam 1 重点 (Slide 50)</strong></td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2"><strong>可区分</strong><br>(1, 2, ..., n 号球)</td>
+                            <td rowspan="2"><strong>不可区分</strong><br>(一模一样的无标签袋子)</td>
+                            <td>不可空盒</td>
+                            <td><strong>集合划分：第二类斯特林数 $S(n,k)$</strong></td>
+                            <td><strong>Exam 1 重点 (Slide 54)</strong></td>
+                        </tr>
+                        <tr>
+                            <td>允许空盒 / 任意盒</td>
+                            <td><strong>$\sum_{j=1}^k S(n,j)$</strong>；总划分 = <strong>贝尔数 $B(n)$</strong></td>
+                            <td><strong>Exam 1 重点 (Slide 62)</strong></td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2"><strong>不可区分</strong><br>(一模一样的白球)</td>
+                            <td rowspan="2"><strong>不可区分</strong><br>(一模一样的袋子)</td>
+                            <td>不可空盒</td>
+                            <td><strong>整数划分：$p_k(n)$</strong>（无简单闭式）</td>
+                            <td>Exam 2 (Ch 5 后半)</td>
+                        </tr>
+                        <tr>
+                            <td>允许空盒</td>
+                            <td><strong>总划分数：$p(n)$</strong>（Ferrers 图研究）</td>
+                            <td>Exam 2 (Ch 5 后半)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 id="sec-stars">4.2 相同球放不同盒：隔板法 (<span class="en-term">Sticks and Stones / Compositions</span>, Slides 45–51)</h3>
+            <p>
+                因为球长的一模一样，我们只关心“1号盒有几个球、2号盒有几个球……”，也就是非负整数解 $a_1 + a_2 + \dots + a_k = n$。
+            </p>
+
+            <div class="diagram-panel">
+                <div>
+                    <svg width="265" height="125" viewBox="0 0 265 125" aria-label="Weak composition sticks and stones">
+                        <text x="132" y="22" font-size="13" font-weight="700" fill="var(--accent-cyan)" text-anchor="middle">允许空盒（弱组合）：n=5, k=3</text>
+                        <text x="132" y="54" font-size="20" font-family="monospace" fill="var(--text-heading)" text-anchor="middle">o o | | o o o</text>
+                        <text x="132" y="82" font-size="12" fill="var(--text-muted)" text-anchor="middle">代表 2 + 0 + 3 = 5（两根棒紧挨＝空盒！）</text>
+                        <text x="132" y="106" font-size="12" fill="var(--accent-emerald)" font-weight="700" text-anchor="middle">共 n+k-1 个位置，选 n 个放 o ⇒ C(n+k-1, n)</text>
+                    </svg>
+                </div>
+                <div>
+                    <svg width="275" height="125" viewBox="0 0 275 125" aria-label="Non-empty composition gaps">
+                        <text x="137" y="22" font-size="13" font-weight="700" fill="var(--accent-amber)" text-anchor="middle">禁止空盒（正组合）：n=5, k=3</text>
+                        <text x="137" y="54" font-size="19" font-family="monospace" fill="var(--text-heading)" text-anchor="middle">o □ o □ o □ o □ o</text>
+                        <text x="137" y="82" font-size="12" fill="var(--text-muted)" text-anchor="middle">棒子只能插在球中间的 n-1 个 □ 空隙，且每空至多 1 根</text>
+                        <text x="137" y="106" font-size="12" fill="var(--accent-emerald)" font-weight="700" text-anchor="middle">从 n-1 个空隙选 k-1 个放 | ⇒ C(n-1, k-1)</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="callout callout-thm">
+                <div class="callout-title">隔板法三大公式（Slides 49–51）</div>
+                <ul style="margin-bottom:0;">
+                    <li><strong>弱组合（允许空盒，$a_i \ge 0$）：</strong> $\binom{n+k-1}{n} = \binom{n+k-1}{k-1}$。</li>
+                    <li><strong>正组合（禁止空盒，$a_i \ge 1$）：</strong> $\binom{n-1}{k-1}$。</li>
+                    <li><strong>不限制盒子数量 $k$ 的总正组合数（Slide 51）：</strong> 在 $n$ 个球中间的 $n-1$ 个空隙里，<strong>每个空隙独立决定“插板 or 不插板”</strong>（即选任意个空隙构成子集），所以共有 <strong>$2^{n-1}$</strong> 种！（如 $n=3$ 有 $3,\; 2+1,\; 1+2,\; 1+1+1$ 共 $2^2=4$ 种）。</li>
+                </ul>
+            </div>
+
+            <h3 id="sec-stirling">4.3 编号球放无编号盒：集合划分与第二类斯特林数 $S(n,k)$ (<span class="en-term">Slides 52–60</span>)</h3>
+            <div class="intuition-banner">
+                <strong class="banner-label">💡 什么是集合划分？就是把 $n$ 个有名字的人分成 $k$ 个无编号的小组！</strong>
+                如果把 $\{1,2,3,4,5,6\}$ 分成 3 组：$\{1,3,4\}\cup\{2,6\}\cup\{5\}$。因为小组之间<strong>没有编号</strong>（不存在“第1组”还是“第2组”的区别），所以写成 $\{2,6\}\cup\{5\}\cup\{1,3,4\}$ 是<strong>同一种分法</strong>！这样的非空分组方案数，就叫做<strong>第二类斯特林数 $S(n,k)$</strong>。
+            </div>
+
+            <div class="callout callout-def">
+                <div class="callout-title">第二类斯特林数 $S(n,k)$ 必背基础值与递推 (Slides 54–59)</div>
+                <ul>
+                    <li><strong>边界值：</strong> $S(0,0)=1$；$S(n,1)=1$（全班打包成 1 个大组）；$S(n,n)=1$（每个人单独 1 组）。</li>
+                    <li><strong>$S(n, n-1) = \binom{n}{2}$ (Slide 57)：</strong> 要把 $n$ 个人分成 $n-1$ 个非空组，只能有<strong>1 个组有 2 个人</strong>，其余 $n-2$ 个组各 1 人！所以只要从 $n$ 个人里选出那 2 个凑成一组的搭档就行了，共有 $\binom{n}{2}$ 种！</li>
+                    <li><strong>$S(n, 2) = 2^{n-1} - 1$ (Slide 58)：</strong> 把 $n$ 个人分成 2 个非空无编号组。<strong>怎么避免重复？盯住 1 号同学！</strong> 1 号所在的那个组，还可以从剩下的 $\{2, 3, \dots, n\}$ 里挑任意一个子集当队友（共 $2^{n-1}$ 种），但不能全挑走（否则另一组就空了！要减去 1 种）。所以是 $2^{n-1}-1$！</li>
+                    <li><strong>递推公式 (Slide 59)：</strong> $S(n,k) = S(n-1, k-1) + k \cdot S(n-1, k)$。
+                        <br><em>大白话证明：</em> 盯住最后一名同学 $n$ 号，分两种情况：
+                        <br>① $n$ 号自己孤僻地单独成 1 组：前 $n-1$ 人分成 $k-1$ 组，有 $S(n-1, k-1)$ 种；
+                        <br>② $n$ 号加入别人的某个组：先把前 $n-1$ 人分成 $k$ 个互不相同的非空组（有 $S(n-1, k)$ 种），再让 $n$ 号从这 $k$ 个现成的组里挑 1 个加进去（$k$ 种选择），共 $k \cdot S(n-1, k)$ 种！</li>
+                </ul>
+            </div>
+
+            <h3 id="sec-bell">4.4 多项式转换公式 $x^n = \sum S(n,k)(x)_k$ 与贝尔数 $B(n)$ (<span class="en-term">Slides 60–64</span>)</h3>
+            <div class="callout callout-thm">
+                <div class="callout-title">定理 (Slide 60)：普通幂次转换为下降阶乘 $x^n = \sum_{k=0}^n S(n,k)\,(x)_k$</div>
+                <p><strong>初学者最常困惑：这个莫名其妙的公式到底怎么来的？！用“算两次”秒懂！</strong></p>
+                <p>设 $x$ 是一个正整数，考虑一个问题：<strong>把 $n$ 个有编号的球，放进 $x$ 个有编号的盒子里（允许空盒），共有多少种放法？</strong></p>
+                <ul style="margin-bottom:0;">
+                    <li><strong>算法 1（直接放）：</strong> 每个球独立选 $x$ 个盒之一 $\implies x^n$。</li>
+                    <li><strong>算法 2（先分组，再挑盒）：</strong>
+                        <br>① 统计最后到底用了几个非空盒子，设恰好用了 $k$ 个非空盒（$0 \le k \le n$）。
+                        <br>② 把这 $n$ 个编号球分成 $k$ 个无编号的非空堆：有 $S(n,k)$ 种分法；
+                        <br>③ 现在要把这 $k$ 个互不相同的球堆（因为里面的球号不同！），一对一地放进 $x$ 个编号盒子里去（第 1 堆有 $x$ 种盒可选，第 2 堆剩 $x-1$ 种……第 $k$ 堆剩 $x-k+1$ 种）：刚好有 $(x)_k$ 种选法！
+                        <br>把所有 $k$ 加起来：$\sum_k S(n,k)\,(x)_k$！</li>
+                    <li><strong>为什么对任意实数 $x$ 也成立？</strong> 两边都是关于 $x$ 的 $n$ 次多项式，既然在所有无穷多个正整数 $x = 1, 2, 3, \dots$ 上都相等，那它们作为多项式必恒等！✔</li>
+                </ul>
+            </div>
+
+            <div class="callout callout-def">
+                <div class="callout-title">贝尔数 $B(n)$：把 $[n]$ 分成“任意个”非空无编号组的总数 (Slides 61–64)</div>
+                <ul>
+                    <li><strong>定义与求和：</strong> $B(0)=1, B(1)=1, B(2)=2, B(3)=5, B(4)=15$。显然 $B(n) = \sum_{k=0}^n S(n,k)$。</li>
+                    <li><strong>贝尔数递推公式 (Slide 64)：</strong>
+                        $$B(n) = \sum_{k=1}^{n} \binom{n-1}{k-1} B(n-k)$$
+                        <em>大白话证明：</em> 盯住元素 $n$ 所在的那一组！假设这一组总共有 $k$ 个元素（$1 \le k \le n$）。
+                        <br>• 除了 $n$ 自己，还需从剩下 $n-1$ 个元素里挑 $k-1$ 个陪它一组 $\implies \binom{n-1}{k-1}$ 种；
+                        <br>• 剩下还没分组的 $n-k$ 个元素，自己随便怎么划分 $\implies B(n-k)$ 种！对 $k=1\dots n$ 求和即得！（注意：也可以令 $j = n-k$ 写成 $B(n) = \sum_{j=0}^{n-1}\binom{n-1}{j}B(j)$）。</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 5. 交互实验室 -->
+        <section id="sec-labs" class="module">
+            <h2>
+                <span>5. 初学者交互实验室 (Interactive Beginner Labs)</span>
+                <span class="slide-ref">边玩边懂</span>
+            </h2>
+
+            <!-- Lab 1: Balls & Bins Wizard -->
+            <div class="interactive-box">
+                <h3 style="margin-top:0; color: var(--accent-cyan);">实验 1：球盒模型 3 步判定器 &amp; 隔板/斯特林计算器</h3>
+                <p style="font-size:0.92rem; color:var(--text-muted);">做题卡壳分不清公式？直接勾选下面三个问题，立刻得出模型名称、大白话理解、公式以及具体算例（并直观画出隔板或公式拆解）！</p>
+                <div class="control-group">
+                    <div>
+                        <label style="font-size:0.84rem; font-weight:600;">1. 球能区分吗？</label><br>
+                        <select id="e1-ball" class="calc-input" onchange="runBallsLab()">
+                            <option value="dist">可区分（有编号/不同颜色）</option>
+                            <option value="indist" selected>不可区分（全一样的白球）</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size:0.84rem; font-weight:600;">2. 盒子能区分吗？</label><br>
+                        <select id="e1-bin" class="calc-input" onchange="runBallsLab()">
+                            <option value="dist" selected>可区分（1号盒, 2号盒...）</option>
+                            <option value="indist">不可区分（相同袋子）</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size:0.84rem; font-weight:600;">3. 允许空盒吗？</label><br>
+                        <select id="e1-empty" class="calc-input" onchange="runBallsLab()">
+                            <option value="yes" selected>允许空盒 (≥ 0)</option>
+                            <option value="no">不允许空盒 (≥ 1)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size:0.84rem; font-weight:600;">球数 $n$:</label><br>
+                        <input id="e1-n" class="calc-input" type="number" min="1" max="10" value="5" style="min-width:80px;" onchange="runBallsLab()">
+                    </div>
+                    <div>
+                        <label style="font-size:0.84rem; font-weight:600;">盒数 $k$:</label><br>
+                        <input id="e1-k" class="calc-input" type="number" min="1" max="10" value="3" style="min-width:80px;" onchange="runBallsLab()">
+                    </div>
+                    <button class="calc-btn" onclick="runBallsLab()">生成判定与图解</button>
+                </div>
+                <div id="e1-balls-result" class="calc-result">初始化中...</div>
+            </div>
+
+            <!-- Lab 2: PHP Threshold Calculator -->
+            <div class="interactive-box">
+                <h3 style="margin-top:0; color: var(--accent-amber);">实验 2：广义鸽巢临界值与“反例构造器”</h3>
+                <p style="font-size:0.92rem; color:var(--text-muted);">输入抽屉数 $m$ 和目标人数 $k$，帮你算出<strong>保证某个抽屉至少有 $k$ 只鸽子的最少总数</strong>，并自动给出“少 1 只为什么不行”的反例！</p>
+                <div class="control-group">
+                    <div>
+                        <label style="font-size:0.84rem; font-weight:600;">抽屉数量 $m$:</label><br>
+                        <input id="e1-php-m" class="calc-input" type="number" min="1" max="50" value="12">
+                    </div>
+                    <div>
+                        <label style="font-size:0.84rem; font-weight:600;">至少重复次数 $k$:</label><br>
+                        <input id="e1-php-k" class="calc-input" type="number" min="2" max="20" value="3">
+                    </div>
+                    <button class="calc-btn" onclick="runPhpLab()">计算临界鸽子数</button>
+                </div>
+                <div id="e1-php-result" class="calc-result">初始化中...</div>
+            </div>
+        </section>
+
+        <!-- 6. 自测练习 -->
+        <section id="sec-practice" class="module">
+            <h2>
+                <span>6. 考场易错点辨析与零基础自测练习</span>
+                <span class="slide-ref">Self-Check Q&amp;A</span>
+            </h2>
+
+            <details class="faq-item">
+                <summary>
+                    <span>易错辨析 1：到底什么时候是 $\binom{n+k-1}{k-1}$，什么时候是 $\binom{n-1}{k-1}$？老是背反怎么办！</span>
+                    <span style="color: var(--accent-cyan);">[点击展开记忆妙招]</span>
+                </summary>
+                <div class="faq-body">
+                    <p style="margin-bottom:0;">
+                        <strong>超级简单的代特殊值验算法（$n=1, k=2$，即 1 个白球放 2 个不同盒子）：</strong>
+                        <br>• 如果<strong>允许空盒</strong>：明显有 2 种放法（放左边盒 或 放右边盒）。代入 $\binom{n+k-1}{k-1} = \binom{1+2-1}{1} = \binom{2}{1} = 2$ ✔！而 $\binom{1-1}{1}$ 会无意义！
+                        <br>• 如果<strong>禁止空盒</strong>：1 个球放进 2 个非空盒是不可能的（0 种放法）。$\binom{n-1}{k-1} = \binom{0}{1} = 0$ ✔！
+                        <br>或者用转化法：要求每个盒至少 1 个球（$a_i \ge 1$），你就<strong>提前在每个盒子里各塞 1 个保底球</strong>（花掉 $k$ 个球），剩下的 $n-k$ 个球再“允许空盒”地放进去：$\binom{(n-k)+k-1}{k-1} = \binom{n-1}{k-1}$！一次记牢永不背反！
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>自测题 2（鸽巢原理）：从 $\{1, 2, \dots, 20\}$ 中任选 $11$ 个数，证明必有两个数的和等于 $21$。</span>
+                    <span style="color: var(--accent-cyan);">[点击展开标准解答]</span>
+                </summary>
+                <div class="faq-body">
+                    <p><strong>套用 4 步破题法：</strong></p>
+                    <ul style="margin-bottom:0;">
+                        <li><strong>构造抽屉（$10$ 个）：</strong> 把 $\{1, \dots, 20\}$ 两两配成和为 $21$ 的 10 对：
+                            $$\{1, 20\},\; \{2, 19\},\; \{3, 18\},\; \dots,\; \{10, 11\}$$
+                            这 10 对互不重叠且并集恰好覆盖全集 $\{1, \dots, 20\}$。</li>
+                        <li><strong>鸽子（$11$ 个）：</strong> 选出的 $11$ 个数。规则：每个数放进包含它的那一对抽屉中。</li>
+                        <li><strong>结论：</strong> 因为 $11 \gt 10$，由鸽巢原理，必有两个选出的数落在同一对抽屉里——而同一对里的两个数之和恰为 $21$！证毕。</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>自测题 3（多重集排列 + 隔板法）：把字母 <code>M, A, T, H, 1, 8, 4</code> 还是 <code>M, I, S, S, I, S, S, I, P, P, I</code> 重排，如果要求 4 个 <code>I</code> 不能相邻怎么办？</span>
+                    <span style="color: var(--accent-cyan);">[点击展开解答]</span>
+                </summary>
+                <div class="faq-body">
+                    <p><strong>分两步（先排其他，再插空）：</strong></p>
+                    <ol style="margin-bottom:0;">
+                        <li>先把 4 个 <code>I</code> 拿出去，排剩下的 7 个字母（<code>M, S, S, S, S, P, P</code>）：由多项式系数，共有 $\frac{7!}{1!\,4!\,2!} = 105$ 种排法。</li>
+                        <li>这 7 个字母排好后，在它们左右两端和中间一共形成 $7 + 1 = 8$ 个空位：<code>_ X _ X _ X _ X _ X _ X _ X _</code>。因为 4 个 <code>I</code> 彼此相同且不能相邻，只需从这 8 个空位里选 4 个各塞入 1 个 <code>I</code>，有 $\binom{8}{4} = 70$ 种。</li>
+                        <li>乘法法则：总数 $= 105 \times 70 = \mathbf{7350}$ 种！</li>
+                    </ol>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>自测题 4（Ch 5 集合划分）：用 $S(n,k)$ 或 $B(n)$ 表示“把 5 名互不相同的学生分进最多 3 个相同的学习小组（允许空组）”的方案数，并算出具体数字。</span>
+                    <span style="color: var(--accent-cyan);">[点击展开解答]</span>
+                </summary>
+                <div class="faq-body">
+                    <p style="margin-bottom:0;">
+                        学生可区分（编号），小组不可区分（相同），允许空组意味着非空小组数量可以是 $1, 2$ 或 $3$ 个！按非空组数量分类相加：
+                        $$S(5,1) + S(5,2) + S(5,3)$$
+                        • $S(5,1) = 1$；
+                        <br>• $S(5,2) = 2^{5-1} - 1 = 15$；
+                        <br>• $S(5,3)$ 用递推（已知 $S(4,2)=7, S(4,3)=\binom{4}{2}=6$）：$S(5,3) = S(4,2) + 3\,S(4,3) = 7 + 3 \times 6 = 25$。
+                        <br>合计 $= 1 + 15 + 25 = \mathbf{41}$ 种！
+                    </p>
+                </div>
+            </details>
+        </section>
+    </main>
+</div>
+
+<script>
+    function setTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem('math184-theme', theme); } catch (e) {}
+        const icon = document.getElementById('theme-toggle-icon');
+        const text = document.getElementById('theme-toggle-text');
+        if (theme === 'dark') {
+            if (icon) icon.textContent = '🌙';
+            if (text) text.textContent = '深色模式';
+        } else {
+            if (icon) icon.textContent = '☀️';
+            if (text) text.textContent = '浅色模式';
+        }
+        typesetNode(document.body);
+    }
+    function toggleTheme() {
+        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        setTheme(cur === 'dark' ? 'light' : 'dark');
+    }
+    function typesetNode(node) {
+        if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise(node ? [node] : undefined).catch(function(){});
+        }
+    }
+
+    function comb(n, k) {
+        if (k < 0 || k > n) return 0;
+        if (k === 0 || k === n) return 1;
+        k = Math.min(k, n - k);
+        let res = 1;
+        for (let i = 1; i <= k; i++) res = (res * (n - i + 1)) / i;
+        return Math.round(res);
+    }
+
+    function stirling2(n, k) {
+        if (n === 0 && k === 0) return 1;
+        if (n <= 0 || k <= 0 || k > n) return 0;
+        const dp = Array.from({length: n + 1}, () => Array(k + 1).fill(0));
+        dp[0][0] = 1;
+        for (let i = 1; i <= n; i++) {
+            for (let j = 1; j <= Math.min(i, k); j++) {
+                dp[i][j] = dp[i - 1][j - 1] + j * dp[i - 1][j];
+            }
+        }
+        return dp[n][k];
+    }
+
+    function partitionCount(n, k, allowEmpty) {
+        // Exact integer partition dp
+        const dp = Array.from({length: n + 1}, () => Array(k + 1).fill(0));
+        dp[0][0] = 1;
+        for (let i = 1; i <= n; i++) {
+            for (let j = 1; j <= k; j++) {
+                dp[i][j] = dp[i - 1][j - 1] + (i >= j ? dp[i - j][j] : 0);
+            }
+        }
+        if (!allowEmpty) return dp[n][k];
+        let sum = 0;
+        for (let j = 1; j <= Math.min(n, k); j++) sum += dp[n][j];
+        return sum;
+    }
+
+    function fact(n) {
+        let r = 1;
+        for (let i = 2; i <= n; i++) r *= i;
+        return r;
+    }
+
+    function runBallsLab() {
+        const ball = document.getElementById('e1-ball').value;
+        const bin = document.getElementById('e1-bin').value;
+        const empty = document.getElementById('e1-empty').value === 'yes';
+        const n = Math.max(1, Math.min(10, parseInt(document.getElementById('e1-n').value, 10) || 5));
+        const k = Math.max(1, Math.min(10, parseInt(document.getElementById('e1-k').value, 10) || 3));
+        const out = document.getElementById('e1-balls-result');
+
+        let title = '', formula = '', valStr = '', explain = '', visual = '';
+
+        if (ball === 'dist' && bin === 'dist') {
+            if (empty) {
+                title = '可区分球 → 可区分盒（允许空盒）';
+                formula = `${k}^{${n}}`;
+                valStr = Math.pow(k, n).toLocaleString();
+                explain = `每个编号球独立挑一个编号盒，共有 ${k} 种选择，乘 ${n} 次！`;
+            } else {
+                title = '可区分球 → 可区分盒（禁止空盒 / 满射）';
+                const s = stirling2(n, k);
+                const val = fact(k) * s;
+                formula = `${k}! \\cdot S(${n}, ${k})`;
+                valStr = val.toLocaleString();
+                explain = `先用 $S(${n},${k})=${s}$ 把编号球分成 ${k} 个无编号非空组，再乘以 ${k}! 给这 ${k} 组分配盒子编号！（也可用 Ch 7 容斥原理计算）。`;
+            }
+        } else if (ball === 'indist' && bin === 'dist') {
+            if (empty) {
+                title = '相同球 → 可区分盒（弱组合 / 隔板法）';
+                const ans = comb(n + k - 1, k - 1);
+                formula = `\\binom{${n}+${k}-1}{${k}-1} = \\binom{${n+k-1}}{${k-1}}`;
+                valStr = ans.toLocaleString();
+                explain = `一共 ${n} 个 <code>o</code> 和 ${k-1} 根 <code>|</code>，任排一列即可，棒子紧挨着表示中间盒子是空的。`;
+                const sample = 'o'.repeat(Math.min(n, 6)) + (n > 6 ? '...' : '') + '|' .repeat(Math.min(k - 1, 4));
+                visual = `<div style="margin-top:0.55rem; font-family:monospace; background:var(--bg-card-subtle); padding:0.5rem 0.8rem; border-radius:6px;">示例排列之一：${'o'.repeat(n)} ${'|'.repeat(k-1)} （共 ${n+k-1} 个位置）</div>`;
+            } else {
+                title = '相同球 → 可区分盒（正组合 / 插空法）';
+                const ans = comb(n - 1, k - 1);
+                formula = `\\binom{${n}-1}{${k}-1} = \\binom{${n-1}}{${k-1}}`;
+                valStr = ans.toLocaleString();
+                explain = n < k
+                    ? `球数 ${n} 小于盒子数 ${k}，不可能每个盒子都至少有 1 个球，故方案数为 0！`
+                    : `${n} 个球中间有 ${n-1} 个空隙，必须选出 ${k-1} 个不同空隙插板（不能插两端或重叠），保证每个盒子 $\\ge 1$ 个球。`;
+                if (n >= k && n <= 8) {
+                    const arr = [];
+                    for (let i = 0; i < n; i++) {
+                        arr.push('o');
+                        if (i < n - 1) arr.push(i < k - 1 ? '<span style="color:var(--accent-amber); font-weight:700;">|</span>' : '<span style="color:var(--text-muted);">□</span>');
+                    }
+                    visual = `<div style="margin-top:0.55rem; font-family:monospace; background:var(--bg-card-subtle); padding:0.5rem 0.8rem; border-radius:6px;">插空示例：${arr.join(' ')}</div>`;
+                }
+            }
+        } else if (ball === 'dist' && bin === 'indist') {
+            if (!empty) {
+                title = '编号球 → 相同盒（禁止空盒 = 集合划分 $S(n,k)$）';
+                const ans = stirling2(n, k);
+                formula = `S(${n}, ${k})`;
+                valStr = ans.toLocaleString();
+                explain = `正好是第二类斯特林数定义：把 $[${n}]$ 划分为 ${k} 个非空无标号子集。`;
+            } else {
+                title = '编号球 → 相同盒（允许空盒 = $\\sum_{j=1}^k S(n,j)$）';
+                let sum = 0;
+                const terms = [];
+                for (let j = 1; j <= Math.min(n, k); j++) {
+                    const sj = stirling2(n, j);
+                    sum += sj;
+                    terms.push(`S(${n},${j})=${sj}`);
+                }
+                formula = `\\sum_{j=1}^{\\min(${n},${k})} S(${n}, j)`;
+                valStr = sum.toLocaleString();
+                explain = `按实际用了几个非空盒分类相加：${terms.join(' + ')}。当 $k \\ge n$ 时就是贝尔数 $B(${n})$！`;
+            }
+        } else {
+            title = empty ? '相同球 → 相同盒（允许空盒 = 最多 $k$ 部的整数划分）' : '相同球 → 相同盒（禁止空盒 = 恰为 $k$ 部的整数划分 $p_k(n)$）';
+            const ans = partitionCount(n, k, empty);
+            formula = empty ? `\\sum_{j=1}^{${k}} p_j(${n})` : `p_{${k}}(${n})`;
+            valStr = ans.toLocaleString();
+            explain = `球和盒全无编号，相当于把整数 ${n} 拆成${empty ? '至多' : '恰好'} ${k} 个正整数之和（见 Exam 2 第 5 章 Ferrers 图！）。`;
+        }
+
+        out.innerHTML = `
+            <div style="font-size:1.05rem; font-weight:700; color:var(--accent-cyan); margin-bottom:0.45rem;">${title}</div>
+            <div style="margin-bottom:0.45rem;"><strong>公式：</strong> $${formula}$ &nbsp;=&nbsp; <strong style="font-size:1.15rem; color:var(--accent-emerald);">${valStr}</strong></div>
+            <div style="font-size:0.93rem;">${explain}</div>
+            ${visual}
+        `;
+        typesetNode(out);
+    }
+
+    function runPhpLab() {
+        const m = Math.max(1, Math.min(50, parseInt(document.getElementById('e1-php-m').value, 10) || 12));
+        const k = Math.max(2, Math.min(20, parseInt(document.getElementById('e1-php-k').value, 10) || 3));
+        const out = document.getElementById('e1-php-result');
+        const maxFail = (k - 1) * m;
+        const minSuccess = maxFail + 1;
+
+        out.innerHTML = `
+            <div style="margin-bottom:0.5rem;">
+                <strong>最少需要鸽子数：</strong> $(${k} - 1) \\times ${m} + 1 = \\mathbf{${minSuccess}}$ 只！
+            </div>
+            <div style="font-size:0.93rem; margin-bottom:0.4rem;">
+                <strong>✔ 为什么 ${minSuccess} 只肯定行？</strong> 假设每个抽屉最多只有 ${k-1} 只鸽子，总数最多只能有 $(${k}-1)\\times ${m} = ${maxFail}$ 只，装不下 ${minSuccess} 只鸽子，矛盾！所以必有至少一个抽屉达到 $\\ge ${k}$ 只。
+            </div>
+            <div style="font-size:0.93rem; color:var(--accent-amber);">
+                <strong>✘ 为什么少 1 只（${maxFail} 只）不行？（紧致性反例）</strong> 我们可以把 ${maxFail} 只鸽子“均匀撒进”这 ${m} 个抽屉里，每个抽屉刚好放 ${k-1} 只，没有任何一个抽屉到达 ${k} 只！
+            </div>
+        `;
+        typesetNode(out);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        let savedTheme = 'dark';
+        try { savedTheme = localStorage.getItem('math184-theme') || 'dark'; } catch (e) {}
+        setTheme(savedTheme);
+        runBallsLab();
+        runPhpLab();
+        document.querySelectorAll('details').forEach(el => {
+            el.addEventListener('toggle', () => { if (el.open) typesetNode(el); });
+        });
+    });
+</script>
+</body>
+</html>

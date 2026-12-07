@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATH 184 组合数学总览中心 — 全部讲义与 PDF 资料汇总</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: { renderActions: { addMenu: [] } }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root, html[data-theme="dark"] {
+            --bg-page: #0b0f19;
+            --bg-card: #111827;
+            --bg-card-subtle: #162032;
+            --bg-card-hover: #1e293b;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-heading: #f8fafc;
+            --primary: #3b82f6;
+            --primary-light: #60a5fa;
+            --accent-purple: #c084fc;
+            --accent-emerald: #34d399;
+            --accent-amber: #fbbf24;
+            --accent-rose: #f87171;
+            --accent-cyan: #38bdf8;
+            --border-light: #1e293b;
+            --border-highlight: #334155;
+            --code-bg: #1e293b;
+            --hero-bg: linear-gradient(135deg, #030712 0%, #1e1b4b 45%, #0f4c5c 100%);
+            --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.35);
+            --table-header-bg: #162032;
+            --table-row-hover: #1e293b;
+            --pill-bg: rgba(56, 189, 248, 0.14);
+            --pill-border: rgba(56, 189, 248, 0.32);
+        }
+
+        html[data-theme="light"] {
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-card-subtle: #f8fafc;
+            --bg-card-hover: #f1f5f9;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --text-heading: #0f172a;
+            --primary: #1d4ed8;
+            --primary-light: #3b82f6;
+            --accent-purple: #7c3aed;
+            --accent-emerald: #059669;
+            --accent-amber: #d97706;
+            --accent-rose: #e11d48;
+            --accent-cyan: #0284c7;
+            --border-light: #e2e8f0;
+            --border-highlight: #cbd5e1;
+            --code-bg: #f1f5f9;
+            --hero-bg: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0284c7 100%);
+            --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.05);
+            --table-header-bg: #f8fafc;
+            --table-row-hover: #f1f5f9;
+            --pill-bg: #e0f2fe;
+            --pill-border: #bae6fd;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.72;
+            font-size: 16px;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        a { color: var(--accent-cyan); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code {
+            background: var(--code-bg);
+            padding: 0.12rem 0.42rem;
+            border-radius: 5px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.88em;
+            color: var(--accent-cyan);
+        }
+
+        header.hero {
+            background: var(--hero-bg);
+            color: white;
+            padding: 3rem 1.75rem 2.6rem;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.28);
+        }
+        .container { max-width: 1220px; margin: 0 auto; }
+
+        .badge-group { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .badge {
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(8px);
+            padding: 0.26rem 0.78rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+        .hero h1 { font-size: 2.3rem; font-weight: 800; line-height: 1.24; margin-bottom: 0.8rem; color: #ffffff; }
+        .hero p.subtitle { font-size: 1.06rem; color: #cbd5e1; max-width: 920px; margin-bottom: 1.4rem; }
+
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+        .btn-hero-primary {
+            background: #38bdf8;
+            color: #030712;
+            padding: 0.62rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.94rem;
+            text-decoration: none;
+            transition: transform 0.15s, opacity 0.15s;
+        }
+        .btn-hero-primary:hover { transform: translateY(-1px); opacity: 0.94; text-decoration: none; }
+        .btn-hero-secondary {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            padding: 0.62rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.94rem;
+            text-decoration: none;
+            transition: background 0.15s;
+        }
+        .btn-hero-secondary:hover { background: rgba(255, 255, 255, 0.24); text-decoration: none; }
+
+        main { max-width: 1220px; margin: 2rem auto 3rem; padding: 0 1.5rem; }
+
+        .section-title {
+            font-size: 1.48rem;
+            font-weight: 750;
+            color: var(--text-heading);
+            margin: 2.2rem 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .section-sub { font-size: 0.92rem; color: var(--text-muted); font-weight: 400; }
+
+        /* Roadmap */
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        .road-step {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-top: 4px solid var(--accent-cyan);
+            border-radius: 10px;
+            padding: 1rem 1.1rem;
+            box-shadow: var(--shadow-card);
+        }
+        .road-step.e2 { border-top-color: var(--accent-emerald); }
+        .road-step.e3 { border-top-color: var(--accent-amber); }
+        .road-step.ef { border-top-color: var(--accent-purple); }
+        .road-step .step-tag { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25rem; }
+        .road-step h3 { font-size: 1.04rem; color: var(--text-heading); margin-bottom: 0.35rem; }
+        .road-step p { font-size: 0.86rem; color: var(--text-muted); margin: 0; }
+
+        /* Exam Cards Grid */
+        .exam-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.35rem;
+        }
+        .exam-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 1.55rem;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.2s, transform 0.15s;
+        }
+        .exam-card:hover { border-color: var(--border-highlight); transform: translateY(-2px); }
+
+        .card-header { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.7rem; flex-wrap: wrap; }
+        .card-pill {
+            padding: 0.22rem 0.68rem;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border: 1px solid;
+        }
+        .pill-blue { background: rgba(59,130,246,0.16); color: #93c5fd; border-color: rgba(59,130,246,0.38); }
+        .pill-green { background: rgba(16,185,129,0.16); color: #6ee7b7; border-color: rgba(16,185,129,0.38); }
+        .pill-amber { background: rgba(245,158,11,0.16); color: #fcd34d; border-color: rgba(245,158,11,0.38); }
+        .pill-purple { background: rgba(168,85,247,0.16); color: #d8b4fe; border-color: rgba(168,85,247,0.38); }
+        html[data-theme="light"] .pill-blue { color: #1d4ed8; }
+        html[data-theme="light"] .pill-green { color: #047857; }
+        html[data-theme="light"] .pill-amber { color: #b45309; }
+        html[data-theme="light"] .pill-purple { color: #6d28d9; }
+
+        .exam-card h3 { font-size: 1.25rem; color: var(--text-heading); margin-bottom: 0.55rem; }
+        .exam-card p.desc { font-size: 0.94rem; color: var(--text-main); margin-bottom: 0.9rem; }
+
+        .topic-chips { display: flex; flex-wrap: wrap; gap: 0.42rem; margin-bottom: 1.15rem; }
+        .topic-chip {
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-highlight);
+            color: var(--text-main);
+            padding: 0.22rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.81rem;
+            text-decoration: none;
+            transition: border-color 0.15s, color 0.15s;
+        }
+        .topic-chip:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); text-decoration: none; }
+
+        .card-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; padding-top: 0.95rem; border-top: 1px solid var(--border-light); }
+        .btn-guide {
+            flex: 1;
+            min-width: 170px;
+            text-align: center;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 0.58rem 0.95rem;
+            border-radius: 8px;
+            font-weight: 650;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: opacity 0.15s;
+        }
+        .btn-guide:hover { opacity: 0.9; text-decoration: none; }
+        .btn-pdf {
+            flex: 1;
+            min-width: 155px;
+            text-align: center;
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-highlight);
+            color: var(--text-heading);
+            padding: 0.58rem 0.95rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: border-color 0.15s, color 0.15s;
+        }
+        .btn-pdf:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); text-decoration: none; }
+
+        /* Cheatsheet Spotlight */
+        .spotlight-card {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(168, 85, 247, 0.12));
+            border: 1px solid var(--border-highlight);
+            border-left: 6px solid var(--accent-cyan);
+            border-radius: 14px;
+            padding: 1.5rem 1.65rem;
+            margin-top: 1.4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            box-shadow: var(--shadow-card);
+        }
+        .spotlight-info { flex: 1; min-width: 280px; }
+        .spotlight-info h3 { font-size: 1.22rem; color: var(--text-heading); margin-bottom: 0.45rem; }
+        .spotlight-info p { font-size: 0.94rem; color: var(--text-main); margin-bottom: 0; }
+
+        /* File Inventory Table */
+        .panel-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.4rem;
+            box-shadow: var(--shadow-card);
+        }
+        .table-container { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border-light); }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        th, td { padding: 0.8rem 0.95rem; text-align: left; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
+        th { background-color: var(--table-header-bg); color: var(--text-heading); font-weight: 700; border-bottom: 1px solid var(--border-highlight); }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background-color: var(--table-row-hover); }
+
+        /* Searchable Chapter Index */
+        .search-bar {
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-highlight);
+            color: var(--text-heading);
+            padding: 0.55rem 0.95rem;
+            border-radius: 8px;
+            font-size: 0.94rem;
+        }
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .chapter-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 1.05rem 1.15rem;
+            box-shadow: var(--shadow-card);
+        }
+        .chapter-card h4 { font-size: 1.02rem; color: var(--text-heading); margin-bottom: 0.35rem; }
+        .chapter-card p { font-size: 0.87rem; color: var(--text-muted); margin-bottom: 0.7rem; }
+        .chapter-links { display: flex; flex-wrap: wrap; gap: 0.55rem; font-size: 0.83rem; font-weight: 600; }
+
+        footer.site-footer {
+            max-width: 1220px;
+            margin: 2.5rem auto 2rem;
+            padding: 1.25rem 1.5rem 0;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 960px) {
+            .roadmap-grid { grid-template-columns: 1fr 1fr; }
+            .exam-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 1.72rem; }
+        }
+        @media (max-width: 560px) {
+            .roadmap-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
+            <div class="badge-group">
+                <span class="badge">MATH 184 Enumerative Combinatorics</span>
+                <span class="badge">Fall 2026 · Prof. Daniel Kane</span>
+                <span class="badge">4 份零基础 HTML 精讲</span>
+                <span class="badge">5 份原版 / 速查 PDF</span>
+            </div>
+            <button id="theme-toggle-btn" onclick="toggleTheme()" style="background: rgba(255,255,255,0.14); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.25); color: white; padding: 0.45rem 0.95rem; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.45rem;">
+                <span id="theme-toggle-icon">🌙</span> <span id="theme-toggle-text">深色模式</span>
+            </button>
+        </div>
+        <h1>MATH 184 组合数学全套复习总览中心</h1>
+        <p class="subtitle">
+            本站点将工作区内全部 <strong>5 份 PDF 资料</strong>（3 份期中复习幻灯片、1 份期末复习幻灯片、1 份 12 页期末考场速查手册）与 <strong>4 份初学者友好 HTML 精讲讲义</strong>统一整理归档。每一份讲义都把原版幻灯片的简略提纲改写成了<strong>大白话直觉 + SVG 可视图解 + 完整手算步骤 + 交互实验室</strong>，零基础也能一学就明白！
+        </p>
+        <div class="hero-actions">
+            <a class="btn-hero-primary" href="guides/Math184_Exam1_Review_Study_Guide.html">🚀 从 Exam 1 开始系统复习</a>
+            <a class="btn-hero-secondary" href="guides/Math184_Final_Exam_Review_Study_Guide.html">📕 直达 Final 期末全景精讲</a>
+            <a class="btn-hero-secondary" href="pdfs/Math184_Final_Cheatsheet.pdf" target="_blank">📋 打开 12 页考场 Cheatsheet PDF</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- 1. 学习路线图 -->
+    <div class="section-title">
+        <span>一、四阶段学习路线图 (Study Roadmap)</span>
+        <span class="section-sub">按课程章节顺序循序渐进，覆盖全部 Ch 1–8, 14, 16</span>
+    </div>
+    <div class="roadmap-grid">
+        <div class="road-step">
+            <div class="step-tag">Stage 1 · Exam 1</div>
+            <h3>归纳、抽屉与球盒</h3>
+            <p>Ch 2 归纳法 · Ch 1 鸽巢原理 · Ch 3 基础计数 · Ch 5 隔板法与 $S(n,k)$ / $B(n)$</p>
+        </div>
+        <div class="road-step e2">
+            <div class="step-tag">Stage 2 · Exam 2</div>
+            <h3>划分、轮换与容斥</h3>
+            <p>Ch 5 Ferrers 图与欧拉划分 · Ch 6 循环 CCN 与奇偶环 · Ch 7 容斥原理</p>
+        </div>
+        <div class="road-step e3">
+            <div class="step-tag">Stage 3 · Exam 3</div>
+            <h3>二项式与生成函数</h3>
+            <p>Ch 4 二项式定理与展开 · Ch 8 OGF 解递推、部分分式、卡特兰数与 EGF</p>
+        </div>
+        <div class="road-step ef">
+            <div class="step-tag">Stage 4 · Final Exam</div>
+            <h3>模式回避、偏序与总汇</h3>
+            <p>Ch 14 栈排序与模式回避 · Ch 16 偏序集、Dilworth 与莫比乌斯反演 + 全期复习</p>
+        </div>
+    </div>
+
+    <!-- 2. 核心讲义与原版 PDF 汇总卡片 -->
+    <div class="section-title">
+        <span>二、各场考试讲义与官方原版 PDF 汇总 (Study Materials &amp; PDFs)</span>
+        <span class="section-sub">每场考试均可直接打开「初学者精讲网页」或「原版幻灯片 PDF」</span>
+    </div>
+
+    <div class="exam-grid">
+        <!-- Exam 1 Card -->
+        <article class="exam-card">
+            <div>
+                <div class="card-header">
+                    <span class="card-pill pill-blue">Midterm 1 · 64 Slides</span>
+                    <span style="font-size:0.84rem; color:var(--text-muted);">Ch 1, Ch 2, Ch 3, Ch 5(前半)</span>
+                </div>
+                <h3>📘 Exam 1：归纳法、鸽巢原理、基础计数与球盒模型</h3>
+                <p class="desc">
+                    零基础入门组合数学！用“多米诺骨牌”理解归纳法与强归纳法，用“苹果放抽屉”搞定鸽巢与 Dirichlet 逼近，补全“算两次”与球盒模型 4 象限、隔板法、第二类斯特林数 $S(n,k)$ 和贝尔数 $B(n)$。
+                </p>
+                <div class="topic-chips">
+                    <a class="topic-chip" href="guides/Math184_Exam1_Review_Study_Guide.html#sec-ch2">多米诺归纳法</a>
+                    <a class="topic-chip" href="guides/Math184_Exam1_Review_Study_Guide.html#sec-ch1">鸽巢 &amp; Dirichlet</a>
+                    <a class="topic-chip" href="guides/Math184_Exam1_Review_Study_Guide.html#sec-flowers">花束算两次</a>
+                    <a class="topic-chip" href="guides/Math184_Exam1_Review_Study_Guide.html#sec-stars">隔板法 (Compositions)</a>
+                    <a class="topic-chip" href="guides/Math184_Exam1_Review_Study_Guide.html#sec-stirling">斯特林 $S(n,k)$ &amp; $B(n)$</a>
+                    <a class="topic-chip" href="guides/Math184_Exam1_Review_Study_Guide.html#sec-labs">🧪 球盒判定实验</a>
+                </div>
+            </div>
+            <div class="card-actions">
+                <a class="btn-guide" href="guides/Math184_Exam1_Review_Study_Guide.html">📖 打开 Exam 1 初学者精讲</a>
+                <a class="btn-pdf" href="pdfs/Exam1Review.pdf" target="_blank">📄 Exam1Review.pdf (64页)</a>
+            </div>
+        </article>
+
+        <!-- Exam 2 Card -->
+        <article class="exam-card">
+            <div>
+                <div class="card-header">
+                    <span class="card-pill pill-green">Midterm 2 · 54 Slides</span>
+                    <span style="font-size:0.84rem; color:var(--text-muted);">Ch 5(后半), Ch 6, Ch 7</span>
+                </div>
+                <h3>📗 Exam 2：整数划分、Ferrers 图、置换 CCN 与容斥原理</h3>
+                <p class="desc">
+                    专门攻克期中最抽象的双射证明！手把手演示 Ferrers 图共轭翻转、“剥洋葱”L-分解、奇部 ↔ 互异部二进制转换、置换规范循环记号 CCN 擦括号还原、$\text{EVEN}(2m)=\text{ODD}(2m)$ 逆算法，以及容斥原理错排与满射。
+                </p>
+                <div class="topic-chips">
+                    <a class="topic-chip" href="guides/Math184_Exam2_Review_Study_Guide.html#sec-conjugate">Ferrers 与 L-分解</a>
+                    <a class="topic-chip" href="guides/Math184_Exam2_Review_Study_Guide.html#sec-euler-bin">奇部↔互异二进制</a>
+                    <a class="topic-chip" href="guides/Math184_Exam2_Review_Study_Guide.html#sec-ccn">规范循环 CCN</a>
+                    <a class="topic-chip" href="guides/Math184_Exam2_Review_Study_Guide.html#sec-cycle-count">第一类斯特林 $c(n,k)$</a>
+                    <a class="topic-chip" href="guides/Math184_Exam2_Review_Study_Guide.html#sec-even-odd">EVEN(2m)=ODD(2m)</a>
+                    <a class="topic-chip" href="guides/Math184_Exam2_Review_Study_Guide.html#sec-ch7-pie">容斥原理 PIE</a>
+                </div>
+            </div>
+            <div class="card-actions">
+                <a class="btn-guide" style="background:#059669;" href="guides/Math184_Exam2_Review_Study_Guide.html">📖 打开 Exam 2 初学者精讲</a>
+                <a class="btn-pdf" href="pdfs/Exam2Review.pdf" target="_blank">📄 Exam2Review.pdf (54页)</a>
+            </div>
+        </article>
+
+        <!-- Exam 3 Card -->
+        <article class="exam-card">
+            <div>
+                <div class="card-header">
+                    <span class="card-pill pill-amber">Midterm 3 · 39 Slides</span>
+                    <span style="font-size:0.84rem; color:var(--text-muted);">Ch 4 &amp; Ch 8</span>
+                </div>
+                <h3>📙 Exam 3：二项式定理与生成函数 (OGF / 卡特兰 / EGF)</h3>
+                <p class="desc">
+                    把数列塞进“多项式购物袋”用代数求解！含二项式求导、Vandermonde 卷积、单峰比值、广义二项展开，以及超详细的 5 步 OGF 解递推与部分分式、卡特兰数 $\sqrt{1-4x}$ 全推导、和 OGF vs EGF（无标号 vs 有标号）核心分辨。
+                </p>
+                <div class="topic-chips">
+                    <a class="topic-chip" href="guides/Math184_Exam3_Review_Study_Guide.html#sec-binom-apps">求导 &amp; Vandermonde</a>
+                    <a class="topic-chip" href="guides/Math184_Exam3_Review_Study_Guide.html#sec-multi-gen">广义二项展开</a>
+                    <a class="topic-chip" href="guides/Math184_Exam3_Review_Study_Guide.html#sec-rec">5步解递推与部分分式</a>
+                    <a class="topic-chip" href="guides/Math184_Exam3_Review_Study_Guide.html#sec-catalan">卡特兰数推导</a>
+                    <a class="topic-chip" href="guides/Math184_Exam3_Review_Study_Guide.html#sec-egf-vs-ogf">OGF vs EGF 对比</a>
+                    <a class="topic-chip" href="guides/Math184_Exam3_Review_Study_Guide.html#sec-egf-comp">指数公式 $B(A(x))$</a>
+                </div>
+            </div>
+            <div class="card-actions">
+                <a class="btn-guide" style="background:#d97706;" href="guides/Math184_Exam3_Review_Study_Guide.html">📖 打开 Exam 3 初学者精讲</a>
+                <a class="btn-pdf" href="pdfs/Exam3Review.pdf" target="_blank">📄 Exam3Review.pdf (39页)</a>
+            </div>
+        </article>
+
+        <!-- Final Exam Card -->
+        <article class="exam-card">
+            <div>
+                <div class="card-header">
+                    <span class="card-pill pill-purple">Final Exam · 59 Slides</span>
+                    <span style="font-size:0.84rem; color:var(--text-muted);">Ch 14 &amp; Ch 16 + Ch 1–8 总复习</span>
+                </div>
+                <h3>📕 Final Exam：模式回避、偏序集、Dilworth 与莫比乌斯反演</h3>
+                <p class="desc">
+                    期末两大压轴新章节全景精讲：Ch 14 栈排序 231 定理、长度 3 卡特兰数、$|S_n(1234)|\le |S_n(1324)|$、Erdős-Szekeres 与置换和；Ch 16 偏序集、哈斯图、Dilworth 定理、关联代数、莫比乌斯反演与 Weisner 定理 + 3 大交互实验与 6 道期末模拟题。
+                </p>
+                <div class="topic-chips">
+                    <a class="topic-chip" href="guides/Math184_Final_Exam_Review_Study_Guide.html#sec-ch14-basics">栈排序与 231 定理</a>
+                    <a class="topic-chip" href="guides/Math184_Final_Exam_Review_Study_Guide.html#sec-ch14-adv">1234 vs 1324 &amp; 置换和</a>
+                    <a class="topic-chip" href="guides/Math184_Final_Exam_Review_Study_Guide.html#sec-ch16-posets">哈斯图 &amp; Dilworth</a>
+                    <a class="topic-chip" href="guides/Math184_Final_Exam_Review_Study_Guide.html#sec-ch16-mobius">莫比乌斯反演 &amp; Weisner</a>
+                    <a class="topic-chip" href="guides/Math184_Final_Exam_Review_Study_Guide.html#sec-ch1-8-recap">Ch 1–8 全期速览表</a>
+                    <a class="topic-chip" href="guides/Math184_Final_Exam_Review_Study_Guide.html#sec-exercises">期末模拟大题</a>
+                </div>
+            </div>
+            <div class="card-actions">
+                <a class="btn-guide" style="background:#7c3aed;" href="guides/Math184_Final_Exam_Review_Study_Guide.html">📖 打开 Final 全景精讲</a>
+                <a class="btn-pdf" href="pdfs/FinalExamReview.pdf" target="_blank">📄 FinalExamReview.pdf (59页)</a>
+            </div>
+        </article>
+    </div>
+
+    <!-- Cheatsheet Spotlight -->
+    <div class="spotlight-card">
+        <div class="spotlight-info">
+            <h3>📋 考场 12 页单面笔记成品：<code>Math184_Final_Cheatsheet.pdf</code>（共 12 页）</h3>
+            <p>
+                针对期末考试允许携带 <strong>12 页单面笔记</strong>（Dec 8, 11:30–2:30, 8 题 180 分钟）量身打造的考场打印版速查手册！涵盖 Ch 1–8 与 Ch 14/16 全部经典题型卡片、Prof. Kane 常见扣分陷阱、$n=0\dots 6$ 验算对照表（$n!, C_n, D_n, B(n), p(n), S(n,k), c(n,k)$）以及题干关键词速查索引。
+            </p>
+        </div>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <a class="btn-hero-primary" href="pdfs/Math184_Final_Cheatsheet.pdf" target="_blank">📥 查看 / 打印 12 页 Cheatsheet PDF</a>
+        </div>
+    </div>
+
+    <!-- 3. 全部文件完整清单一览表 -->
+    <div class="section-title">
+        <span>三、工作区全部文件整理清单 (Complete File Directory)</span>
+        <span class="section-sub">所有文件已规范整理至 <code>guides/</code> 与 <code>pdfs/</code> 目录下（共 9 份核心资料）</span>
+    </div>
+    <div class="panel-box">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>文件名称与路径</th>
+                        <th>类型</th>
+                        <th>页数 / 规模</th>
+                        <th>涵盖章节与内容说明</th>
+                        <th>快捷打开</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>guides/Math184_Exam1_Review_Study_Guide.html</code></td>
+                        <td><span class="card-pill pill-blue">HTML 精讲</span></td>
+                        <td>初学者版 + 2 实验</td>
+                        <td><strong>Exam 1</strong>：Ch 2 归纳法、Ch 1 鸽巢原理、Ch 3 计数与多项式、Ch 5 球盒/隔板/$S(n,k)$/$B(n)$</td>
+                        <td><a href="guides/Math184_Exam1_Review_Study_Guide.html">打开讲义 →</a></td>
+                    </tr>
+                    <tr>
+                        <td><code>guides/Math184_Exam2_Review_Study_Guide.html</code></td>
+                        <td><span class="card-pill pill-green">HTML 精讲</span></td>
+                        <td>初学者版 + 3 实验</td>
+                        <td><strong>Exam 2</strong>：Ch 5 整数划分/Ferrers/二进制双射、Ch 6 循环/CCN/奇偶环、Ch 7 容斥原理</td>
+                        <td><a href="guides/Math184_Exam2_Review_Study_Guide.html">打开讲义 →</a></td>
+                    </tr>
+                    <tr>
+                        <td><code>guides/Math184_Exam3_Review_Study_Guide.html</code></td>
+                        <td><span class="card-pill pill-amber">HTML 精讲</span></td>
+                        <td>初学者版 + 3 实验</td>
+                        <td><strong>Exam 3</strong>：Ch 4 二项式定理与广义二项式、Ch 8 OGF/部分分式/卡特兰数/EGF 与复合</td>
+                        <td><a href="guides/Math184_Exam3_Review_Study_Guide.html">打开讲义 →</a></td>
+                    </tr>
+                    <tr>
+                        <td><code>guides/Math184_Final_Exam_Review_Study_Guide.html</code></td>
+                        <td><span class="card-pill pill-purple">HTML 精讲</span></td>
+                        <td>全景版 + 3 实验</td>
+                        <td><strong>Final Exam</strong>：Ch 14 模式回避与栈排序、Ch 16 偏序集/Dilworth/莫比乌斯反演/Weisner + Ch 1–8</td>
+                        <td><a href="guides/Math184_Final_Exam_Review_Study_Guide.html">打开讲义 →</a></td>
+                    </tr>
+                    <tr>
+                        <td><code>pdfs/Exam1Review.pdf</code></td>
+                        <td><span class="card-pill pill-blue">官方 PDF</span></td>
+                        <td>64 Slides</td>
+                        <td>Prof. Daniel Kane 官方 Exam 1 复习幻灯片原件（Ch 1, 2, 3, 5 前半）</td>
+                        <td><a href="pdfs/Exam1Review.pdf" target="_blank">打开 PDF ↗</a></td>
+                    </tr>
+                    <tr>
+                        <td><code>pdfs/Exam2Review.pdf</code></td>
+                        <td><span class="card-pill pill-green">官方 PDF</span></td>
+                        <td>54 Slides</td>
+                        <td>Prof. Daniel Kane 官方 Exam 2 复习幻灯片原件（Ch 5 后半, 6, 7）</td>
+                        <td><a href="pdfs/Exam2Review.pdf" target="_blank">打开 PDF ↗</a></td>
+                    </tr>
+                    <tr>
+                        <td><code>pdfs/Exam3Review.pdf</code></td>
+                        <td><span class="card-pill pill-amber">官方 PDF</span></td>
+                        <td>39 Slides</td>
+                        <td>Prof. Daniel Kane 官方 Exam 3 复习幻灯片原件（Ch 4, 8）</td>
+                        <td><a href="pdfs/Exam3Review.pdf" target="_blank">打开 PDF ↗</a></td>
+                    </tr>
+                    <tr>
+                        <td><code>pdfs/FinalExamReview.pdf</code></td>
+                        <td><span class="card-pill pill-purple">官方 PDF</span></td>
+                        <td>59 Slides</td>
+                        <td>Prof. Daniel Kane 官方 Final Exam 复习幻灯片原件（Ch 14, 16）</td>
+                        <td><a href="pdfs/FinalExamReview.pdf" target="_blank">打开 PDF ↗</a></td>
+                    </tr>
+                    <tr>
+                        <td><code>pdfs/Math184_Final_Cheatsheet.pdf</code></td>
+                        <td><span class="card-pill pill-blue">速查 PDF</span></td>
+                        <td>12 Pages</td>
+                        <td>期末考场 12 页单面速查笔记成品（Ch 1–8, 14, 16 题型卡片 + 验算表）</td>
+                        <td><a href="pdfs/Math184_Final_Cheatsheet.pdf" target="_blank">打开 PDF ↗</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 4. 按章节快速检索 -->
+    <div class="section-title">
+        <span>四、按章节与知识点快速定位 (Topic Finder)</span>
+        <input id="topic-search" class="search-bar" type="text" placeholder="🔍 搜索知识点：如 鸽巢、Ferrers、CCN、卡特兰、EGF、Dilworth..." oninput="filterChapters()">
+    </div>
+    <div id="chapter-grid" class="chapter-grid">
+        <div class="chapter-card" data-keywords="ch1 pigeonhole 鸽巢 抽屉 dirichlet 逼近 单位立方体 广义">
+            <h4>Ch 1：鸽巢原理 (Pigeonhole)</h4>
+            <p>基础抽屉反证、4 步设置法、1001 点立方体装箱、Dirichlet 有理逼近、广义鸽巢 $(k-1)m+1$。</p>
+            <div class="chapter-links">
+                <a href="guides/Math184_Exam1_Review_Study_Guide.html#sec-ch1">Exam 1 精讲 §2</a> ·
+                <a href="pdfs/Exam1Review.pdf" target="_blank">Exam1Review.pdf</a>
+            </div>
+        </div>
+        <div class="chapter-card" data-keywords="ch2 induction 归纳法 强归纳 多米诺 base case ih">
+            <h4>Ch 2：数学归纳法 (Induction)</h4>
+            <p>普通归纳 5 步得分模板、强归纳法与多基例提醒、素数分解与整除性证明。</p>
+            <div class="chapter-links">
+                <a href="guides/Math184_Exam1_Review_Study_Guide.html#sec-ch2">Exam 1 精讲 §1</a> ·
+                <a href="pdfs/Exam1Review.pdf" target="_blank">Exam1Review.pdf</a>
+            </div>
+        </div>
+        <div class="chapter-card" data-keywords="ch3 counting 计数 加法 乘法 指数 下降阶乘 falling factorial 花束 算两次 多项式系数">
+            <h4>Ch 3：基础计数与双计数法</h4>
+            <p>加/乘/指数/广义乘法、下降阶乘 $(n)_k$、花束排法算两次、多项式系数与 $\binom{n}{k}$ 帕斯卡恒等式。</p>
+            <div class="chapter-links">
+                <a href="guides/Math184_Exam1_Review_Study_Guide.html#sec-ch3">Exam 1 精讲 §3</a> ·
+                <a href="pdfs/Exam1Review.pdf" target="_blank">Exam1Review.pdf</a>
+            </div>
+        </div>
+        <div class="chapter-card" data-keywords="ch4 binomial 二项式定理 求导 vandermonde 卷积 单峰 比值 多项式 广义">
+            <h4>Ch 4：二项式定理与广义展开</h4>
+            <p>三种证明、求导求 $\sum k\binom{n}{k}$、Vandermonde 卷积、单峰比值法、$(1+x)^\alpha$ 广义二项式。</p>
+            <div class="chapter-links">
+                <a href="guides/Math184_Exam3_Review_Study_Guide.html#sec-ch4">Exam 3 精讲 §1</a> ·
+                <a href="pdfs/Exam3Review.pdf" target="_blank">Exam3Review.pdf</a>
+            </div>
+        </div>
+        <div class="chapter-card" data-keywords="ch5 balls bins 球盒 隔板 法 stars stones compositions 斯特林 stirling s(n,k) bell 贝尔">
+            <h4>Ch 5 (上)：球盒、隔板、$S(n,k)$ 与 $B(n)$</h4>
+            <p>可区分性四象限、弱/正组合隔板法、第二类斯特林数 $S(n,k)$、$x^n=\sum S(n,k)(x)_k$、贝尔数 $B(n)$。</p>
+            <div class="chapter-links">
+                <a href="guides/Math184_Exam1_Review_Study_Guide.html#sec-ch5">Exam 1 精讲 §4</a> ·
+                <a href="pdfs/Exam1Review.pdf" target="_blank">Exam1Review.pdf</a>
+            </div>
+        </div>
+        <div class="chapter-card" data-keywords="ch5 integer partition 整数划分 ferrers 共轭 自共轭 l分解 欧拉 奇数 互异 二进制">
+            <h4>Ch 5 (下)：整数划分与 Ferrers 图</h4>
+            <p>$p(n), p_k(n)$、Ferrers 共轭翻转、自共轭 L-分解、欧拉奇部=互异部二进制双向映射。</p>
+            <div class="chapter-links">
+                <a href="guides/Math184_Exam2_Review_Study_Guide.html#sec-ch5-part">Exam 2 精讲 §1</a> ·
+                <a href="pdfs/Exam2Review.pdf" target="_blank">Exam2Review.pdf</a>
+            </div>
+        </div>
+        <div class="chapter-card" data-keywords="ch6 permutation cycle 置换 循环 ccn 规范 stirling 第一类 c(n,k) even odd 奇偶">
+            <h4>Ch 6：置换、循环 CCN 与奇偶环</h4>
+            <p>置换复合、循环分解、CCN 擦括号双射、$c(n,k)$ 与 $(x)_n$、$1/n$ 与 $1/2$ 性质、$\text{EVEN}(2m)=\text{ODD}(2m)$。</p>
+            <div class="chapter-links">
+                <a href="guides/Math184_Exam2_Review_Study_Guide.html#sec-ch6-perm">Exam 2 精讲 §2</a> ·
+                <a href="pdfs/Exam2Review.pdf" target="_blank">Exam2Review.pdf</a>
+            </div>
+        </div>
+        <div class="chapter-card" data-keywords="ch7 inclusion exclusion pie 容斥 错排 derangement 满射 surjection 韦恩图">
+            <h4>Ch 7：容斥原理 (PIE)</h4>
+            <p>3 圆韦恩图直觉、并集与互补形式、全错位排列 $D_n$、满射计数 $k!S(n,k)$。</p>
+            <div class="chapter-links">
+                <a href="guides/Math184_Exam2_Review_Study_Guide.html#sec-ch7-pie">Exam 2 精讲 §3</a> ·
+                <a href="pdfs/Exam2Review.pdf" target="_blank">Exam2Review.pdf</a>
+            </div>
+        </div>
+        <div class="chapter-card" data-keywords="ch8 generating function ogf egf 递推 部分分式 partial fraction catalan 卡特兰 dyck 指数">
+            <h4>Ch 8：生成函数 OGF &amp; EGF</h4>
+            <p>5 步 OGF 解递推与部分分式、整数划分无穷乘积、卡特兰数 $\sqrt{1-4x}$、OGF vs EGF、$B(A(x))$ 复合。</p>
+            <div class="chapter-links">
+                <a href="guides/Math184_Exam3_Review_Study_Guide.html#sec-ogf">Exam 3 精讲 §2–3</a> ·
+                <a href="pdfs/Exam3Review.pdf" target="_blank">Exam3Review.pdf</a>
+            </div>
+        </div>
+        <div class="chapter-card" data-keywords="ch14 pattern avoidance 栈排序 stack 231 123 132 1234 1324 erdos szekeres marcus tardos">
+            <h4>Ch 14：栈排序与模式回避</h4>
+            <p>231 栈排序定理、旋转对称、$123\leftrightarrow 132$ LtR 极小值双射、Thm 14.8、Erdős-Szekeres、$p\oplus 1\oplus q$。</p>
+            <div class="chapter-links">
+                <a href="guides/Math184_Final_Exam_Review_Study_Guide.html#sec-ch14-basics">Final 精讲 §1–2</a> ·
+                <a href="pdfs/FinalExamReview.pdf" target="_blank">FinalExamReview.pdf</a>
+            </div>
+        </div>
+        <div class="chapter-card" data-keywords="ch16 poset 偏序集 hasse 哈斯图 dilworth 链 反链 incidence algebra 莫比乌斯 mobius lattice 格 weisner">
+            <h4>Ch 16：偏序集、Dilworth 与莫比乌斯反演</h4>
+            <p>四大 Poset ($B_n, \Pi_n, \mathbb{N}, \mathbb{R}^n$)、哈斯图、Dilworth 定理、关联代数、$\mu$ 反演、乘积定理、Weisner 定理。</p>
+            <div class="chapter-links">
+                <a href="guides/Math184_Final_Exam_Review_Study_Guide.html#sec-ch16-posets">Final 精讲 §3–4</a> ·
+                <a href="pdfs/FinalExamReview.pdf" target="_blank">FinalExamReview.pdf</a>
+            </div>
+        </div>
+        <div class="chapter-card" data-keywords="cheatsheet 速查 12页 考场 笔记 验算表">
+            <h4>考场速查：12 页单面 Cheatsheet</h4>
+            <p>全学期题型模板卡片、Prof. Kane 评分扣分点提示、$n=0..6$ 核心数列验算表与关键词索引。</p>
+            <div class="chapter-links">
+                <a href="pdfs/Math184_Final_Cheatsheet.pdf" target="_blank">Cheatsheet PDF</a> ·
+                <a href="guides/Math184_Final_Exam_Review_Study_Guide.html#sec-cheatsheet">12页规划</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <span>MATH 184 Combinatorics Review Repository · 所有讲义均支持深浅双色模式与本地离线浏览（公式渲染需 MathJax CDN）</span>
+    <span><a href="guides/Math184_Exam1_Review_Study_Guide.html">Exam 1</a> · <a href="guides/Math184_Exam2_Review_Study_Guide.html">Exam 2</a> · <a href="guides/Math184_Exam3_Review_Study_Guide.html">Exam 3</a> · <a href="guides/Math184_Final_Exam_Review_Study_Guide.html">Final</a></span>
+</footer>
+
+<script>
+    function setTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem('math184-theme', theme); } catch (e) {}
+        const icon = document.getElementById('theme-toggle-icon');
+        const text = document.getElementById('theme-toggle-text');
+        if (theme === 'dark') {
+            if (icon) icon.textContent = '🌙';
+            if (text) text.textContent = '深色模式';
+        } else {
+            if (icon) icon.textContent = '☀️';
+            if (text) text.textContent = '浅色模式';
+        }
+    }
+    function toggleTheme() {
+        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        setTheme(cur === 'dark' ? 'light' : 'dark');
+    }
+    function filterChapters() {
+        const q = document.getElementById('topic-search').value.trim().toLowerCase();
+        const cards = document.querySelectorAll('#chapter-grid .chapter-card');
+        cards.forEach(card => {
+            const text = (card.textContent + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
+            card.style.display = (!q || text.includes(q)) ? 'block' : 'none';
+        });
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        let savedTheme = 'dark';
+        try { savedTheme = localStorage.getItem('math184-theme') || 'dark'; } catch (e) {}
+        setTheme(savedTheme);
+    });
+</script>
+</body>
+</html>

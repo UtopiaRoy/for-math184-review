@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATH 184 Final Exam Study Guide: Pattern Avoidance (Ch 14), Posets &amp; Möbius Inversion (Ch 16) + Ch 1–8 Review</title>
+    <!-- MathJax 3 Configuration -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                tags: 'ams'
+            },
+            options: {
+                renderActions: {
+                    addMenu: []
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root, html[data-theme="dark"] {
+            --bg-page: #0b0f19;
+            --bg-card: #111827;
+            --bg-card-subtle: #162032;
+            --bg-card-hover: #1e293b;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --text-heading: #f8fafc;
+            --primary: #3b82f6;
+            --primary-light: #60a5fa;
+            --primary-dark: #1d4ed8;
+            --accent-purple: #c084fc;
+            --accent-emerald: #34d399;
+            --accent-amber: #fbbf24;
+            --accent-rose: #f87171;
+            --accent-cyan: #38bdf8;
+            --border-light: #1e293b;
+            --border-highlight: #334155;
+            --code-bg: #1e293b;
+
+            --callout-def-bg: rgba(30, 58, 138, 0.22);
+            --callout-def-border: rgba(59, 130, 246, 0.38);
+            --callout-def-title: #93c5fd;
+
+            --callout-thm-bg: rgba(88, 28, 135, 0.22);
+            --callout-thm-border: rgba(168, 85, 247, 0.38);
+            --callout-thm-title: #d8b4fe;
+
+            --callout-proof-bg: rgba(6, 78, 59, 0.22);
+            --callout-proof-border: rgba(16, 185, 129, 0.38);
+            --callout-proof-title: #6ee7b7;
+
+            --callout-example-bg: rgba(120, 53, 15, 0.22);
+            --callout-example-border: rgba(245, 158, 11, 0.38);
+            --callout-example-title: #fcd34d;
+
+            --callout-tip-bg: rgba(8, 81, 98, 0.22);
+            --callout-tip-border: rgba(6, 182, 212, 0.38);
+            --callout-tip-title: #67e8f9;
+
+            --callout-warn-bg: rgba(127, 29, 29, 0.22);
+            --callout-warn-border: rgba(248, 113, 113, 0.42);
+            --callout-warn-title: #fca5a5;
+
+            --table-header-bg: #162032;
+            --table-row-hover: #1e293b;
+            --table-border: #1e293b;
+
+            --pill-bg: rgba(59, 130, 246, 0.15);
+            --pill-text: #93c5fd;
+            --pill-border: rgba(59, 130, 246, 0.35);
+
+            --hero-bg: linear-gradient(135deg, #030712 0%, #1e1b4b 45%, #0f4c5c 100%);
+            --hero-border: rgba(255, 255, 255, 0.08);
+            --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+            --grid-cell-bg: #1e293b;
+            --grid-cell-stroke: #334155;
+        }
+
+        html[data-theme="light"] {
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-card-subtle: #f8fafc;
+            --bg-card-hover: #f1f5f9;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --text-heading: #0f172a;
+            --primary: #1d4ed8;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e3a8a;
+            --accent-purple: #7c3aed;
+            --accent-emerald: #059669;
+            --accent-amber: #d97706;
+            --accent-rose: #e11d48;
+            --accent-cyan: #0284c7;
+            --border-light: #e2e8f0;
+            --border-highlight: #cbd5e1;
+            --code-bg: #f1f5f9;
+
+            --callout-def-bg: #f0f7ff;
+            --callout-def-border: #bfdbfe;
+            --callout-def-title: #1e40af;
+
+            --callout-thm-bg: #faf5ff;
+            --callout-thm-border: #e9d5ff;
+            --callout-thm-title: #6b21a8;
+
+            --callout-proof-bg: #f0fdf4;
+            --callout-proof-border: #bbf7d0;
+            --callout-proof-title: #166534;
+
+            --callout-example-bg: #fffbeb;
+            --callout-example-border: #fde68a;
+            --callout-example-title: #92400e;
+
+            --callout-tip-bg: #ecfeff;
+            --callout-tip-border: #a5f3fc;
+            --callout-tip-title: #0e7490;
+
+            --callout-warn-bg: #fef2f2;
+            --callout-warn-border: #fecaca;
+            --callout-warn-title: #991b1b;
+
+            --table-header-bg: #f8fafc;
+            --table-row-hover: #f1f5f9;
+            --table-border: #e2e8f0;
+
+            --pill-bg: #e0f2fe;
+            --pill-text: #0369a1;
+            --pill-border: #bae6fd;
+
+            --hero-bg: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0284c7 100%);
+            --hero-border: transparent;
+            --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04);
+            --grid-cell-bg: #e2e8f0;
+            --grid-cell-stroke: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.75;
+            font-size: 16px;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        mjx-container, .MathJax {
+            color: inherit !important;
+        }
+
+        a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        code {
+            background: var(--code-bg);
+            padding: 0.12rem 0.4rem;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9em;
+            color: var(--accent-cyan);
+        }
+
+        header.hero {
+            background: var(--hero-bg);
+            border-bottom: 1px solid var(--hero-border);
+            color: white;
+            padding: 3.2rem 2rem 2.4rem;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.25);
+            transition: background 0.3s ease;
+        }
+
+        .hero-container {
+            max-width: 1220px;
+            margin: 0 auto;
+        }
+
+        .badge-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(8px);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            line-height: 1.25;
+            color: #ffffff;
+        }
+
+        .hero p.subtitle {
+            font-size: 1.08rem;
+            color: #cbd5e1;
+            max-width: 960px;
+            line-height: 1.7;
+        }
+
+        .page-layout {
+            max-width: 1300px;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            padding: 0 1.5rem;
+        }
+
+        aside.toc-sidebar {
+            position: sticky;
+            top: 1.5rem;
+            height: calc(100vh - 3rem);
+            overflow-y: auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.4rem 1rem;
+            box-shadow: var(--shadow-card);
+            transition: background 0.25s ease, border-color 0.25s ease;
+        }
+
+        aside.toc-sidebar h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 0.9rem;
+            padding-left: 0.5rem;
+        }
+
+        aside.toc-sidebar ul {
+            list-style: none;
+        }
+
+        aside.toc-sidebar li {
+            margin-bottom: 0.35rem;
+        }
+
+        aside.toc-sidebar a {
+            display: block;
+            padding: 0.38rem 0.6rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.86rem;
+            border-radius: 6px;
+            transition: all 0.15s ease;
+        }
+
+        aside.toc-sidebar a:hover {
+            color: var(--accent-cyan);
+            background: var(--bg-card-hover);
+            text-decoration: none;
+        }
+
+        .sub-menu {
+            padding-left: 0.8rem;
+            border-left: 2px solid var(--border-highlight);
+            margin: 0.25rem 0 0.45rem 0.6rem;
+        }
+
+        .sub-menu a {
+            font-size: 0.81rem;
+            padding: 0.24rem 0.5rem;
+        }
+
+        .mobile-toc {
+            display: none;
+            margin-bottom: 1.25rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 0.85rem 1.1rem;
+        }
+
+        .mobile-toc summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--text-heading);
+        }
+
+        .mobile-toc ul {
+            list-style: none;
+            margin-top: 0.6rem;
+            padding-left: 0.2rem;
+            line-height: 1.85;
+            font-size: 0.9rem;
+        }
+
+        main.content-area {
+            min-width: 0;
+        }
+
+        .module {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-card);
+            transition: background 0.25s ease, border-color 0.25s ease;
+        }
+
+        .module h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .slide-ref {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
+            padding: 0.18rem 0.6rem;
+            border-radius: 9999px;
+        }
+
+        .module h3 {
+            font-size: 1.28rem;
+            font-weight: 650;
+            color: var(--text-heading);
+            margin: 1.75rem 0 0.9rem;
+        }
+
+        .module h4 {
+            font-size: 1.08rem;
+            font-weight: 650;
+            color: var(--text-heading);
+            margin: 1.2rem 0 0.65rem;
+        }
+
+        .module p {
+            margin-bottom: 0.9rem;
+        }
+
+        .module ul, .module ol {
+            padding-left: 1.35rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .module li {
+            margin-bottom: 0.38rem;
+        }
+
+        .en-term {
+            display: inline-block;
+            background: var(--pill-bg);
+            color: var(--pill-text);
+            border: 1px solid var(--pill-border);
+            padding: 0.08rem 0.45rem;
+            border-radius: 5px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.86rem;
+            font-weight: 600;
+            margin: 0 0.12rem;
+        }
+
+        .callout {
+            border-radius: 8px;
+            padding: 1.2rem 1.3rem;
+            margin: 1.2rem 0;
+            border-left: 5px solid;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            font-size: 1.04rem;
+            margin-bottom: 0.55rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .callout-def {
+            border: 1px solid var(--callout-def-border);
+            border-left: 5px solid var(--primary);
+            background: var(--callout-def-bg);
+        }
+        .callout-def .callout-title { color: var(--callout-def-title); }
+
+        .callout-thm {
+            border: 1px solid var(--callout-thm-border);
+            border-left: 5px solid var(--accent-purple);
+            background: var(--callout-thm-bg);
+        }
+        .callout-thm .callout-title { color: var(--callout-thm-title); }
+
+        .callout-proof {
+            border: 1px solid var(--callout-proof-border);
+            border-left: 5px solid var(--accent-emerald);
+            background: var(--callout-proof-bg);
+        }
+        .callout-proof .callout-title { color: var(--callout-proof-title); }
+
+        .callout-example {
+            border: 1px solid var(--callout-example-border);
+            border-left: 5px solid var(--accent-amber);
+            background: var(--callout-example-bg);
+        }
+        .callout-example .callout-title { color: var(--callout-example-title); }
+
+        .callout-tip {
+            border: 1px solid var(--callout-tip-border);
+            border-left: 5px solid var(--accent-cyan);
+            background: var(--callout-tip-bg);
+        }
+        .callout-tip .callout-title { color: var(--callout-tip-title); }
+
+        .callout-warn {
+            border: 1px solid var(--callout-warn-border);
+            border-left: 5px solid var(--accent-rose);
+            background: var(--callout-warn-bg);
+        }
+        .callout-warn .callout-title { color: var(--callout-warn-title); }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .card-mini {
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-highlight);
+            border-radius: 8px;
+            padding: 1rem 1.1rem;
+        }
+
+        .step-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.95rem;
+            margin-bottom: 0.9rem;
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 0.95rem 1.15rem;
+        }
+
+        .step-num {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.85rem;
+        }
+
+        .step-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 1.15rem 0 1.6rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            background: var(--bg-card);
+        }
+
+        th, td {
+            padding: 0.8rem 0.95rem;
+            text-align: left;
+            border-bottom: 1px solid var(--table-border);
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            color: var(--text-heading);
+            font-weight: 700;
+            border-bottom: 1px solid var(--border-highlight);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: var(--table-row-hover);
+        }
+
+        .diagram-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin: 1.15rem 0;
+            overflow-x: auto;
+        }
+
+        .diagram-caption {
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 0.4rem;
+        }
+
+        .interactive-box {
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-highlight);
+            border-radius: 10px;
+            padding: 1.4rem;
+            margin: 1.4rem 0;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 0.85rem;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .calc-input {
+            background: var(--bg-card);
+            border: 1px solid var(--border-highlight);
+            color: var(--text-heading);
+            padding: 0.45rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.94rem;
+            min-width: 130px;
+        }
+
+        .calc-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .calc-btn:hover {
+            background: var(--primary-light);
+        }
+
+        .preset-btn {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-highlight);
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            transition: all 0.15s;
+        }
+
+        .preset-btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .calc-result {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 1.2rem;
+            overflow-x: auto;
+        }
+
+        details.faq-item {
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 0.9rem 1.2rem;
+            margin-bottom: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        details.faq-item summary {
+            cursor: pointer;
+            font-weight: 650;
+            color: var(--text-heading);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        details.faq-item[open] {
+            border-color: var(--accent-cyan);
+        }
+
+        .faq-body {
+            margin-top: 0.85rem;
+            padding-top: 0.85rem;
+            border-top: 1px dashed var(--border-highlight);
+        }
+
+        .guide-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .guide-link-card {
+            display: block;
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 0.75rem 0.95rem;
+            color: var(--text-main);
+            transition: border-color 0.2s, transform 0.15s;
+        }
+
+        .guide-link-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+
+        @media (max-width: 960px) {
+            .page-layout {
+                grid-template-columns: 1fr;
+            }
+            aside.toc-sidebar {
+                display: none;
+            }
+            .mobile-toc {
+                display: block;
+            }
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+            .module {
+                padding: 1.35rem;
+            }
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+        }
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.15rem;
+            align-items: center;
+        }
+        .top-nav a {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #e2e8f0;
+            padding: 0.32rem 0.78rem;
+            border-radius: 9999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+        .top-nav a:hover, .top-nav a.active {
+            background: rgba(255, 255, 255, 0.26);
+            color: #ffffff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="hero-container">
+        <nav class="top-nav" aria-label="Study Hub Navigation">
+            <a href="../index.html">🏠 返回总览 (Index)</a>
+            <a href="Math184_Exam1_Review_Study_Guide.html">📘 Exam 1 精讲</a>
+            <a href="Math184_Exam2_Review_Study_Guide.html">📗 Exam 2 精讲</a>
+            <a href="Math184_Exam3_Review_Study_Guide.html">📙 Exam 3 精讲</a>
+            <a href="Math184_Final_Exam_Review_Study_Guide.html" class="active">📕 Final 精讲</a>
+            <a href="../pdfs/FinalExamReview.pdf" target="_blank">📄 FinalExamReview.pdf</a>
+            <a href="../pdfs/Math184_Final_Cheatsheet.pdf" target="_blank">📋 12页速查 PDF</a>
+        </nav>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
+            <div class="badge-group">
+                <span class="badge">MATH 184 Combinatorics</span>
+                <span class="badge">Final Exam Review</span>
+                <span class="badge">Dec 8, 2026 · 11:30–2:30</span>
+                <span class="badge">Ch 14 &amp; Ch 16 + Ch 1–8</span>
+            </div>
+            <button id="theme-toggle-btn" onclick="toggleTheme()" style="background: rgba(255,255,255,0.14); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.25); color: white; padding: 0.45rem 0.95rem; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.45rem; transition: all 0.2s ease;">
+                <span id="theme-toggle-icon">🌙</span> <span id="theme-toggle-text">深色模式</span>
+            </button>
+        </div>
+        <h1>MATH 184 期末备考全景精要讲义：模式回避、偏序集与莫比乌斯反演全解</h1>
+        <p class="subtitle">
+            本讲义严格依据 Daniel Kane 教授的官方期末复习幻灯片 <code>FinalExamReview.pdf</code>（共 59 页）深度重构，将幻灯片中高度凝练的定理提示逐一补全为可直接用于考场书写的严密证明与几何图解。主体深度覆盖期末两大新篇章——<strong>Chapter 14 栈排序置换与模式回避</strong>（<span class="en-term">Pattern Avoidance</span>，含 231/213/132/312/123/321、$|S_n(1234)| \le |S_n(1324)|$、Marcus-Tardos 界、Erdős-Szekeres 与置换和定理）及<strong>Chapter 16 偏序集、Dilworth 定理、关联代数与莫比乌斯反演</strong>（<span class="en-term">Posets, Incidence Algebras &amp; Weisner's Theorem</span>）；同时附带 <strong>Chapters 1–8 全期考点总览</strong>、<strong>三大交互实验室</strong>、<strong>12 页单面笔记规划</strong>及<strong>全真期末模拟大题详解</strong>。
+        </p>
+    </div>
+</header>
+
+<div class="page-layout">
+    <!-- 侧边导航 -->
+    <aside class="toc-sidebar">
+        <h3>期末复习索引 (Contents)</h3>
+        <ul>
+            <li><a href="#sec-exam-info">0. 官方考试规则与考点分布</a></li>
+            <li><a href="#sec-ch14-basics">1. Ch 14：栈排序与长度 3 模式回避</a>
+                <div class="sub-menu">
+                    <a href="#sec-stack">1.1 栈与栈可排序置换 (231 定理)</a>
+                    <a href="#sec-patterns">1.2 置换模式定义与网格图</a>
+                    <a href="#sec-cat-len3">1.3 213/231/132/312 与旋转对称</a>
+                    <a href="#sec-123-132">1.4 $|S_n(123)|=|S_n(132)|=C_n$ 证明</a>
+                </div>
+            </li>
+            <li><a href="#sec-ch14-adv">2. Ch 14 进阶：长模式、渐近界与置换和</a>
+                <div class="sub-menu">
+                    <a href="#sec-thm-14-8">2.1 定理 14.8：$|S_n(1234)| \le |S_n(1324)|$</a>
+                    <a href="#sec-asymptotics">2.2 Marcus-Tardos 与定理 14.12</a>
+                    <a href="#sec-erdos">2.3 Erdős-Szekeres 定理分层秒杀</a>
+                    <a href="#sec-perm-sum">2.4 置换和 $p\oplus q$ 与定理 14.15</a>
+                </div>
+            </li>
+            <li><a href="#sec-ch16-posets">3. Ch 16：偏序集、哈斯图与 Dilworth</a>
+                <div class="sub-menu">
+                    <a href="#sec-poset-def">3.1 偏序公理与四大核心例题</a>
+                    <a href="#sec-hasse">3.2 极大/最大元、覆盖与哈斯图</a>
+                    <a href="#sec-dilworth">3.3 链、反链与 Dilworth 定理</a>
+                </div>
+            </li>
+            <li><a href="#sec-ch16-mobius">4. Ch 16 进阶：关联代数、莫比乌斯反演与格</a>
+                <div class="sub-menu">
+                    <a href="#sec-incidence">4.1 关联代数、$\delta$、$\zeta$ 与可逆性</a>
+                    <a href="#sec-mobius">4.2 莫比乌斯函数 $\mu$ 与反演公式</a>
+                    <a href="#sec-products">4.3 乘积偏序集 $\mu_{P\times Q} = \mu_P\mu_Q$</a>
+                    <a href="#sec-lattices">4.4 格理论与 $\Pi_n$ 划分格判定</a>
+                    <a href="#sec-weisner">4.5 Weisner 定理与 $\mu_{\Pi_n}(0,1)$</a>
+                </div>
+            </li>
+            <li><a href="#sec-ch1-8-recap">5. Ch 1–8 前期综合速览与讲义直达</a></li>
+            <li><a href="#sec-interactive">6. 交互实验室 (Interactive Labs)</a></li>
+            <li><a href="#sec-cheatsheet">7. 12 页考场笔记规划与速查矩阵</a></li>
+            <li><a href="#sec-exercises">8. 期末全真模拟大题与详析</a></li>
+        </ul>
+    </aside>
+
+    <!-- 主体内容 -->
+    <main class="content-area">
+
+        <!-- Mobile Quick TOC -->
+        <details class="mobile-toc">
+            <summary>☰ 目录导航 (点击展开章节跳转)</summary>
+            <ul>
+                <li><a href="#sec-exam-info">0. 官方考试规则与考点分布</a></li>
+                <li><a href="#sec-ch14-basics">1. Ch 14：栈排序与长度 3 模式回避</a></li>
+                <li><a href="#sec-ch14-adv">2. Ch 14 进阶：长模式、渐近界与置换和</a></li>
+                <li><a href="#sec-ch16-posets">3. Ch 16：偏序集、哈斯图与 Dilworth</a></li>
+                <li><a href="#sec-ch16-mobius">4. Ch 16 进阶：关联代数、莫比乌斯反演与格</a></li>
+                <li><a href="#sec-ch1-8-recap">5. Ch 1–8 前期综合速览</a></li>
+                <li><a href="#sec-interactive">6. 交互实验室 (Interactive Labs)</a></li>
+                <li><a href="#sec-cheatsheet">7. 12 页笔记规划与速查矩阵</a></li>
+                <li><a href="#sec-exercises">8. 期末全真模拟大题与详析</a></li>
+            </ul>
+        </details>
+
+        <!-- 0. 官方考试规则与考点分布 -->
+        <section id="sec-exam-info" class="module">
+            <h2>
+                <span>0. 官方考试规则与考点分布 (Final Exam Logistics)</span>
+                <span class="slide-ref">Slides 1–4</span>
+            </h2>
+            <div class="callout callout-tip">
+                <div class="callout-title">期末考试官方硬性规则 (Final Exam Format)</div>
+                <div class="two-col">
+                    <div class="card-mini">
+                        <ul style="margin-bottom: 0;">
+                            <li><strong>考试时间：</strong> 12 月 8 日（December 8th）<strong>11:30 – 2:30</strong>（共 <strong>180 分钟</strong>）。</li>
+                            <li><strong>题量与节奏：</strong> 共 <strong>8 道大题</strong>（平均每题 22.5 分钟，比期中充裕得多，务必写清严格推导过程）。</li>
+                            <li><strong>考场座位：</strong> 随机指定座位（<span class="en-term">Randomized assigned seating</span>）。</li>
+                        </ul>
+                    </div>
+                    <div class="card-mini">
+                        <ul style="margin-bottom: 0;">
+                            <li><strong>允许携带：</strong> <strong>12 页单面笔记</strong>（<span class="en-term">12 one-sided pages of notes</span>）。</li>
+                            <li><strong>禁止携带：</strong> 除简单计时表（<span class="en-term">simple timepiece</span>）外，严禁任何其他书面材料或电子设备。</li>
+                            <li><strong>考查重心：</strong> 覆盖全学期 <strong>Chapters 1–8 + 新内容（Ch 14 &amp; Ch 16）</strong>，以<strong>综合考查且重点倾斜新内容</strong>为主。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <div class="step-num">★</div>
+                <div class="step-content">
+                    <strong>新旧内容分值配比预判与复习策略：</strong>
+                    三次期中考试各 4 题，分别考过 Ch 1–3+5（Exam 1）、Ch 5–7（Exam 2）、Ch 4+8（Exam 3）。期末一共 8 题，其中 <code>FinalExamReview.pdf</code> 专门只讲授两块全新硬核章节：<strong>Chapter 14（置换模式回避）</strong>与<strong>Chapter 16（偏序集与莫比乌斯反演）</strong>，预计新内容将占据半壁江山（约 3–5 题），其余题目由 Ch 1–8 综合构成（如生成函数/卡特兰数、二项式反演/容斥、划分数、置换轮换）。
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. Ch 14: 栈排序与长度 3 模式回避 -->
+        <section id="sec-ch14-basics" class="module">
+            <h2>
+                <span>1. Ch 14：栈排序置换与长度 3 模式回避</span>
+                <span class="slide-ref">Slides 5–20</span>
+            </h2>
+
+            <h3 id="sec-stack">1.1 栈与栈可排序置换 (<span class="en-term">Stack-Sortable Permutations</span>)</h3>
+            <div class="callout callout-def">
+                <div class="callout-title">定义：栈 (Stack) 与栈可排序置换 (Slides 5–6)</div>
+                <p>
+                    <strong>栈 (<span class="en-term">Stack</span>)：</strong> 一种后进先出（LIFO）的数字存储结构，仅支持两种操作：压入新元素（<span class="en-term">Push</span>）与弹出最近压入的栈顶元素（<span class="en-term">Pop</span>）。
+                </p>
+                <p style="margin-bottom: 0;">
+                    <strong>栈可排序置换 (<span class="en-term">Stack-Sortable Permutation</span>)：</strong> 称 $[n] = \{1,2,\dots,n\}$ 的一个置换 $\pi = \pi(1)\pi(2)\dots\pi(n)$ 是栈可排序的，当且仅当存在一系列 Push 与 Pop 操作，使得元素按照 $\pi$ 的输入顺序 $\pi(1), \pi(2), \dots, \pi(n)$ 依次进栈，并能按照升序 $1, 2, \dots, n$ 依次从栈顶弹出。
+                </p>
+            </div>
+
+            <div class="callout callout-thm">
+                <div class="callout-title">定理：栈可排序的充要判别法则 (Slides 7–8)</div>
+                <p style="margin-bottom: 0;">
+                    置换 $\pi \in S_n$ 是栈可排序的，<strong>当且仅当</strong>不存在满足 $k \lt i \lt j$ 的三个元素，使得它们在 $\pi$ 中按 <strong>$i$ 在 $j$ 之前、$j$ 在 $k$ 之前</strong>的顺序出现（即 $\pi$ <strong>回避模式 $231$</strong>）。
+                </p>
+            </div>
+
+            <div class="callout callout-proof">
+                <div class="callout-title">完整双向证明 (Why avoiding 231 is both necessary and sufficient)</div>
+                <p><strong>（1）必要性（若含 $231$ 模式，则必然不可排序）：</strong></p>
+                <ul>
+                    <li><strong>核心约束：</strong> 栈中绝不能把大数压在小数上面。因为一旦较小的 $i$ 先入栈，较大的 $j \gt i$ 后压在 $i$ 之上，由于后进先出，必须先弹出 $j$ 才能弹出 $i$，输出顺序必出现 $j$ 在 $i$ 之前，破坏升序！</li>
+                    <li>因此，在任何较大的 $j \gt i$ 入栈<strong>之前</strong>，$i$ 必须已经被弹出输出。</li>
+                    <li>但如果输入流中在 $j$ 之后还隐藏着更小的 $k \lt i$，由于 $i$ 已在 $j$ 入栈前提前弹出到输出端，输出序列中 $i$ 必将位于 $k$ 之前，同样破坏 $1,2,\dots,n$ 的升序！故含有 $i \dots j \dots k$（$k \lt i \lt j$）的置换绝不可能栈排序。</li>
+                </ul>
+                <p><strong>（2）充分性（若回避 $231$，贪心算法必定成功）：</strong></p>
+                <ul style="margin-bottom: 0;">
+                    <li>执行贪心策略：只要当前栈顶元素小于即将入栈的下一个输入元素（或输入流已空），就立即执行 Pop；否则将下一个元素 Push 进栈。</li>
+                    <li><strong>不变量 1（栈内单调递增）：</strong> 由于只有当栈顶 $\gt$ 新元素时才 Push，栈中元素从栈顶到栈底始终保持<strong>严格递增</strong>（顶小底大）。</li>
+                    <li><strong>不变量 2（输出无逆序）：</strong> 假设某个时刻元素 $i$ 被弹出，而之后某个更小的元素 $k \lt i$ 才在后续被弹出。$k$ 当时不可能在栈中（因为栈顶 $i$ 是栈内最小元素），所以 $k$ 必定还在未入栈的输入流中！而触发 $i$ 被迫弹出的原因，要么是遇到了输入流中一个比 $i$ 大的元素 $j \gt i$——于是 $(i, j, k)$ 构成一个 $231$ 模式，矛盾！因此输入流中剩余的所有元素均 $\gt i$，从而输出序列必为严格的 $1, 2, \dots, n$。证毕！</li>
+                </ul>
+            </div>
+
+            <div class="callout callout-example">
+                <div class="callout-title">手算追踪对比：$\pi = 213$ vs $\pi = 231$</div>
+                <ul>
+                    <li><strong>$\pi = 213$（回避 231，可排序）：</strong> Push 2 $[2]$ $\to$ Push 1 $[2,1]$ $\to$ Pop 1 (输出 <code>1</code>) $\to$ Pop 2 (输出 <code>1,2</code>) $\to$ Push 3 $[3]$ $\to$ Pop 3 (输出 <code>1,2,3</code>) ✔</li>
+                    <li><strong>$\pi = 231$（含 231，失败）：</strong> Push 2 $[2]$；下一个输入是 $3 \gt 2$。若不弹出 2 而 Push 3，栈为 $[2,3]$，2 被死锁在 3 底下；若先 Pop 2，输出开头直接变成 <code>2</code>，而 1 还在后面未入栈！✘</li>
+                </ul>
+            </div>
+
+            <h3 id="sec-patterns">1.2 置换模式定义与网格图可视化 (<span class="en-term">Permutation Patterns</span>)</h3>
+            <div class="callout callout-def">
+                <div class="callout-title">定义：模式包含 (Copy of $\rho$ in $\pi$) 与回避集 $S_n(\rho)$ (Slides 9–11)</div>
+                <p>
+                    给定两个置换 $\pi \in S_n$ 与 $\rho \in S_m$（通常 $m \le n$）。称 $\pi$ 中包含 $\rho$ 的一个<strong>副本（<span class="en-term">Copy / Occurrence</span>）</strong>，如果存在下标 $1 \le x_1 \lt x_2 \lt \dots \lt x_m \le n$，使得子序列 $\pi(x_1), \pi(x_2), \dots, \pi(x_m)$ 具有与 $\rho(1), \rho(2), \dots, \rho(m)$ <strong>完全相同的相对大小顺序</strong>，即：
+                    $$\pi(x_a) \lt \pi(x_b) \iff \rho(a) \lt \rho(b) \quad (\forall 1 \le a, b \le m)$$
+                </p>
+                <p style="margin-bottom: 0;">
+                    记 $S_n(\rho)$ 为所有长度为 $n$ 且<strong>不包含 $\rho$ 副本</strong>的置换集合（称为 $\rho$-avoiding permutations）。由上一节分类定理，栈可排序置换总数正是 $|S_n(231)|$。
+                </p>
+            </div>
+
+            <!-- SVG replicating Slide 10 & Slide 14 -->
+            <div class="diagram-panel">
+                <div>
+                    <svg width="260" height="250" viewBox="0 0 260 250" aria-label="Grid graph of pi=423615 showing copy of 231">
+                        <!-- 6x6 Grid: col i=1..6, row val=1..6 -->
+                        <g transform="translate(30, 15)">
+                            <!-- background cells -->
+                            <g fill="var(--grid-cell-bg)" stroke="var(--grid-cell-stroke)" stroke-width="1.5">
+                                <rect x="0" y="0" width="210" height="210"/>
+                                <line x1="35" y1="0" x2="35" y2="210"/><line x1="70" y1="0" x2="70" y2="210"/>
+                                <line x1="105" y1="0" x2="105" y2="210"/><line x1="140" y1="0" x2="140" y2="210"/>
+                                <line x1="175" y1="0" x2="175" y2="210"/>
+                                <line x1="0" y1="35" x2="210" y2="35"/><line x1="0" y1="70" x2="210" y2="70"/>
+                                <line x1="0" y1="105" x2="210" y2="105"/><line x1="0" y1="140" x2="210" y2="140"/>
+                                <line x1="0" y1="175" x2="210" y2="175"/>
+                            </g>
+                            <!-- axis labels -->
+                            <g font-size="12" fill="var(--text-muted)" text-anchor="middle" font-family="monospace">
+                                <text x="17.5" y="226">1</text><text x="52.5" y="226">2</text><text x="87.5" y="226">3</text>
+                                <text x="122.5" y="226">4</text><text x="157.5" y="226">5</text><text x="192.5" y="226">6</text>
+                                <text x="-12" y="22">6</text><text x="-12" y="57">5</text><text x="-12" y="92">4</text>
+                                <text x="-12" y="127">3</text><text x="-12" y="162">2</text><text x="-12" y="197">1</text>
+                            </g>
+                            <!-- Red highlights for (2,2), (4,6), (5,1) -->
+                            <rect x="36" y="141" width="33" height="33" fill="none" stroke="var(--accent-rose)" stroke-width="3"/>
+                            <rect x="106" y="1" width="33" height="33" fill="none" stroke="var(--accent-rose)" stroke-width="3"/>
+                            <rect x="141" y="176" width="33" height="33" fill="none" stroke="var(--accent-rose)" stroke-width="3"/>
+                            <!-- X marks for pi = 4 2 3 6 1 5 -->
+                            <g font-size="18" font-weight="700" fill="var(--text-heading)" text-anchor="middle">
+                                <text x="17.5" y="94">X</text>
+                                <text x="52.5" y="164">X</text>
+                                <text x="87.5" y="129">X</text>
+                                <text x="122.5" y="24">X</text>
+                                <text x="157.5" y="199">X</text>
+                                <text x="192.5" y="59">X</text>
+                            </g>
+                        </g>
+                    </svg>
+                    <div class="diagram-caption">Slide 10: $\pi = 423615$ 中红框 $(2,2),(4,6),(5,1)$ 构成 $\rho = 231$</div>
+                </div>
+
+                <div style="font-size: 1.5rem; color: var(--accent-cyan); font-weight: 800;">$\xrightarrow{\;90^\circ\text{ CW 旋转 } R\;}$</div>
+
+                <div>
+                    <svg width="260" height="250" viewBox="0 0 260 250" aria-label="90 degree clockwise rotation R(pi) = 254613">
+                        <g transform="translate(30, 15)">
+                            <g fill="var(--grid-cell-bg)" stroke="var(--grid-cell-stroke)" stroke-width="1.5">
+                                <rect x="0" y="0" width="210" height="210"/>
+                                <line x1="35" y1="0" x2="35" y2="210"/><line x1="70" y1="0" x2="70" y2="210"/>
+                                <line x1="105" y1="0" x2="105" y2="210"/><line x1="140" y1="0" x2="140" y2="210"/>
+                                <line x1="175" y1="0" x2="175" y2="210"/>
+                                <line x1="0" y1="35" x2="210" y2="35"/><line x1="0" y1="70" x2="210" y2="70"/>
+                                <line x1="0" y1="105" x2="210" y2="105"/><line x1="0" y1="140" x2="210" y2="140"/>
+                                <line x1="0" y1="175" x2="210" y2="175"/>
+                            </g>
+                            <g font-size="12" fill="var(--text-muted)" text-anchor="middle" font-family="monospace">
+                                <text x="17.5" y="226">1</text><text x="52.5" y="226">2</text><text x="87.5" y="226">3</text>
+                                <text x="122.5" y="226">4</text><text x="157.5" y="226">5</text><text x="192.5" y="226">6</text>
+                                <text x="-12" y="22">6</text><text x="-12" y="57">5</text><text x="-12" y="92">4</text>
+                                <text x="-12" y="127">3</text><text x="-12" y="162">2</text><text x="-12" y="197">1</text>
+                            </g>
+                            <!-- Rotated red highlights: (1,2), (2,5), (6,3) -->
+                            <rect x="1" y="141" width="33" height="33" fill="none" stroke="var(--accent-rose)" stroke-width="3"/>
+                            <rect x="36" y="36" width="33" height="33" fill="none" stroke="var(--accent-rose)" stroke-width="3"/>
+                            <rect x="176" y="106" width="33" height="33" fill="none" stroke="var(--accent-rose)" stroke-width="3"/>
+                            <!-- R(pi) = 2 5 4 6 1 3 -->
+                            <g font-size="18" font-weight="700" fill="var(--text-heading)" text-anchor="middle">
+                                <text x="17.5" y="164">X</text>
+                                <text x="52.5" y="59">X</text>
+                                <text x="87.5" y="94">X</text>
+                                <text x="122.5" y="24">X</text>
+                                <text x="157.5" y="199">X</text>
+                                <text x="192.5" y="129">X</text>
+                            </g>
+                        </g>
+                    </svg>
+                    <div class="diagram-caption">Slide 14: $R\pi = 254613$ 中红框 $(1,2),(2,5),(6,3)$ 构成 $R(231) = 132$</div>
+                </div>
+            </div>
+
+            <h3 id="sec-cat-len3">1.3 长度为 3 的模式计数与旋转对称定理 (<span class="en-term">Slides 12–15</span>)</h3>
+            <div class="callout callout-thm">
+                <div class="callout-title">定理：四个旋转等价模式的卡特兰数公式</div>
+                $$|S_n(231)| = |S_n(132)| = |S_n(312)| = |S_n(213)| = C_n = \frac{1}{n+1}\binom{2n}{n}$$
+            </div>
+
+            <div class="callout callout-proof">
+                <div class="callout-title">两部分完整证明：位置划分递推 + $90^\circ$ 旋转双射</div>
+                <p><strong>第一步：证明其中之一等于 $C_n$（递推关系 $A_0 = 1,\; A_n = \sum_{k=1}^n A_{k-1}A_{n-k}$）</strong></p>
+                <div class="callout callout-warn" style="margin: 0.6rem 0;">
+                    <div class="callout-title">⚠ 幻灯片 Slide 12 细节澄清（必看避坑）</div>
+                    <p style="margin-bottom: 0;">
+                        Slide 12 标题写的是 $|S_n(213)| = C_n$，证明中记了 $A_n = |S_n(231)|$ 并提示“考虑 1 的位置”。实际验证：
+                        <br>• 若证 <strong>$213$-avoiding</strong>：确实应该<strong>考虑数字 $1$ 的位置 $k$</strong>！设 $\pi(k)=1$，那么 1 左边的任意元素 $x$ 与右边的任意元素 $y$ 绝不能满足 $x \lt y$（否则 $(x, 1, y)$ 形成 $213$）。故左边 $k-1$ 个位置必须恰由最大的 $k-1$ 个数 $\{n-k+2, \dots, n\}$ 组成，右边 $n-k$ 个位置由 $\{2, \dots, n-k+1\}$ 组成，且左右两段各自独立回避 $213$（跨过 $1$ 不可能产生 $213$）。故 $A_n = \sum_{k=1}^n A_{k-1}A_{n-k}$！
+                        <br>• 若直接证 <strong>$231$-avoiding</strong>：则应<strong>考虑最大值 $n$ 的位置 $k$</strong>（左边的数必全部小于右边的数，否则 $(x, n, y)$ 为 $231$），左边取 $\{1,\dots,k-1\}$，右边取 $\{k,\dots,n-1\}$，同样得到 $A_n = \sum_{k=1}^n A_{k-1}A_{n-k}$！
+                    </p>
+                </div>
+                <p><strong>第二步：旋转对称引理（Slides 13–15）</strong></p>
+                <p style="margin-bottom: 0;">
+                    对任意置换 $\pi$，令 $R\pi$ 为其网格图顺时针旋转 $90^\circ$ 后的图形（坐标映射 $(i, \pi(i)) \mapsto (\pi(i), n+1-i)$）。任意 $m$ 个点在原图中满足左右与上下相对顺序的 $90^\circ$ 旋转等价于在新图中满足对应的上下与左右相对顺序。因此：
+                    $$\pi \text{ 包含 } \rho \iff R\pi \text{ 包含 } R\rho \implies |S_n(\rho)| = |S_n(R\rho)|$$
+                    依次对 $\rho = 231$ 连续作顺时针 $90^\circ$ 旋转，网格图恰好给出轨道：
+                    $$231 \xrightarrow{\;R\;} 132 \xrightarrow{\;R\;} 312 \xrightarrow{\;R\;} 213 \xrightarrow{\;R\;} 231$$
+                    故四者避免集大小严格相等，均等于 $C_n$！证毕。
+                </p>
+            </div>
+
+            <h3 id="sec-123-132">1.4 终极长度 3 模式：$|S_n(123)| = |S_n(321)| = C_n$ (<span class="en-term">Slides 16–20</span>)</h3>
+            <p>
+                在 $S_3$ 的所有 6 个模式中，剩下最后两个单调模式 $123$ 和 $321$。注意顺时针旋转 $90^\circ$ 直接把 $123$ 变成 $321$（$(1,1),(2,2),(3,3) \mapsto (1,3),(2,2),(3,1)$），故自动有 $|S_n(123)| = |S_n(321)|$。现在我们通过<strong>左至右极小值（<span class="en-term">Left-to-Right Minima</span>）</strong>同时将 $S_n(123)$ 与 $S_n(132)$ 建立双射！
+            </p>
+
+            <div class="callout callout-def">
+                <div class="callout-title">定义：左至右极小值 (Left-to-Right Minima, Slide 16)</div>
+                <p style="margin-bottom: 0;">
+                    置换 $\pi$ 的<strong>左至右极小值（LtR minima）</strong>是指满足 $\pi(i) \lt \pi(j)$（对所有 $j \lt i$）的下标 $i$（及其对应点 $(i, \pi(i))$）。例如 Slide 17 中 $\pi = 423615$ 的 LtR minima 为红色点 $(1, 4), (2, 2), (5, 1)$。
+                </p>
+            </div>
+
+            <div class="callout callout-thm">
+                <div class="callout-title">命题：固定 LtR 极小值集合的唯一性 (Slide 18)</div>
+                <p style="margin-bottom: 0;">
+                    对于任何合法的 LtR 极小值坐标点集 $S = \{(i_1, v_1), \dots, (i_r, v_r)\}$（满足存在至少一个置换以 $S$ 为 LtR minima），<strong>恰好存在 1 个 $123$-avoiding 置换</strong>与<strong>恰好存在 1 个 $132$-avoiding 置换</strong>以 $S$ 作为它的左至右极小值集合。
+                    <br>由此立刻推得：$|S_n(123)| = |S_n(132)| = \text{合法的 } S \text{ 的总数} = C_n$！
+                </p>
+            </div>
+
+            <div class="callout callout-proof">
+                <div class="callout-title">构造与唯一性双证明 (Slides 19–20 补全)</div>
+                <div class="two-col">
+                    <div class="card-mini">
+                        <h4 style="margin-top: 0; color: var(--accent-cyan);">1. $123$-avoiding 的唯一构造 (Slide 19)</h4>
+                        <p><strong>引理：</strong> 在任何 $123$-avoiding 置换中，所有<strong>非 LtR 极小值</strong>必须从左到右<strong>严格递减</strong>排列。</p>
+                        <p><strong>唯一性证明：</strong> 若存在两个非 LtR 极小值 $x \lt y$ 且 $x$ 在 $y$ 之前，因为 $x$ 不是 LtR 极小值，在 $x$ 左侧必存在一个比 $x$ 更小的 LtR 极小值 $m \lt x$。于是 $(m, x, y)$ 构成 $123$ 模式，矛盾！</p>
+                        <p style="margin-bottom: 0;"><strong>存在性与不破极小值验证：</strong> 将剩下的非极小值数字按从大到小填入剩余空位。因为 $S$ 合法（存在原置换 $\sigma$，它在第 $t+1$ 个极小值前全填大于 $v_t$ 的数），从大到小填只会把更大的数尽量往前放，故第 $t+1$ 个极小值之前填的数必然全都 $\gt v_t$，既不会产生新极小值，也不会形成 $123$（任意递增对 $(a,b)$ 必是“极小值 + 非极小值”，而其后无更大的数）。</p>
+                    </div>
+                    <div class="card-mini">
+                        <h4 style="margin-top: 0; color: var(--accent-amber);">2. $132$-avoiding 的唯一构造 (Slide 20)</h4>
+                        <p><strong>引理：</strong> 在从左到右构造 $132$-avoiding 置换时，每个非 LtR 极小值位置所填的新值，必须是<strong>尚未使用的、且大于当前最近（上一个）LtR 极小值 $m$ 的最小可用数字</strong>。</p>
+                        <p><strong>唯一性证明：</strong> 假设在某空位我们没有填当前最小可用值 $a \gt m$，而是填了更大的可用值 $b \gt a \gt m$。那么 $a$ 必然在更靠后的位置才出现，从而 $(m, b, a)$ 恰好满足 $m \lt a \lt b$，形成 $132$ 模式，矛盾！</p>
+                        <p style="margin-bottom: 0;"><strong>存在性验证：</strong> 由于 $S$ 合法，按贪心规则优先用掉大于 $m$ 的较小可用值（留给后面的较大值当然也满足后面更小的下界），空位绝不会无值可填，且任何 $c$ 填在 $m$ 之后时不会跳过任何更小的未用值 $\gt m$，因此绝对回避 $132$。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Ch 14 进阶：长模式、渐近界与置换和 -->
+        <section id="sec-ch14-adv" class="module">
+            <h2>
+                <span>2. Ch 14 进阶：长模式比较、渐近界与置换和</span>
+                <span class="slide-ref">Slides 21–31</span>
+            </h2>
+
+            <h3 id="sec-thm-14-8">2.1 定理 (14.8)：$|S_n(1234)| \le |S_n(1324)|$ (<span class="en-term">Slides 21–25</span>)</h3>
+            <p>
+                长度为 3 的模式全都是 $C_n$，那么长度为 4 时它们还相等吗？答案是否定的（即不再全部 Wilf 等价）。Bóna 定理 14.8 是经典比较结果：
+            </p>
+            <div class="callout callout-thm">
+                <div class="callout-title">定理 (14.8)：$|S_n(1234)| \le |S_n(1324)|$，且当 $n \ge 7$ 时严格成立</div>
+                <p style="margin-bottom: 0;">
+                    <strong>证明总思路（Slide 21）：</strong> 同时固定置换的<strong>左至右极小值（<span class="en-term">LtR minima</span>）</strong>集合与<strong>右至左极大值（<span class="en-term">RtL maxima</span>，即满足 $\pi(i) \gt \pi(j)$ 对所有 $j \gt i$ 的点）</strong>集合。对于每一组可实现的（合法的）极值组合，我们证明：符合该组合的 $1234$-avoiding 置换<strong>至多 1 个</strong>，而符合该组合的 $1324$-avoiding 置换<strong>至少 1 个</strong>！
+                </p>
+            </div>
+
+            <!-- SVG replicating Slide 21, 22, 24 -->
+            <div class="diagram-panel">
+                <div>
+                    <svg width="240" height="190" viewBox="0 0 240 190" aria-label="LtR minima, Everything else, RtL maxima">
+                        <ellipse cx="75" cy="142" rx="52" ry="24" transform="rotate(28 75 142)" fill="none" stroke="var(--text-main)" stroke-width="1.8"/>
+                        <rect x="65" y="42" width="108" height="44" transform="rotate(42 119 64)" fill="none" stroke="var(--text-main)" stroke-width="1.8"/>
+                        <ellipse cx="168" cy="56" rx="52" ry="24" transform="rotate(35 168 56)" fill="none" stroke="var(--text-main)" stroke-width="1.8"/>
+                        <!-- Red LtR minima -->
+                        <rect x="48" y="114" width="11" height="11" fill="none" stroke="var(--accent-rose)" stroke-width="2"/>
+                        <rect x="70" y="138" width="11" height="11" fill="none" stroke="var(--accent-rose)" stroke-width="2"/>
+                        <rect x="96" y="152" width="11" height="11" fill="none" stroke="var(--accent-rose)" stroke-width="2"/>
+                        <!-- Purple RtL maxima -->
+                        <rect x="136" y="25" width="11" height="11" fill="none" stroke="var(--accent-purple)" stroke-width="2"/>
+                        <rect x="154" y="38" width="11" height="11" fill="none" stroke="var(--accent-purple)" stroke-width="2"/>
+                        <rect x="180" y="57" width="11" height="11" fill="none" stroke="var(--accent-purple)" stroke-width="2"/>
+                        <rect x="195" y="74" width="11" height="11" fill="none" stroke="var(--accent-purple)" stroke-width="2"/>
+                        <text x="115" y="96" font-size="12" fill="var(--text-main)" text-anchor="middle" transform="rotate(42 115 96)">Everything else</text>
+                        <text x="20" y="176" font-size="12" fill="var(--accent-rose)">LtR minima</text>
+                        <text x="175" y="20" font-size="12" fill="var(--accent-purple)">RtL maxima</text>
+                    </svg>
+                    <div class="diagram-caption">Slide 21：三段区域划分示意图</div>
+                </div>
+
+                <div>
+                    <svg width="240" height="190" viewBox="0 0 240 190" aria-label="1324 replacement swap diagram">
+                        <!-- bottom-left green (1), top-right green (4) -->
+                        <rect x="36" y="152" width="12" height="12" fill="none" stroke="var(--accent-emerald)" stroke-width="2.2"/>
+                        <rect x="192" y="24" width="12" height="12" fill="none" stroke="var(--accent-emerald)" stroke-width="2.2"/>
+                        <!-- dashed rectangle for 3 and 2 swap -->
+                        <circle cx="120" cy="95" r="46" fill="none" stroke="var(--text-main)" stroke-width="1.8"/>
+                        <line x1="94" y1="73" x2="146" y2="73" stroke="var(--text-muted)" stroke-dasharray="4 3" stroke-width="1.6"/>
+                        <line x1="94" y1="117" x2="146" y2="117" stroke="var(--text-muted)" stroke-dasharray="4 3" stroke-width="1.6"/>
+                        <line x1="94" y1="73" x2="94" y2="117" stroke="var(--text-muted)" stroke-dasharray="4 3" stroke-width="1.6"/>
+                        <line x1="146" y1="73" x2="146" y2="117" stroke="var(--text-muted)" stroke-dasharray="4 3" stroke-width="1.6"/>
+                        <!-- Green original (3, 2) -->
+                        <rect x="88" y="67" width="12" height="12" fill="none" stroke="var(--accent-emerald)" stroke-width="2.2"/>
+                        <rect x="140" y="111" width="12" height="12" fill="none" stroke="var(--accent-emerald)" stroke-width="2.2"/>
+                        <!-- Blue replacement (2, 3) -->
+                        <rect x="88" y="111" width="12" height="12" fill="none" stroke="var(--accent-cyan)" stroke-width="2.2"/>
+                        <rect x="140" y="67" width="12" height="12" fill="none" stroke="var(--accent-cyan)" stroke-width="2.2"/>
+                        <text x="120" y="182" font-size="12" fill="var(--text-muted)" text-anchor="middle">绿(3,2) → 蓝(2,3)：不改极值</text>
+                    </svg>
+                    <div class="diagram-caption">Slide 24：将 1324 中的“3”与“2”互换值</div>
+                </div>
+            </div>
+
+            <div class="callout callout-proof">
+                <div class="callout-title">两部分引理严密证明 (Slides 22–25)</div>
+                <p><strong>引理 A（$1234$-avoiding 至多 1 个，Slide 22）：</strong></p>
+                <p>
+                    在一个 $1234$-avoiding 置换中，除去 LtR 极小值与 RtL 极大值之外的中间元素（"Everything else"）<strong>必须严格递减排列</strong>。
+                    <br><em>证明：</em> 反证法。若“其他元素”中存在上升对 $a \lt b$（$a$ 在 $b$ 前），由于 $a$ 不是 LtR 极小值，其左侧必有更小的 LtR 极小值 $m \lt a$；由于 $b$ 不是 RtL 极大值，其右侧必有更大的 RtL 极大值 $M \gt b$。从而 $(m, a, b, M)$ 构成 $1234$ 模式，矛盾！既然其余元素的值与空位均被固定且只能唯一降序填入，故至多只有 1 个解。
+                </p>
+                <p><strong>引理 B（$1324$-avoiding 至少 1 个，Slides 23–24）：</strong></p>
+                <p>
+                    如果“其他元素”全部递增自然回避 $1324$，但并非所有极值对都允许全部递增。正确构造：从<strong>任意一个</strong>符合给定 LtR 极小值和 RtL 极大值集合的置换 $\pi$ 出发。
+                    <br>若 $\pi$ 仍包含一个 $1324$ 副本 $(i_1 \lt i_2 \lt i_3 \lt i_4$，数值 $\pi(i_1) \lt \pi(i_3) \lt \pi(i_2) \lt \pi(i_4))$，观察中间两个元素 $i_2$（对应“3”）和 $i_3$（对应“2”）：
+                </p>
+                <ul>
+                    <li>因 $\pi(i_1) \lt \pi(i_3) \lt \pi(i_2)$ 且 $i_1$ 在它们左边，<strong>$i_2, i_3$ 均不可能是 LtR 极小值</strong>；</li>
+                    <li>因 $\pi(i_3) \lt \pi(i_2) \lt \pi(i_4)$ 且 $i_4$ 在它们右边，<strong>$i_2, i_3$ 均不可能是 RtL 极大值</strong>；</li>
+                    <li><strong>交换操作：</strong> 将 $i_2$ 和 $i_3$ 的数值互换（如上图绿框变蓝框）。任何下标的前缀最小值在 $i_2$ 处已经 $\le \pi(i_1) \lt \pi(i_3) \lt \pi(i_2)$，因此互换完全不改变任何位置的前缀最小值与后缀最大值——<strong>LtR 极小值集合与 RtL 极大值集合 100% 保持不变！</strong></li>
+                    <li><strong>终止性：</strong> 每次将 $\pi(i_2) \gt \pi(i_3)$ 互换，置换的总<strong>逆序数（<span class="en-term">Inversions</span>）严格减少</strong>（至少减少 1）。因为逆序数是非负有限整数，有限步后必停止于一个一致的 $1324$-avoiding 置换！</li>
+                </ul>
+                <p style="margin-bottom: 0;"><strong>严格不等式（$n \ge 7$，Slide 25）：</strong> 取 $n=7$ 时的两个置换 $\pi_1 = 3, 6, 1, 2, 7, 4, 5$ 与 $\pi_2 = 3, 4, 1, 6, 7, 2, 5$。两者均严格回避 $1324$，且拥有完全相同的 LtR 极小值 $\{(1,3),(3,1)\}$ 与 RtL 极大值 $\{(5,7),(7,5)\}$！对任意 $n \gt 7$，只需在最前端依次加上 $n, n-1, \dots, 8$（不可能成为 $1324$ 的任何一位），即可得到对所有 $n \ge 7$ 严格成立的 $|S_n(1234)| \lt |S_n(1324)|$（注：对 $n=7$ 恰好为 $2761 \lt 2762$）。</p>
+            </div>
+
+            <h3 id="sec-asymptotics">2.2 Stanley-Wilf 猜想与定理 (14.12)：渐近单指数增长 (<span class="en-term">Slides 26–27</span>)</h3>
+            <div class="callout callout-thm">
+                <div class="callout-title">Stanley-Wilf 定理 (Marcus &amp; Tardos, 2003)</div>
+                <p style="margin-bottom: 0;">
+                    虽然 $S_n$ 共有 $n!$ 个置换（超指数增长），但只要回避<strong>任意一个</strong>固定模式 $\rho$，置换数量就会被压制为<strong>至多单指数增长</strong>：存在仅依赖于 $\rho$ 的常数 $C_\rho$，使得对所有 $n$：
+                    $$|S_n(\rho)| \le (C_\rho)^n$$
+                </p>
+            </div>
+
+            <div class="callout callout-thm">
+                <div class="callout-title">定理 (14.12)：单调递增模式 $|S_n(123\dots k)| \le (k-1)^{2n}$ (Slide 27)</div>
+                <p><strong>完整分层证明（Level Decomposition）：</strong></p>
+                <ol style="margin-bottom: 0;">
+                    <li><strong>定义分层：</strong> 令第 1 层 $L_1$ 为 $\pi$ 的左至右极小值；从剩余点中再取左至右极小值作为第 2 层 $L_2$；依此类推，第 $r$ 层 $L_r$ 为删去前 $r-1$ 层后的左至右极小值。</li>
+                    <li><strong>关键性质 1（每层递减）：</strong> 作为 LtR 极小值，同一层 $L_r$ 内的点从左到右数值必定<strong>严格递减</strong>。</li>
+                    <li><strong>关键性质 2（层数刻画 $123\dots k$ 回避）：</strong> $\pi$ 回避 $123\dots k$ 当且仅当 $\pi$ <strong>至多有 $k-1$ 层</strong>！
+                        <br><em>原因：</em> 若第 $k$ 层非空，任取 $p_k \in L_k$，因它未能进入 $L_{k-1}$，其左下方必有 $p_{k-1} \in L_{k-1}$，依此类推回溯出一条 $p_1 \lt p_2 \lt \dots \lt p_k$ 的 $k$-递增子序列；反之，任何长 $k$ 的递增子序列第 $j$ 项至少落在第 $j$ 层，故必有 $\ge k$ 层。</li>
+                    <li><strong>计数上界：</strong> 每个位置 $i \in [n]$ 属于这 $k-1$ 层中的某一层（至多 $(k-1)^n$ 种位置分配）；每个数值 $v \in [n]$ 也属于其中某一层（至多 $(k-1)^n$ 种数值分配）。由于<strong>每一层内部必须严格递减</strong>，只要确定了每一层包含哪些位置和哪些数值，置换就<strong>唯一确定</strong>！因此：
+                        $$|S_n(123\dots k)| \le (k-1)^n \cdot (k-1)^n = (k-1)^{2n}$$
+                    </li>
+                </ol>
+            </div>
+
+            <h3 id="sec-erdos">2.3 Erdős-Szekeres 定理 (<span class="en-term">Slide 28</span>)</h3>
+            <div class="callout callout-thm">
+                <div class="callout-title">定理 (Erdős-Szekeres Theorem)</div>
+                <p>
+                    集合 $[(n-1)(m-1) + 1]$ 的<strong>任意</strong>置换，要么包含一个长度为 $n$ 的递增子序列（$123\dots n$ 的副本），要么包含一个长度为 $m$ 的递减子序列（$m\dots 321$ 的副本）。
+                </p>
+                <div class="callout callout-proof" style="margin: 0.6rem 0 0;">
+                    <div class="callout-title">利用分层法 + 广义鸽巢原理的 3 行秒证</div>
+                    <ul style="margin-bottom: 0;">
+                        <li>对 $\pi$ 进行上述左至右极小值分层。</li>
+                        <li><strong>情况 1：</strong> 如果至少有 $n$ 层，则如上所述，从第 $n$ 层逐层回溯即可找到一个 $123\dots n$ 的副本。</li>
+                        <li><strong>情况 2：</strong> 否则至多只有 $n-1$ 层。现在共有 $(n-1)(m-1) + 1$ 个元素分配到至多 $n-1$ 个层中，由<strong>广义鸽巢原理</strong>，必有一层至少包含 $m$ 个元素！由于每一层从左到右严格递减，这 $m$ 个元素直接构成一个 $m\dots 321$ 副本！证毕。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 id="sec-perm-sum">2.4 置换和 $p \oplus q$ 与定理 (14.15) (<span class="en-term">Slides 29–31</span>)</h3>
+            <div class="callout callout-def">
+                <div class="callout-title">定义：置换直和 $p \oplus q$ (Permutation Direct Sum, Slide 29)</div>
+                <p style="margin-bottom: 0;">
+                    给定两个置换 $p \in S_a$ 与 $q \in S_b$，它们的和 $p \oplus q \in S_{a+b}$ 是将其网格图按左下角放 $p$、右上角放 $q$ 拼接而成的置换。公式上：前 $a$ 个位置取 $p(1),\dots,p(a)$，后 $b$ 个位置取 $q(1)+a, \dots, q(b)+a$。例如 $21 \oplus 1 = 213$，$1 \oplus 21 = 132$。
+                </p>
+            </div>
+
+            <div class="callout callout-thm">
+                <div class="callout-title">定理 (14.15)：置换和指数增长上界 (Sum Exponential Growth, Slides 30–31)</div>
+                <p>
+                    设置换 $p$ 和 $q$ 满足 $|S_n(p \oplus 1)| \le C_p^n$ 且 $|S_n(1 \oplus q)| \le C_q^n$（对所有 $n$）。则：
+                    $$|S_n(p \oplus 1 \oplus q)| \le \left(\sqrt{C_p} + \sqrt{C_q}\right)^{2n}$$
+                </p>
+            </div>
+
+            <div class="callout callout-proof">
+                <div class="callout-title">红蓝染色法完整证明 (Slide 31 补全代数推导)</div>
+                <ol>
+                    <li><strong>染色规则：</strong> 任取一个回避 $p \oplus 1 \oplus q$ 的置换 $\pi \in S_n(p \oplus 1 \oplus q)$。对于 $\pi$ 网格图中的每个点，如果它是 $\pi$ 中<strong>某个 $p \oplus 1$ 副本的末尾那个“1”</strong>（即它的左下方存在 $p$ 的副本），就将其染成<strong style="color: var(--accent-cyan);">蓝色 (Blue)</strong>；否则染成<strong style="color: var(--accent-rose);">红色 (Red)</strong>。</li>
+                    <li><strong>红点性质（回避 $p \oplus 1$）：</strong> 所有红点构成的子置换必回避 $p \oplus 1$。因为如果红点中出现一个 $p \oplus 1$ 副本，那么该副本中充当“1”的那个红点左下方就已经有 $p$ 的副本了，按规则它应当是蓝色而非红色！</li>
+                    <li><strong>蓝点性质（回避 $1 \oplus q$）：</strong> 所有蓝点构成的子置换必回避 $1 \oplus q$。因为如果蓝点中出现一个 $1 \oplus q$ 副本，其中的“1”本身就是蓝点（左下方已有 $p$），而它的右上方又有 $q$，三者拼合恰好在 $\pi$ 中形成一个 $p \oplus 1 \oplus q$ 副本，矛盾！</li>
+                    <li><strong>计数与放缩：</strong> 设共有 $k$ 个蓝点与 $n-k$ 个红点。为了完全还原 $\pi$，只需指定：
+                        <ul>
+                            <li>哪 $k$ 个横坐标（位置）是蓝点：$\binom{n}{k}$ 种；</li>
+                            <li>哪 $k$ 个纵坐标（数值）是蓝点：$\binom{n}{k}$ 种；</li>
+                            <li>这 $k$ 个蓝点自身的相对模式（回避 $1\oplus q$）：至多 $C_q^k$ 种；</li>
+                            <li>剩下 $n-k$ 个红点自身的相对模式（回避 $p\oplus 1$）：至多 $C_p^{n-k}$ 种。</li>
+                        </ul>
+                        对所有 $k = 0, \dots, n$ 求和，并利用非负数的 $\sum a_k^2 \le (\sum a_k)^2$ 以及二项式定理：
+                        $$|S_n(p \oplus 1 \oplus q)| \le \sum_{k=0}^n \binom{n}{k}^2 C_q^k C_p^{n-k} = \sum_{k=0}^n \left(\binom{n}{k} \left(\sqrt{C_q}\right)^k \left(\sqrt{C_p}\right)^{n-k}\right)^2 \le \left(\sum_{k=0}^n \binom{n}{k} \left(\sqrt{C_q}\right)^k \left(\sqrt{C_p}\right)^{n-k}\right)^2 = \left(\sqrt{C_p} + \sqrt{C_q}\right)^{2n}$$
+                        证毕！
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 3. Ch 16: 偏序集、哈斯图与 Dilworth -->
+        <section id="sec-ch16-posets" class="module">
+            <h2>
+                <span>3. Ch 16：偏序集、哈斯图与 Dilworth 定理</span>
+                <span class="slide-ref">Slides 32–44</span>
+            </h2>
+
+            <h3 id="sec-poset-def">3.1 偏序公理与四大核心例子 (<span class="en-term">Slides 33–38</span>)</h3>
+            <div class="callout callout-def">
+                <div class="callout-title">定义：偏序集 (Partial Order / Poset)</div>
+                <p>
+                    集合 $P$ 上的一个二元关系 $\ge$ 称为<strong>偏序 (<span class="en-term">Partial Order</span>)</strong>，如果满足三条公理：
+                </p>
+                <ol>
+                    <li><strong>自反性 (<span class="en-term">Reflexivity</span>)：</strong> 对所有 $x \in P$，有 $x \ge x$；</li>
+                    <li><strong>传递性 (<span class="en-term">Transitivity</span>)：</strong> 若 $x \ge y$ 且 $y \ge z$，则 $x \ge z$；</li>
+                    <li><strong>反对称性 (<span class="en-term">Antisymmetry</span>)：</strong> 若 $x \ge y$ 且 $y \ge x$，则 $x = y$。</li>
+                </ol>
+                <p style="margin-bottom: 0;">
+                    若既没有 $x \ge y$ 也没有 $y \ge x$，则称 $x$ 与 $y$ <strong>不可比（<span class="en-term">Incomparable</span>）</strong>。我们主要研究有限偏序集（<span class="en-term">Finite Posets</span>）的组合性质。
+                </p>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>四大经典偏序集 (Slides 35–38)</th>
+                            <th>集合与序关系定义</th>
+                            <th>规模 / 直观示例</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>例 I：布尔格 $B_n$</strong></td>
+                            <td>$[n]$ 的所有子集按<strong>包含关系</strong>排序：$A \ge B \iff A \supseteq B$</td>
+                            <td>共 $2^n$ 个元素；最小元 $\emptyset$，最大元 $[n]$</td>
+                        </tr>
+                        <tr>
+                            <td><strong>例 II：集合划分偏序 $\Pi_n$</strong></td>
+                            <td>$[n]$ 的所有集合划分按<strong>加细关系 (<span class="en-term">Refinement</span>)</strong> 排序：$P \ge Q \iff Q$ 可由把 $P$ 的块拆分成更小块得到</td>
+                            <td>$\{1,3,4\}\{2,5,6\} \ge \{1\}\{3,4\}\{2,5,6\}$；总数为贝尔数 $B_n$</td>
+                        </tr>
+                        <tr>
+                            <td><strong>例 III：整除偏序 $(\mathbb{N}, \mid)$</strong></td>
+                            <td>正整数按<strong>整除</strong>排序：$a \ge b \iff b \mid a$（$a$ 是 $b$ 的倍数）</td>
+                            <td>$12 \ge 6 \ge 2 \ge 1$；4 与 6 不可比</td>
+                        </tr>
+                        <tr>
+                            <td><strong>例 IV：支配偏序 $(\mathbb{R}^n, \ge)$</strong></td>
+                            <td>向量按<strong>逐分量支配 (<span class="en-term">Domination</span>)</strong> 排序：$x \ge y \iff \forall i, x_i \ge y_i$</td>
+                            <td>$(3,5) \ge (2,4)$，而 $(3,1)$ 与 $(2,4)$ 不可比</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 id="sec-hasse">3.2 极大/最大元、覆盖关系与哈斯图 (<span class="en-term">Slides 39–41</span>)</h3>
+            <div class="callout callout-def">
+                <div class="callout-title">易混概念辨析：极大元 vs 最大元、覆盖关系与哈斯图</div>
+                <ul>
+                    <li><strong>极大元 (<span class="en-term">Maximal</span>)：</strong> 不存在 $y \gt x$ 的元素 $x$（可以有多个）。<strong>最大元 (<span class="en-term">Maximum</span>)：</strong> 满足 $x \ge y$ 对<strong>所有</strong> $y \in P$ 成立的元素 $x$（若存在则必唯一，记作 $\hat{1}$）。</li>
+                    <li><strong>极小元 (<span class="en-term">Minimal</span>)：</strong> 不存在 $y \lt x$ 的元素 $x$。<strong>最小元 (<span class="en-term">Minimum</span>)：</strong> 满足 $x \le y$ 对<strong>所有</strong> $y \in P$ 成立（若存在则唯一，记作 $\hat{0}$）。</li>
+                    <li><strong>覆盖 (<span class="en-term">Covers</span>)：</strong> 称 $x$ 覆盖 $y$，如果 $x \gt y$ 且不存在中间元素 $z$ 使得 $x \gt z \gt y$。</li>
+                    <li><strong>有限偏序覆盖引理 (Slide 40)：</strong> 在任意<strong>有限偏序集</strong>中，$x \ge y$ 当且仅当存在一条覆盖链 $x = x_0, x_1, \dots, x_n = y$，其中每个 $x_i$ 覆盖 $x_{i+1}$。（注意：无限偏序集如 $(\mathbb{R}, \ge)$ 无覆盖关系，引理不成立！）</li>
+                    <li><strong>哈斯图 (<span class="en-term">Hasse Diagram</span>, Slide 41)：</strong> 当 $x$ 覆盖 $y$ 时在 $x$ 与 $y$ 之间连线，并将 $x$ 画在 $y$ 的垂直上方。有限偏序集完全由它的哈斯图唯一确定！</li>
+                </ul>
+            </div>
+
+            <!-- Hasse Diagram SVG for B_3 and D_12 -->
+            <div class="diagram-panel">
+                <div>
+                    <svg width="240" height="190" viewBox="0 0 240 190" aria-label="Hasse diagram of B3">
+                        <g stroke="var(--border-highlight)" stroke-width="1.8">
+                            <!-- top {1,2,3} at (120,25) to level 2: (50,75), (120,75), (190,75) -->
+                            <line x1="120" y1="25" x2="50" y2="75"/><line x1="120" y1="25" x2="120" y2="75"/><line x1="120" y1="25" x2="190" y2="75"/>
+                            <!-- level 2 to level 1: (50,125), (120,125), (190,125) -->
+                            <line x1="50" y1="75" x2="50" y2="125"/><line x1="50" y1="75" x2="120" y2="125"/>
+                            <line x1="120" y1="75" x2="50" y2="125"/><line x1="120" y1="75" x2="190" y2="125"/>
+                            <line x1="190" y1="75" x2="120" y2="125"/><line x1="190" y1="75" x2="190" y2="125"/>
+                            <!-- level 1 to empty (120,168) -->
+                            <line x1="50" y1="125" x2="120" y2="168"/><line x1="120" y1="125" x2="120" y2="168"/><line x1="190" y1="125" x2="120" y2="168"/>
+                        </g>
+                        <g fill="var(--bg-card)" stroke="var(--accent-cyan)" stroke-width="1.8">
+                            <rect x="93" y="13" width="54" height="22" rx="6"/>
+                            <rect x="27" y="64" width="46" height="22" rx="6"/><rect x="97" y="64" width="46" height="22" rx="6"/><rect x="167" y="64" width="46" height="22" rx="6"/>
+                            <rect x="33" y="114" width="34" height="22" rx="6"/><rect x="103" y="114" width="34" height="22" rx="6"/><rect x="173" y="114" width="34" height="22" rx="6"/>
+                            <rect x="104" y="157" width="32" height="22" rx="6"/>
+                        </g>
+                        <g font-size="12" fill="var(--text-heading)" text-anchor="middle" font-family="monospace">
+                            <text x="120" y="28">{1,2,3}</text>
+                            <text x="50" y="79">{1,2}</text><text x="120" y="79">{1,3}</text><text x="190" y="79">{2,3}</text>
+                            <text x="50" y="129">{1}</text><text x="120" y="129">{2}</text><text x="190" y="129">{3}</text>
+                            <text x="120" y="172">∅</text>
+                        </g>
+                    </svg>
+                    <div class="diagram-caption">布尔格 $B_3$ 的哈斯图 (最大反链大小 $= \binom{3}{1} = 3$)</div>
+                </div>
+
+                <div>
+                    <svg width="220" height="190" viewBox="0 0 220 190" aria-label="Hasse diagram of divisors of 12">
+                        <g stroke="var(--border-highlight)" stroke-width="1.8">
+                            <!-- 12 at (110,25), 6 at (75,70), 4 at (145,70), 3 at (50,120), 2 at (115,120), 1 at (110,165) -->
+                            <line x1="110" y1="25" x2="75" y2="70"/><line x1="110" y1="25" x2="145" y2="70"/>
+                            <line x1="75" y1="70" x2="50" y2="120"/><line x1="75" y1="70" x2="115" y2="120"/>
+                            <line x1="145" y1="70" x2="115" y2="120"/>
+                            <line x1="50" y1="120" x2="110" y2="165"/><line x1="115" y1="120" x2="110" y2="165"/>
+                        </g>
+                        <g fill="var(--bg-card)" stroke="var(--accent-purple)" stroke-width="1.8">
+                            <circle cx="110" cy="25" r="14"/>
+                            <circle cx="75" cy="70" r="14"/><circle cx="145" cy="70" r="14"/>
+                            <circle cx="50" cy="120" r="14"/><circle cx="115" cy="120" r="14"/>
+                            <circle cx="110" cy="165" r="14"/>
+                        </g>
+                        <g font-size="13" font-weight="700" fill="var(--text-heading)" text-anchor="middle" font-family="monospace">
+                            <text x="110" y="30">12</text>
+                            <text x="75" y="75">6</text><text x="145" y="75">4</text>
+                            <text x="50" y="125">3</text><text x="115" y="125">2</text>
+                            <text x="110" y="170">1</text>
+                        </g>
+                    </svg>
+                    <div class="diagram-caption">整除偏序 $D_{12}$：$[1, 12]$ 同构于 $\{0,1,2\}\times\{0,1\}$</div>
+                </div>
+            </div>
+
+            <h3 id="sec-dilworth">3.3 链、反链与 Dilworth 定理 (<span class="en-term">Slides 42–44</span>)</h3>
+            <div class="callout callout-def">
+                <div class="callout-title">定义：链、反链与链覆盖 (Chains, Anti-Chains &amp; Covers by Chains)</div>
+                <ul style="margin-bottom: 0;">
+                    <li><strong>链 (<span class="en-term">Chain</span>)：</strong> 一列全序元素 $x_1 \lt x_2 \lt \dots \lt x_k$。</li>
+                    <li><strong>反链 (<span class="en-term">Anti-Chain</span>)：</strong> 一组元素使得其中<strong>任意两个元素都不可比</strong>。</li>
+                    <li><strong>链覆盖 (<span class="en-term">Cover by Chains</span>)：</strong> 一族链的并集恰好包含 $P$ 的所有元素（不交并或一般并均可等价，因从重链中删去重复元素仍为链）。</li>
+                </ul>
+            </div>
+
+            <div class="callout callout-thm">
+                <div class="callout-title">Dilworth 定理 (Dilworth's Theorem, Slide 44)</div>
+                <p>
+                    <strong>弱对偶引理：</strong> 覆盖 $P$ 所需的最少链数 $\ge$ $P$ 中最大反链的大小。（理由：同一条链上的任意两个元素都是可比的，因此一条链最多只能包含一个反链中的至多 1 个元素；若最大反链有 $a$ 个元素，它们必须分散在至少 $a$ 条不同的链中。）
+                </p>
+                <p style="margin-bottom: 0;">
+                    <strong>Dilworth 定理：</strong> 若 $P$ 是任意<strong>有限偏序集</strong>，则该下界必紧致：
+                    $$\text{最大反链的大小（宽度）} = \text{最小链覆盖的链数}$$
+                </p>
+            </div>
+
+            <div class="callout callout-proof">
+                <div class="callout-title">Dilworth 定理的经典归纳证明 (Perles / Galvin 10 行严密证法)</div>
+                <p>
+                    设 $P$ 的最大反链大小为 $a$，我们对 $|P|$ 施数学归纳法证明 $P$ 可被 $a$ 条链覆盖。当 $|P| = 0$ 时显然成立。设 $|P| \ge 1$：
+                </p>
+                <ul>
+                    <li><strong>情况 1（存在非极端的极大反链）：</strong> 假设存在一个大小为 $a$ 的反链 $A$，它<strong>既不是</strong> $P$ 的所有极小元组成的集合，<strong>也不是</strong> $P$ 的所有极大元组成的集合。
+                        <br>定义上闭集 $U = \{p \in P : \exists z \in A,\; p \ge z\}$ 与下闭集 $D = \{p \in P : \exists z \in A,\; p \le z\}$。
+                        <br>• 因为 $A$ 是大小最大的反链，任何 $p \in P$ 必与 $A$ 中至少一个元素可比，故 $U \cup D = P$；又由反链性质及反对称性，$U \cap D = A$。
+                        <br>• 因 $A$ 不是全部极小元，必有极小元 $m \notin A$，且 $m \notin U$（否则 $m \ge z \in A$ 且 $m \ne z$ 矛盾极小性），故 $U \subsetneq P$；同理必有极大元 $M \notin D$，故 $D \subsetneq P$。
+                        <br>• 由归纳假设，$U$ 和 $D$ 各自可被 $a$ 条链覆盖，而 $A$ 中的 $a$ 个元素恰分别为 $U$ 的链底与 $D$ 的链顶，按 $A$ 的元素一一拼接即得覆盖 $P$ 的 $a$ 条链！</li>
+                    <li><strong>情况 2（任何大小为 $a$ 的反链要么是全体极小元，要么是全体极大元）：</strong>
+                        <br>任取一个极小元 $y$，从 $y$ 出发不断向上走直到某个极大元 $x \ge y$（可能 $x=y$）。令 $C = \{y, x\}$（必是一条链），考察 $P' = P \setminus C$。
+                        <br>$P'$ 中不可能存在大小为 $a$ 的反链 $A'$（否则 $A'$ 在 $P$ 中也是大小为 $a$ 的反链，必包含所有极小元 $y$ 或所有极大元 $x$，与 $y, x \notin P'$ 矛盾！）。因此 $P'$ 的最大反链大小 $\le a - 1$，由归纳假设 $P'$ 可被 $a - 1$ 条链覆盖，加上链 $C$ 即得 $a$ 条链覆盖 $P$！证毕。</li>
+                </ul>
+            </div>
+
+            <div class="callout callout-tip">
+                <div class="callout-title">对偶结论：Mirsky 定理（最长链 vs 最小反链覆盖）</div>
+                <p style="margin-bottom: 0;">
+                    作为对照，<strong>最长链大小（高度） $=$ 最小反链覆盖数</strong>。证明更直接：令 $h(x)$ 为以 $x$ 为最大元素的最长链长度，则相同 $h(x)$ 的元素互不可比（构成反链），直接分出 $h_{\max}$ 个反链！
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. Ch 16 进阶：关联代数、莫比乌斯反演、格与 Weisner 定理 -->
+        <section id="sec-ch16-mobius" class="module">
+            <h2>
+                <span>4. Ch 16 进阶：关联代数、莫比乌斯反演、格与 Weisner 定理</span>
+                <span class="slide-ref">Slides 45–59</span>
+            </h2>
+
+            <h3 id="sec-incidence">4.1 关联代数、单位元 $\delta$、$\zeta$ 函数与可逆性引理 (<span class="en-term">Slides 45–49</span>)</h3>
+            <div class="callout callout-def">
+                <div class="callout-title">定义：关联代数 (Incidence Algebra, Slides 45–47)</div>
+                <p>
+                    设 $P$ 为有限偏序集（或局部有限偏序集，即每个区间 $[x,y]$ 有限），定义区间集合：
+                    $$\mathrm{Int}(P) = \{(x, y) : x, y \in P,\; x \le y\}$$
+                    $P$ 的<strong>关联代数 (<span class="en-term">Incidence Algebra</span>)</strong> 是所有实值函数 $f: \mathrm{Int}(P) \to \mathbb{R}$ 构成的集合，配备卷积乘法运算：
+                    $$(f * g)(x, y) := \sum_{x \le w \le y} f(x, w)\,g(w, y)$$
+                    该乘法满足结合律 $(f * g) * h = f * (g * h)$。
+                </p>
+                <ul style="margin-bottom: 0;">
+                    <li><strong>单位元 $\delta$ (Identity)：</strong> $\delta(x, y) = 1$ 若 $x = y$，否则为 $0$。直接验证 $(f * \delta)(x,y) = \sum_{x \le w \le y} f(x,w)\delta(w,y) = f(x,y)$，且 $\delta * f = f$。</li>
+                    <li><strong>Zeta 函数 $\zeta$ (Zeta Function)：</strong> 对所有 $x \le y$，恒有 $\zeta(x, y) = 1$。</li>
+                </ul>
+            </div>
+
+            <div class="callout callout-thm">
+                <div class="callout-title">可逆性引理 (Inverses in Incidence Algebra, Slides 48–49)</div>
+                <p>
+                    将偏序集按拓扑序排列后，关联代数中的元素正对应<strong>上三角矩阵</strong>（只在 $x \le y$ 处非零），乘法即矩阵乘法！对任意关联代数函数 $f$，<strong>若对所有 $x \in P$ 都有 $f(x, x) \ne 0$，则存在唯一的逆元 $g$ 使得 $f * g = g * f = \delta$</strong>。
+                </p>
+                <div class="callout callout-proof" style="margin: 0.6rem 0 0;">
+                    <div class="callout-title">对区间最长链长度 $k$ 的归纳构造证明 (Slide 49)</div>
+                    <p style="margin-bottom: 0;">
+                        对所有从 $x$ 到 $y$ 的最长链长度 $k$ 施归纳：
+                        <br>• <strong>$k = 0$（即 $x = y$ 对角线项）：</strong> 令 $g(x, x) = \frac{1}{f(x, x)}$（由条件分母非零），保证 $(f*g)(x,x) = f(x,x)g(x,x) = 1 = \delta(x,x)$。
+                        <br>• <strong>归纳步（设最长链长 $\le k-1$ 均已定好）：</strong> 对最长链长为 $k \ge 1$ 的区间 $[x, y]$（$x \lt y$），要求 $(f * g)(x, y) = \delta(x, y) = 0$：
+                        $$0 = f(x, x)g(x, y) + \sum_{x \lt w \le y} f(x, w)\,g(w, y) \implies g(x, y) = -\frac{1}{f(x, x)} \sum_{x \lt w \le y} f(x, w)\,g(w, y)$$
+                        注意右侧所有 $w \gt x$ 满足 $[w, y]$ 的最长链长严格 $\le k-1$，故 $g(w, y)$ 均已定义！同理可构造左逆元，由结合律左逆元必等于右逆元。证毕。
+                    </p>
+                </div>
+            </div>
+
+            <h3 id="sec-mobius">4.2 莫比乌斯函数 $\mu$ 与莫比乌斯反演 (<span class="en-term">Slides 50–52</span>)</h3>
+            <div class="callout callout-def">
+                <div class="callout-title">定义：莫比乌斯函数 $\mu = \zeta^{-1}$ (Möbius Function, Slide 50)</div>
+                <p>
+                    $\zeta$ 函数的对角线 $\zeta(x,x) = 1 \ne 0$，因此它必有逆元，记作<strong>莫比乌斯函数 (<span class="en-term">Möbius Function</span>) $\mu$</strong>。由 $\zeta * \mu = \delta$ 与 $\mu * \zeta = \delta$ 直接给出递归计算式：
+                </p>
+                $$\mu(x, x) = 1, \qquad \forall x \lt y:\; \mu(x, y) = -\sum_{x \lt w \le y} \mu(w, y) = -\sum_{x \le w \lt y} \mu(x, w)$$
+            </div>
+
+            <div class="callout callout-thm">
+                <div class="callout-title">莫比乌斯反演定理 (Möbius Inversion Formula)</div>
+                <p>设 $f, g : P \to \mathbb{R}$ 为偏序集 $P$ 上的函数（对有限偏序集可看作行/列向量，$g = f \zeta$）：</p>
+                <div class="two-col" style="margin-bottom: 0;">
+                    <div class="card-mini">
+                        <strong>向下累加型 (Downward Sum)：</strong>
+                        $$g(y) = \sum_{x \le y} f(x) \iff f(y) = \sum_{x \le y} g(x)\,\mu(x, y)$$
+                    </div>
+                    <div class="card-mini">
+                        <strong>向上累加型 (Upward Sum)：</strong>
+                        $$g(x) = \sum_{y \ge x} f(y) \iff f(x) = \sum_{y \ge x} \mu(x, y)\,g(y)$$
+                    </div>
+                </div>
+                <p style="margin-top: 0.7rem; margin-bottom: 0;">
+                    <em>3 行证明（向下型）：</em> $\sum_{x \le y} g(x)\mu(x,y) = \sum_{x \le y} \left(\sum_{z \le x} f(z)\right)\mu(x,y) = \sum_{z \le y} f(z) \sum_{z \le x \le y} \zeta(z,x)\mu(x,y) = \sum_{z \le y} f(z)\delta(z,y) = f(y)$。
+                </p>
+            </div>
+
+            <div class="callout callout-example">
+                <div class="callout-title">两大经典莫比乌斯函数显式公式 (Slides 51–52)</div>
+                <div class="two-col" style="margin-bottom: 0;">
+                    <div class="card-mini">
+                        <strong>例 I：布尔格 $B_n$（Slide 51）</strong>
+                        <p>对任意两个子集 $S \subseteq T \subseteq [n]$：</p>
+                        $$\mu_{B_n}(S, T) = (-1)^{|T| - |S|} = (-1)^{|S| - |T|}$$
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;">
+                            <em>提示：</em> 将此式代入向上莫比乌斯反演公式，直接还原经典的<strong>容斥原理 (PIE)</strong>！
+                        </p>
+                    </div>
+                    <div class="card-mini">
+                        <strong>例 II：整除偏序 $\mathbb{N}$（Slide 52）</strong>
+                        <p>设 $n \mid m$，将商 $m/n$ 质因数分解为 $p_1 p_2 \dots p_k$：</p>
+                        $$\mu_{\mathbb{N}}(n, m) = \begin{cases} (-1)^k & \text{若 } p_1,\dots,p_k \text{ 两两互异（无平方因子）} \\ 0 & \text{否则（存在平方因子 } p^2 \mid \frac{m}{n}\text{）} \end{cases}$$
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;">
+                            （注：当 $m=n$ 时 $k=0$，给出 $(-1)^0 = 1$。）
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 id="sec-products">4.3 乘积偏序集与 $\mu_{P \times Q} = \mu_P \mu_Q$ (<span class="en-term">Slides 53–54</span>)</h3>
+            <div class="callout callout-def">
+                <div class="callout-title">定义：乘积偏序集 $P \times Q$ 与莫比乌斯乘积定理</div>
+                <p>
+                    在笛卡尔积 $P \times Q$ 上定义<strong>乘积偏序</strong>：$(x_P, x_Q) \le (y_P, y_Q) \iff x_P \le y_P \text{ 且 } x_Q \le y_Q$。
+                </p>
+                <p style="margin-bottom: 0;">
+                    <strong>定理 (Slide 54)：</strong> 对任意偏序集 $P$ 和 $Q$：
+                    $$\mu_{P \times Q}\!\big((x_P, x_Q),\, (y_P, y_Q)\big) = \mu_P(x_P, y_P)\,\mu_Q(x_Q, y_Q)$$
+                </p>
+            </div>
+            <div class="callout callout-proof">
+                <div class="callout-title">直接卷积验证证明 + 推论秒杀 $B_n$ 与 $\mathbb{N}$</div>
+                <p>
+                    令 $h((x_P, x_Q), (y_P, y_Q)) := \mu_P(x_P, y_P)\mu_Q(x_Q, y_Q)$。直接验证它与 $\zeta_{P\times Q}$ 的卷积：
+                    $$\begin{aligned}
+                    (\zeta_{P \times Q} * h)\big((x_P, x_Q), (y_P, y_Q)\big)
+                    &= \sum_{\substack{x_P \le w_P \le y_P \\ x_Q \le w_Q \le y_Q}} 1 \cdot \mu_P(w_P, y_P)\,\mu_Q(w_Q, y_Q) \\
+                    &= \left(\sum_{x_P \le w_P \le y_P} \zeta_P(x_P, w_P)\mu_P(w_P, y_P)\right) \left(\sum_{x_Q \le w_Q \le y_Q} \zeta_Q(x_Q, w_Q)\mu_Q(w_Q, y_Q)\right) \\
+                    &= \delta_P(x_P, y_P)\,\delta_Q(x_Q, y_Q) = \delta_{P\times Q}\big((x_P,x_Q),(y_P,y_Q)\big)
+                    \end{aligned}$$
+                    由逆元唯一性即得 $h = \mu_{P\times Q}$！
+                </p>
+                <p style="margin-bottom: 0;">
+                    <strong>威力：</strong>
+                    <br>• 对 $B_n \cong \{0 \lt 1\}^n$，在单链 $\{0 \lt 1\}$ 上 $\mu(0,0)=\mu(1,1)=1,\;\mu(0,1)=-1$，乘积定理一步导出 $\mu_{B_n}(S,T) = (-1)^{|T|-|S|}$！
+                    <br>• 对整除区间 $[n, m]$，若 $m/n = \prod p_i^{e_i}$，则区间同构于链之积 $\prod_{i} \{0 \lt 1 \lt \dots \lt e_i\}$。在长度 $\ge 2$ 的链上 $\mu(0, e_i) = 0$（因 $\mu(0,0)=1, \mu(0,1)=-1, \mu(0,2)=-(1-1)=0$），故一旦有任何 $e_i \ge 2$，乘积立即为 $0$；全为 $e_i=1$ 时得 $(-1)^k$！
+                </p>
+            </div>
+
+            <h3 id="sec-lattices">4.4 格理论与划分格 $\Pi_n$ (<span class="en-term">Slides 55–57</span>)</h3>
+            <div class="callout callout-def">
+                <div class="callout-title">定义：格 (Lattice) 与并/交运算 (Join &amp; Meet, Slide 55)</div>
+                <p>
+                    偏序集 $P$ 称为一个<strong>格 (<span class="en-term">Lattice</span>)</strong>，如果对任意两个元素 $x, y \in P$，都存在：
+                </p>
+                <ul>
+                    <li><strong>最小上界 / 并 (<span class="en-term">Least Upper Bound / Join</span>) $a = x \vee y$：</strong> 满足 $z \ge x$ 且 $z \ge y \iff z \ge a$；</li>
+                    <li><strong>最大下界 / 交 (<span class="en-term">Greatest Lower Bound / Meet</span>) $b = x \wedge y$：</strong> 满足 $z \le x$ 且 $z \le y \iff z \le b$。</li>
+                </ul>
+                <p style="margin-bottom: 0;">
+                    <strong>格的简化判别准则 (Slide 56)：</strong> 若一个<strong>有限</strong>偏序集 $P$ 拥有最大元 $\hat{1}$，且对任意两元素都存在最大下界（Meet），则 $P$ 必为格！
+                    <br><em>证明：</em> 对任意 $x, y \in P$，它们的公共上界集合 $U_{x,y} = \{z \in P : z \ge x \text{ 且 } z \ge y\}$ 非空（因为至少包含最大元 $\hat{1}$）且有限；取 $U_{x,y}$ 中所有元素的最大下界 $a := \bigwedge_{z \in U_{x,y}} z$，容易验证 $a$ 既是 $x,y$ 的上界又小于等于所有公共上界，故恰为 $x \vee y$！
+                </p>
+            </div>
+
+            <div class="callout callout-thm">
+                <div class="callout-title">推论：划分偏序集 $\Pi_n$ 是一个格 (Slide 57)</div>
+                <p style="margin-bottom: 0;">
+                    $\Pi_n$ 是有限集（大小 $B_n$），拥有最大元 $\hat{1} = \{[n]\}$（仅 1 块）与最小元 $\hat{0} = \{1\}\{2\}\dots\{n\}$（$n$ 个单元素块），且任意两个划分 $P, Q$ 都存在最大下界——它们的<strong>共同加细 (<span class="en-term">Common Refinement</span>)</strong>（将 $P$ 的每个块与 $Q$ 的每个块两两取非空交集所得的划分）。由判别准则，$\Pi_n$ 是格！
+                </p>
+            </div>
+
+            <h3 id="sec-weisner">4.5 Weisner 定理与 $\mu_{\Pi_n}(0, 1) = (-1)^{n+1}(n-1)!$ (<span class="en-term">Slides 58–59</span>)</h3>
+            <div class="callout callout-thm">
+                <div class="callout-title">Weisner 定理 (Weisner's Theorem, Slide 58)</div>
+                <p>
+                    设 $P$ 是一个具有最大元 $1$ 和最小元 $0$ 的有限格。则对<strong>任意元素 $a \ne 1$</strong>，恒有：
+                    $$\mu(0, 1) = -\sum_{\substack{x \wedge a = 0 \\ x \ne 0}} \mu(x, 1)$$
+                </p>
+            </div>
+
+            <div class="callout callout-proof">
+                <div class="callout-title">Weisner 定理的 4 行经典证明（紧扣 Slide 55 交运算性质）</div>
+                <p>
+                    固定 $a \ne 1$。因为 $a \ne 1$，所以不可能有 $1 \le a$，故对所有满足 $y \le a$ 的元素 $y$，都有 $y \ne 1$，从而 $\delta(y, 1) = 0$。于是考察求和式：
+                    $$0 = \sum_{y \le a} \mu(0, y)\,\delta(y, 1)$$
+                    在右侧代入恒等式 $\delta(y, 1) = (\zeta * \mu)(y, 1) = \sum_{x \ge y} \mu(x, 1)$，并交换求和次序：
+                    $$\begin{aligned}
+                    0 &= \sum_{y \le a} \mu(0, y) \sum_{x \ge y} \mu(x, 1)
+                    = \sum_{x \in P} \mu(x, 1) \sum_{\substack{y \le x \\ y \le a}} \mu(0, y) \\
+                    &= \sum_{x \in P} \mu(x, 1) \sum_{y \le x \wedge a} \mu(0, y) \quad (\text{由 Slide 55：} y \le x, a \iff y \le x \wedge a) \\
+                    &= \sum_{x \in P} \mu(x, 1)\,(\mu * \zeta)(0, x \wedge a)
+                    = \sum_{x \in P} \mu(x, 1)\,\delta(0, x \wedge a)
+                    = \sum_{x \wedge a = 0} \mu(x, 1)
+                    \end{aligned}$$
+                    将 $x = 0$（恒满足 $0 \wedge a = 0$）从收尾和式中单独拆出，即得：
+                    $$\mu(0, 1) + \sum_{\substack{x \wedge a = 0 \\ x \ne 0}} \mu(x, 1) = 0 \implies \mu(0, 1) = -\sum_{\substack{x \wedge a = 0 \\ x \ne 0}} \mu(x, 1)$$
+                    证毕！
+                </p>
+            </div>
+
+            <div class="callout callout-thm">
+                <div class="callout-title">核心计算：划分格 $\Pi_n$ 的莫比乌斯函数值 (Slide 59)</div>
+                <p>
+                    在 $\Pi_n$ 中（$\hat{0} = \{1\}\{2\}\dots\{n\}$，$\hat{1} = \{1,2,\dots,n\}$）：
+                    $$\mu_{\Pi_n}(\hat{0}, \hat{1}) = (-1)^{n+1}(n-1)! = (-1)^{n-1}(n-1)!$$
+                    <strong>推导过程（应用 Weisner 定理 + 数学归纳法）：</strong>
+                </p>
+                <ul>
+                    <li>当 $n = 1$ 时，$\Pi_1$ 只有单一元素 $\hat{0} = \hat{1}$，故 $\mu(0, 1) = 1 = (-1)^2 0!$。</li>
+                    <li>对 $n \ge 2$，在 Weisner 定理中取共原子 $a = \{1, 2, \dots, n-1\}\{n\}$（显然 $a \ne \hat{1}$）。</li>
+                    <li>寻找所有满足 $x \wedge a = \hat{0}$ 的划分 $x$：$x \wedge a$ 是将 $x$ 的每个块分别与 $\{1,\dots,n-1\}$ 和 $\{n\}$ 取交。若要所有交集全为单元素集（即 $\hat{0}$），$x$ 中任何同一个块内都<strong>绝对不能同时包含 $\{1, \dots, n-1\}$ 中的两个不同元素</strong>！</li>
+                    <li>因此 $x$ 只能是：（a）所有元素单独成块（即 $x = \hat{0}$，被求和条件 $x \ne \hat{0}$ 排除），或者（b）将元素 $n$ 并入某个 $i \in \{1, \dots, n-1\}$ 构成 $\{i, n\}$，其余 $n-2$ 个数自成单元素块！满足条件的 $x$ 恰好有 <strong>$n-1$ 个</strong>。</li>
+                    <li>对每一个这样的 $x$（共有 $n-1$ 个块），上区间 $[x, \hat{1}]$ 在 $\Pi_n$ 中恰好<strong>同构于 $\Pi_{n-1}$</strong>（把 $\{i, n\}$ 看成一个整体）。由归纳假设，$\mu_{\Pi_n}(x, \hat{1}) = \mu_{\Pi_{n-1}}(\hat{0}, \hat{1}) = (-1)^{n}(n-2)!$。</li>
+                    <li>代入 Weisner 公式：
+                        $$\mu_{\Pi_n}(\hat{0}, \hat{1}) = -\sum_{i=1}^{n-1} (-1)^n (n-2)! = -(n-1)(-1)^n (n-2)! = (-1)^{n+1}(n-1)!$$
+                    </li>
+                </ul>
+                <p style="margin-bottom: 0;">
+                    <strong>任意区间 $\mu_{\Pi_n}(P, Q)$ 的推广公式 (Slide 59 "Other mobius values")：</strong> 若 $P \le Q$，且 $Q$ 有 $k$ 个块 $B_1, \dots, B_k$，而 $P$ 将每个 $B_i$ 精细拆分成 $r_i$ 个子块（于是 $P$ 共有 $r = \sum_{i=1}^k r_i$ 个块），则区间 $[P, Q] \cong \Pi_{r_1} \times \Pi_{r_2} \times \dots \times \Pi_{r_k}$。由<strong>乘积偏序集定理</strong>直接得出：
+                    $$\mu_{\Pi_n}(P, Q) = \prod_{i=1}^k (-1)^{r_i - 1}(r_i - 1)! = (-1)^{r - k} \prod_{i=1}^k (r_i - 1)!$$
+                </p>
+            </div>
+        </section>
+
+        <!-- 5. Chapters 1-8 前期综合速览 -->
+        <section id="sec-ch1-8-recap" class="module">
+            <h2>
+                <span>5. Chapters 1–8 前期综合速览（Exam 1–3 核心骨架）</span>
+                <span class="slide-ref">Slide 4: Comprehensive Ch 1–8</span>
+            </h2>
+            <p>
+                由于期末考试综合覆盖 Chapters 1–8（共 8 道题），下表将前三次期中复习幻灯片（<code>Exam1Review.pdf</code>、<code>Exam2Review.pdf</code>、<code>Exam3Review.pdf</code>）中最核心、最常在期末出现的定理与公式浓缩成考前一张表，并附有本工作区已有深入讲义的超链接方便溯源精读。
+            </p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>章节与主题</th>
+                            <th>核心定理与必背公式</th>
+                            <th>高频考查题型与证明套路</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Ch 1: 鸽巢原理</strong><br><span class="en-term">Pigeonhole</span></td>
+                            <td>$n$ 鸽入 $m$ 巢，若 $(k-1)m \lt n$，必有一巢 $\ge k$ 鸽。<br>Dirichlet 逼近：$|\alpha - n/m| \le \frac{1}{mq}$ ($0 \lt m \le q$)。</td>
+                            <td>几何填充界（如单位立方体分 $1000$ 小块）、模同余抽屉、与 Ch 14 Erdős-Szekeres 联合考察。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ch 2: 数学归纳法</strong><br><span class="en-term">Induction</span></td>
+                            <td>普通归纳（$S_1$ 与 $S_n \implies S_{n+1}$）与强归纳（$\forall m \lt n,\; S_m \implies S_n$）。</td>
+                            <td>证明递推通项、整除性、以及 Ch 16 中 $\mu_{\Pi_n}$ / Dilworth / 关联代数逆元的存在性证明。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ch 3: 基础计数与多项式</strong><br><span class="en-term">Basic Counting</span></td>
+                            <td>双计数原则；下降阶乘 $(n)_k = \frac{n!}{(n-k)!}$；<br>多项式系数 $\binom{n}{a_1,\dots,a_m} = \frac{n!}{a_1!\dots a_m!}$。</td>
+                            <td>带重复元素的排列（如花束问题）、用双计数证明组合恒等式。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ch 4: 二项式定理</strong><br><span class="en-term">Binomial Theorem</span></td>
+                            <td>$(x+y)^n = \sum \binom{n}{k}x^k y^{n-k}$；求导得 $\sum k\binom{n}{k} = n2^{n-1}$；<br>Vandermonde 卷积 $\binom{n+m}{k} = \sum_{a+b=k}\binom{n}{a}\binom{m}{b}$；<br>广义二项式 $(1+x)^\alpha = \sum \binom{\alpha}{k} x^k$，$\sqrt{1-4x} = 1 - 2\sum_{n\ge 1} \frac{1}{n}\binom{2n-2}{n-1}x^n$。</td>
+                            <td>求 $(1+ax)^\alpha / (1-bx)^d$ 幂级数前几项系数；利用求导/积分求带权二项式和；单峰性比值 $\frac{\binom{n}{k}}{\binom{n}{k+1}} = \frac{k+1}{n-k}$。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ch 5: 球盒与划分</strong><br><span class="en-term">Balls, Bins &amp; Partitions</span></td>
+                            <td>隔板法：弱组合 $\binom{n+k-1}{n}$，正组合 $\binom{n-1}{k-1}$，总组合数 $2^{n-1}$。<br>第二类斯特林数 $S(n,k) = S(n-1,k-1) + kS(n-1,k)$，$x^n = \sum S(n,k)(x)_k$。<br>贝尔数 $B(n) = \sum_k S(n,k) = \sum_{k=1}^n \binom{n-1}{k-1}B(n-k)$。<br>整数划分：Ferrers 共轭对偶；自共轭 $\leftrightarrow$ 互异奇部（L 折线）；欧拉定理 $p_{\text{odd}}(n) = p_{\text{dist}}(n)$（二进制双射）。</td>
+                            <td>12 格球盒模型分类辨析；Ferrers 图共轭构造；证明特殊整数划分之间的双射或母函数等价（如五边形数定理）。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ch 6: 置换与循环</strong><br><span class="en-term">Permutations &amp; CCN</span></td>
+                            <td>规范循环记号 (CCN)：每个循环最大元置首，循环间按首元升序；擦括号＝全排列双射（靠前缀极大值还原）。<br>第一类斯特林数 $c(n,k) = c(n-1,k-1) + (n-1)c(n-1,k)$；$(x)_n = \sum s(n,k) x^k$。<br>固定轮换结构置换数：$\frac{n!}{\prod a_k! k^{a_k}}$。<br>$\text{even}(2m) = \text{odd}(2m) = \prod_{j=1}^m (2j-1)^2$。</td>
+                            <td>利用 CCN 计算随机置换中元素同循环概率（$i,j$ 同环概率 $1/2$；$n$ 所在循环长为 $k$ 的概率 $1/n$）；奇偶循环双射及逆映射算法。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ch 7: 容斥原理</strong><br><span class="en-term">Inclusion-Exclusion</span></td>
+                            <td>$\left|\bigcup_{i=1}^n A_i\right| = \sum_{k=1}^n (-1)^{k-1} \sum_{i_1 \lt \dots \lt i_k} |A_{i_1}\cap\dots\cap A_{i_k}|$。<br>全错位排列 $D_n = n!\sum_{k=0}^n \frac{(-1)^k}{k!}$；$S(n,k) = \frac{1}{k!}\sum_{j=0}^k (-1)^{k-j}\binom{k}{j}j^n$。</td>
+                            <td>与 Ch 16 布尔格莫比乌斯反演联系！用示性函数证明广义 PIE 或 EGF 反演 $C(x) = A(x)e^{-x}$。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ch 8: 生成函数</strong><br><span class="en-term">OGF &amp; EGF</span></td>
+                            <td>OGF：线性递推 + 部分分式；整数划分 $\prod_{k\ge 1}\frac{1}{1-x^k}$；<br>卡特兰数 $C_n = \frac{1}{n+1}\binom{2n}{n}$，OGF $H(x) = \frac{1-\sqrt{1-4x}}{2x}$；OGF 复合 $F(G(x))$。<br>EGF：$F(x) = \sum a_n \frac{x^n}{n!}$，导数左移，乘积二项卷积 $\sum \binom{n}{k}a_k b_{n-k}$；<br>指数复合定理 $B(A(x))$（Bell $e^{e^x-1}$，错排 $\frac{e^{-x}}{1-x}$，对合 $e^{x+x^2/2}$，连通图 $G(x) = e^{C(x)}$）。</td>
+                            <td>列方程解递推通项；区分“有序装配用 OGF”与“有标号集合划分用 EGF”；卡特兰数反思法与 $2n$ 选择。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4>本工作区历次讲义与 PDF 快速直达 (All Local Study Guides &amp; PDFs)</h4>
+            <div class="guide-links">
+                <a class="guide-link-card" href="../index.html"><strong>🏠 MATH 184 资料汇总总览</strong><br><span style="font-size:0.82rem; color:var(--text-muted);">返回首页：查看全部讲义、PDF 与章节索引</span></a>
+                <a class="guide-link-card" href="Math184_Exam1_Review_Study_Guide.html"><strong>📘 Exam 1 初学者精讲</strong><br><span style="font-size:0.82rem; color:var(--text-muted);">Ch 1 鸽巢原理、Ch 2 归纳法、Ch 3 基础计数、Ch 5 球盒与 Stirling II / Bell</span></a>
+                <a class="guide-link-card" href="Math184_Exam2_Review_Study_Guide.html"><strong>📗 Exam 2 初学者精讲</strong><br><span style="font-size:0.82rem; color:var(--text-muted);">Ch 5 整数划分与 Ferrers、Ch 6 置换轮换与 CCN、Ch 7 容斥原理</span></a>
+                <a class="guide-link-card" href="Math184_Exam3_Review_Study_Guide.html"><strong>📙 Exam 3 初学者精讲</strong><br><span style="font-size:0.82rem; color:var(--text-muted);">Ch 4 二项式定理与展开、Ch 8 OGF/部分分式/卡特兰数/EGF</span></a>
+                <a class="guide-link-card" href="../pdfs/FinalExamReview.pdf" target="_blank"><strong>📄 FinalExamReview.pdf (59 页)</strong><br><span style="font-size:0.82rem; color:var(--text-muted);">官方期末复习幻灯片原件（Ch 14 &amp; Ch 16）</span></a>
+                <a class="guide-link-card" href="../pdfs/Math184_Final_Cheatsheet.pdf" target="_blank"><strong>📋 Math184_Final_Cheatsheet.pdf (12 页)</strong><br><span style="font-size:0.82rem; color:var(--text-muted);">考场 12 页单面速查笔记成品 PDF</span></a>
+            </div>
+        </section>
+
+        <!-- 6. 交互实验室 -->
+        <section id="sec-interactive" class="module">
+            <h2>
+                <span>6. 交互实验室 (Interactive Laboratory)</span>
+                <span class="slide-ref">Ch 14 &amp; Ch 16 Tools</span>
+            </h2>
+
+            <!-- Lab 1: Stack Sortable, Pattern Detection, Grid Plot & Level Decomposition -->
+            <div class="interactive-box">
+                <h3 style="margin-top:0; color: var(--accent-cyan);">实验 1：置换网格图、栈排序模拟器与模式检测器 (Ch 14)</h3>
+                <p style="font-size: 0.92rem; color: var(--text-muted);">
+                    输入任意 $1\dots n$ 的置换（空格或逗号分隔，支持 $n \le 9$），选择检测模式 $\rho$。工具将自动绘制网格图（标出 <span style="color:var(--accent-rose);">红框：LtR 极小值</span>、<span style="color:var(--accent-purple);">紫圈：RtL 极大值</span> 与 <span style="color:var(--accent-amber);">金框：首个模式副本</span>）、模拟栈排序过程，并执行定理 14.12 的左至右极小值分层！
+                </p>
+                <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.9rem;">
+                    <button class="preset-btn" onclick="setLab1Preset('4 2 3 6 1 5','231')">Slide 10: 423615 (231)</button>
+                    <button class="preset-btn" onclick="setLab1Preset('2 5 4 6 1 3','132')">Slide 14: 254613 (132)</button>
+                    <button class="preset-btn" onclick="setLab1Preset('3 1 2 5 4','231')">可栈排序: 31254</button>
+                    <button class="preset-btn" onclick="setLab1Preset('3 6 1 2 7 4 5','1324')">Slide 25 左: 3612745</button>
+                    <button class="preset-btn" onclick="setLab1Preset('3 4 1 6 7 2 5','1324')">Slide 25 右: 3416725</button>
+                </div>
+                <div class="control-group">
+                    <div>
+                        <label style="font-size:0.84rem; font-weight:600;">置换 $\pi$ (长度 $\le 9$):</label><br>
+                        <input id="lab1-perm" class="calc-input" type="text" value="4 2 3 6 1 5" style="min-width: 190px;">
+                    </div>
+                    <div>
+                        <label style="font-size:0.84rem; font-weight:600;">目标模式 $\rho$:</label><br>
+                        <select id="lab1-pat" class="calc-input" onchange="runLab1()">
+                            <option value="231" selected>231 (栈排序禁区)</option>
+                            <option value="213">213</option>
+                            <option value="132">132</option>
+                            <option value="312">312</option>
+                            <option value="123">123</option>
+                            <option value="321">321</option>
+                            <option value="1234">1234</option>
+                            <option value="1324">1324</option>
+                        </select>
+                    </div>
+                    <button class="calc-btn" onclick="runLab1()">分析并绘图</button>
+                </div>
+                <div id="lab1-result" class="calc-result">正在初始化...</div>
+            </div>
+
+            <!-- Lab 2: 123-avoiding vs 132-avoiding Bijection Explorer -->
+            <div class="interactive-box">
+                <h3 style="margin-top:0; color: var(--accent-amber);">实验 2：$123$-Avoiding 与 $132$-Avoiding 左至右极小值双射生成器 (Slides 16–20)</h3>
+                <p style="font-size: 0.92rem; color: var(--text-muted);">
+                    选择阶数 $n$（$1 \le n \le 5$），实时枚举所有 $C_n$ 个合法的左至右极小值集合 $S$，并展示如何依据 Slide 19（非极小值降序）与 Slide 20（大于前极小值的最小可用值）唯一还原出对应的 $123$-avoiding 与 $132$-avoiding 置换！
+                </p>
+                <div class="control-group">
+                    <div>
+                        <label style="font-size:0.84rem; font-weight:600;">选择 $n$ (1–5):</label><br>
+                        <select id="lab2-n" class="calc-input" onchange="runLab2()">
+                            <option value="2">n = 2 (C₂ = 2)</option>
+                            <option value="3" selected>n = 3 (C₃ = 5)</option>
+                            <option value="4">n = 4 (C₄ = 14)</option>
+                            <option value="5">n = 5 (C₅ = 42)</option>
+                        </select>
+                    </div>
+                    <button class="calc-btn" onclick="runLab2()">生成双射对照表</button>
+                </div>
+                <div id="lab2-result" class="calc-result">正在计算...</div>
+            </div>
+
+            <!-- Lab 3: Poset, Divisors, Bn, Pin & Mobius Function Calculator -->
+            <div class="interactive-box">
+                <h3 style="margin-top:0; color: var(--accent-emerald);">实验 3：偏序集、莫比乌斯函数 $\mu$ 与 $\Pi_n$ 计算器 (Ch 16)</h3>
+                <p style="font-size: 0.92rem; color: var(--text-muted);">
+                    切换偏序集类型：计算整除偏序 $D_m = \{d : d \mid m\}$（并检验 $\sum_{d\mid m}\mu(1,d)=0$ 与宽度/反链），或计算布尔格 $B_n$ 与划分格 $\Pi_n$ 的任意区间 $\mu(P, Q)$！
+                </p>
+                <div class="control-group">
+                    <div>
+                        <label style="font-size:0.84rem; font-weight:600;">整数 $m$ (整除偏序 $D_m$, $2 \le m \le 120$):</label><br>
+                        <input id="lab3-m" class="calc-input" type="number" min="2" max="120" value="12">
+                    </div>
+                    <button class="calc-btn" onclick="runLab3Divisors()">计算 $D_m$ 的 $\mu$ 与分层</button>
+                </div>
+                <div id="lab3-div-result" class="calc-result" style="margin-bottom: 1.2rem;">正在计算...</div>
+
+                <div class="control-group">
+                    <div>
+                        <label style="font-size:0.84rem; font-weight:600;">$\Pi_n$ 区间 $[P, Q]$ 各块拆分数 $r_1, r_2, \dots, r_k$ (逗号分隔):</label><br>
+                        <input id="lab3-pin" class="calc-input" type="text" value="3, 2, 1" style="min-width: 190px;">
+                    </div>
+                    <button class="calc-btn" onclick="runLab3Pin()">计算 $\mu_{\Pi_n}(P, Q)$ 与 $B_n$</button>
+                </div>
+                <div id="lab3-pin-result" class="calc-result">正在计算...</div>
+            </div>
+        </section>
+
+        <!-- 7. 12 页笔记规划与速查矩阵 -->
+        <section id="sec-cheatsheet" class="module">
+            <h2>
+                <span>7. 12 页单面考场笔记规划与速查矩阵 (Cheat Sheet)</span>
+                <span class="slide-ref">12 Pages Strategy</span>
+            </h2>
+
+            <div class="callout callout-tip">
+                <div class="callout-title">12 页单面笔记最优空间分配建议 (12 One-Sided Pages Blueprint)</div>
+                <p>期末允许携带 <strong>12 页单面笔记</strong>（整整是期中 6 页的两倍！）。建议不要把 12 页全写满细碎计算，按如下模块化排版最易考场快速检索：</p>
+                <ul style="margin-bottom: 0;">
+                    <li><strong>Pages 1–3（Ch 14 模式回避全集）：</strong> 231 栈排序双证、长度 3 卡特兰数位置划分+旋转表、$123\leftrightarrow 132$ LtR 极小值双引理、Thm 14.8（固定 LtR min &amp; RtL max + 3-2 替换 + $n\ge 7$ 反例）、Thm 14.12 分层证明、Erdős-Szekeres、Thm 14.15 红蓝染色与平方放缩。</li>
+                    <li><strong>Pages 4–6（Ch 16 偏序集与莫比乌斯反演）：</strong> 四大 Poset、哈斯图与覆盖引理、Dilworth 定理完整证明、关联代数乘法/$\delta$/$\zeta$/可逆性归纳、莫比乌斯反演两公式、$B_n$ 与 $\mathbb{N}$ 公式、乘积定理、格判别法与 $\Pi_n$、Weisner 定理 4 行证明与 $\mu_{\Pi_n}(P,Q)$。</li>
+                    <li><strong>Pages 7–10（Ch 4, 5, 6, 7, 8 核心引擎）：</strong> 广义二项式与 $\sqrt{1-4x}$ 展开、12 格球盒全表、Ferrers 共轭与 L 折线与二进制双射、CCN 规则与 $\text{even}(2m)=\text{odd}(2m)$、PIE 与 OGF/EGF 字典（包括递推部分分式、卡特兰反思法、EGF 复合 $B(A(x))$ 常见构件表）。</li>
+                    <li><strong>Pages 11–12（Ch 1–3 基础 + 易错陷阱与作业经典范式）：</strong> 鸽巢、强归纳模板、多项式系数、HW3/HW4 经典巧技（如单位根滤波、复杂线性化 $\sin(n)$ EGF、阶梯偏移等）。</li>
+                </ul>
+            </div>
+
+            <h3>Ch 14 &amp; Ch 16 核心定理速查总表</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>核心概念 / 定理</th>
+                            <th>英文关键词 (<span class="en-term">Keywords</span>)</th>
+                            <th>关键公式 / 等价判据</th>
+                            <th>高频考场避坑点</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>栈排序分类</strong></td>
+                            <td>Stack-Sortable $\iff$ $S_n(231)$</td>
+                            <td>不含 $k \lt i \lt j$ 按 $i, j, k$ 出现</td>
+                            <td>注意是按 $\pi$ 顺序<strong>入栈</strong>，按 $1\dots n$ 顺序<strong>出栈</strong>（若反转方向则避 312）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>长度 3 模式回避</strong></td>
+                            <td>Pattern Avoidance ($m=3$)</td>
+                            <td>6 个模式全都等于 $C_n = \frac{1}{n+1}\binom{2n}{n}$</td>
+                            <td>231/132/312/213 互为 $90^\circ$ 旋转；123/321 靠 LtR 极小值与 132 构造双射</td>
+                        </tr>
+                        <tr>
+                            <td><strong>定理 14.8</strong></td>
+                            <td>1234 vs 1324 Comparison</td>
+                            <td>$|S_n(1234)| \le |S_n(1324)|$（$n\ge 7$ 严格）</td>
+                            <td>固定 LtR min <strong>和</strong> RtL max；注意“Everything else”在 1234 下递减，在 1324 下可互换 3,2</td>
+                        </tr>
+                        <tr>
+                            <td><strong>定理 14.12 &amp; ES</strong></td>
+                            <td>Level Decomposition &amp; Erdős-Szekeres</td>
+                            <td>$|S_n(123\dots k)| \le (k-1)^{2n}$；ES 阈值 $(n-1)(m-1)+1$</td>
+                            <td>证明 $(k-1)^{2n}$ 时必须同时指定<strong>位置分配</strong>和<strong>数值分配</strong>，共两个 $(k-1)^n$</td>
+                        </tr>
+                        <tr>
+                            <td><strong>定理 14.15</strong></td>
+                            <td>Permutation Sum $p \oplus 1 \oplus q$</td>
+                            <td>$|S_n(p\oplus 1\oplus q)| \le (\sqrt{C_p}+\sqrt{C_q})^{2n}$</td>
+                            <td>蓝点 $=$ 作为 $p\oplus 1$ 中“1”的点；最后一步用 $\sum a_k^2 \le (\sum a_k)^2$ 出现根号与 $2n$</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dilworth 定理</strong></td>
+                            <td>Chains vs Anti-Chains</td>
+                            <td>$\max|\text{反链}| = \min|\text{链覆盖}|$（有限偏序集）</td>
+                            <td>不要混淆 Mirsky 定理（最长链 $=$ 最小反链覆盖）！</td>
+                        </tr>
+                        <tr>
+                            <td><strong>莫比乌斯反演</strong></td>
+                            <td>Incidence Algebra &amp; $\mu = \zeta^{-1}$</td>
+                            <td>$g(y)=\sum_{x\le y} f(x) \iff f(y)=\sum_{x\le y} g(x)\mu(x,y)$</td>
+                            <td>在 $B_n$ 上 $\mu(S,T)=(-1)^{|T|-|S|}$；在 $\mathbb{N}$ 上遇到平方因子即 $\mu=0$</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Weisner 与 $\Pi_n$</strong></td>
+                            <td>Lattice, Weisner &amp; Partition Lattice</td>
+                            <td>$\mu(0,1) = -\sum_{x\wedge a=0, x\ne 0}\mu(x,1)$；$\mu_{\Pi_n}(0,1)=(-1)^{n+1}(n-1)!$</td>
+                            <td>在 $\Pi_n$ 中 $\hat{0}$ 是全单元素块（最细），$\hat{1}$ 是整块 $[n]$（最粗），不要写反大小方向！</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 8. 期末全真模拟大题与详析 -->
+        <section id="sec-exercises" class="module">
+            <h2>
+                <span>8. 期末全真模拟大题与详析 (Practice Final Problems)</span>
+                <span class="slide-ref">Exam-Style Practice</span>
+            </h2>
+            <p>以下 6 道题严格模拟 Daniel Kane 教授 180 分钟 8 题期末考试的命题深度与风格（重点围绕 Ch 14、Ch 16 及跨章节结合）。建议先独立思考再展开解答！</p>
+
+            <details class="faq-item">
+                <summary>
+                    <span>模拟题 1（Ch 14）：广义栈排序与 $231$-avoiding 递归计数</span>
+                    <span style="color: var(--accent-cyan);">[点击展开解答]</span>
+                </summary>
+                <div class="faq-body">
+                    <p><strong>题目：</strong></p>
+                    <ol>
+                        <li>(a) 直接以最大值 $n$ 在 $\pi \in S_n(231)$ 中的位置 $k$ 为分类参数，证明 $|S_n(231)| = C_n$（无需求助旋转引理）。</li>
+                        <li>(b) 假设我们要求置换 $\pi \in S_n$ 的<strong>逆置换 $\pi^{-1}$</strong>是栈可排序的（即我们按 $1, 2, \dots, n$ 的升序压入栈，并要求弹出顺序恰好是 $\pi$）。试刻画这种“可由栈生成的置换”回避哪个长度 3 模式，并用数学公式说明理由。</li>
+                    </ol>
+                    <p><strong>解答：</strong></p>
+                    <ol>
+                        <li><strong>(a) 考虑 $n$ 的位置 $k$：</strong> 设 $\pi \in S_n(231)$ 且 $\pi(k) = n$（$1 \le k \le n$）。对于 $n$ 左侧的任意元素 $x$ 与右侧的任意元素 $y$，必有 $x \lt y$；否则若 $x \gt y$，则 $(x, n, y)$ 的相对顺序为 $231$，矛盾！因此左侧 $k-1$ 个位置必须恰好使用集合 $\{1, 2, \dots, k-1\}$，右侧 $n-k$ 个位置必须使用 $\{k, \dots, n-1\}$。并且跨过 $n$ 不会形成 $231$（左侧均小于右侧），左右各自独立回避 $231$。于是 $a_0 = 1$ 且 $a_n = \sum_{k=1}^n a_{k-1} a_{n-k}$，这正是卡特兰数递推，故 $|S_n(231)| = C_n$。</li>
+                        <li><strong>(b) 可由栈生成的置换（Knuth 经典结论）：</strong> 若输入为 $1,2,\dots,n$、输出为 $\pi$，等价于将元素逆过程推回，即 $\pi^{-1}$ 是栈可排序的。网格图转置（取逆置换 $\pi \mapsto \pi^{-1}$）等价于沿主对角线反射 $(i, \pi(i)) \mapsto (\pi(i), i)$。将 $231 = \{(1,2),(2,3),(3,1)\}$ 沿主对角线反射，得到 $\{(2,1),(3,2),(1,3)\} = 312$！
+                        <br><em>直接栈验证：</em> 若要以 $1,\dots,n$ 为输入生成 $\pi$ 里的 $312$（即大数 $j$ 先输出，后面某时刻小数 $k \lt i \lt j$ 依次以 $k$ 后 $i$ 输出）：要输出 $j$，必须把 $1, \dots, j$ 全部都压进栈过（即 $k$ 和 $i$ 已经在栈中，且 $i$ 压在 $k$ 上面！）。此时弹出 $j$ 后，$i$ 在 $k$ 之上，未来 $i$ 必先于 $k$ 弹出，绝不可能先输出 $k$ 再输出 $i$！故 $\pi$ 必须回避 $312$。</li>
+                    </ol>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>模拟题 2（Ch 14）：同时回避两个模式 $|S_n(132, 321)|$ 与多模式约束计数</span>
+                    <span style="color: var(--accent-cyan);">[点击展开解答]</span>
+                </summary>
+                <div class="faq-body">
+                    <p><strong>题目：</strong> 设 $S_n(132, 321)$ 为 $[n]$ 中<strong>既回避 $132$ 又回避 $321$</strong> 的置换集合。求 $|S_n(132, 321)|$ 的显式表达式（对 $n \ge 1$）。</p>
+                    <p><strong>解答：</strong></p>
+                    <p>利用 $132$-avoiding 的结构分解（或直接考察最大值 $n$ 的位置 $k$）：</p>
+                    <ul>
+                        <li>因为 $\pi$ 回避 $132$，在最大值 $n$（设位于位置 $k$）左侧的任意 $x$ 与右侧的任意 $y$ 必须满足 $x \gt y$（否则 $(x, n, y)$ 为 $132$）。故左侧由 $\{n-k+1, \dots, n-1\}$ 构成，右侧由 $\{1, \dots, n-k\}$ 构成。</li>
+                        <li><strong>当 $k = 1$ 时（$n$ 在最左端）：</strong> 此时 $n$ 后面的所有元素都在右侧 $\{1, \dots, n-1\}$。为了回避 $321$，右侧子序列<strong>绝不能包含任何递减对 $a \gt b$</strong>（否则 $(n, a, b)$ 立刻形成 $321$！）。因此右侧必须严格递增，只能是 $1, 2, \dots, n-1$，仅 <strong>$1$ 种</strong>方案！</li>
+                        <li><strong>当 $k \ge 2$ 时：</strong> 右侧 $\{1, \dots, n-k\}$ 内部也不能有任何递减对（否则和 $n$ 组成 $321$），所以右侧同样必须严格递增，唯一确定为 $1, 2, \dots, n-k$！至于左侧 $\{n-k+1, \dots, n-1\}$，由于这 $k-1$ 个数后面跟着一个更大的 $n$，只要它们内部不形成 $132$ 或 $321$ 即可——Wait：更重要的是，只要 $k \le n-1$，右侧至少有一个元素 $1$ 位于 $n$ 右边且小于左侧所有数，这迫使左侧<strong>也不能有递减对</strong>（否则左侧递减对 $(u, v)$ 与右侧的 $1$ 组成 $321$）！于是当 $2 \le k \le n-1$ 时，左侧也必须递增，仅 <strong>$1$ 种</strong>方案（即 $n-k+1, \dots, n-1, n, 1, \dots, n-k$）！</li>
+                        <li><strong>当 $k = n$ 时（$n$ 在最右端）：</strong> 此时右侧为空！左侧 $\{1, \dots, n-1\}$ 不再受“右侧有更小数触发 $321$”的限制，只需自身属于 $S_{n-1}(132, 321)$ 即可。</li>
+                    </ul>
+                    <p>设 $b_n = |S_n(132, 321)|$。由以上分类，$b_1 = 1$，对 $n \ge 2$：
+                        $$b_n = \underbrace{1}_{k=1} + \underbrace{(n-2)}_{2 \le k \le n-1} + \underbrace{b_{n-1}}_{k=n} = b_{n-1} + (n - 1)$$
+                        逐项累加即得：$b_n = 1 + 1 + 2 + \dots + (n - 1) = \mathbf{\binom{n}{2} + 1}$！
+                        <br><em>验算：</em> $n=1 \implies 1$；$n=2 \implies 2$；$n=3 \implies 4$（$S_3$ 中仅 $132, 321$ 被排除，$6-2=4$，$\binom{3}{2}+1=4$ ✔）。
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>模拟题 3（Ch 14）：定理 14.15 置换和界在具体模式上的应用</span>
+                    <span style="color: var(--accent-cyan);">[点击展开解答]</span>
+                </summary>
+                <div class="faq-body">
+                    <p><strong>题目：</strong> 已知对所有 $n$ 均有 $|S_n(132)| = C_n \le 4^n$ 与 $|S_n(213)| = C_n \le 4^n$。请利用定理 (14.15) 证明分层模式 $|S_n(21354)| \le 16^n$，并辨析为什么 $1324$ <strong>无法</strong>直接拆成非空形式的 $p \oplus 1 \oplus q$。</p>
+                    <p><strong>解答：</strong></p>
+                    <ul>
+                        <li><strong>证明 $|S_n(21354)| \le 16^n$：</strong> 取 $p = 21$，$q = 21$。检查直和拼装：$p$ 占前 2 位值 $\{1,2\}$ 形成 $2,1$；中间单点 $1$ 占第 3 位值 $3$；$q$ 占后 2 位值 $\{4,5\}$ 形成 $5,4$。合起来恰好是：
+                            $$p \oplus 1 \oplus q = 21 \oplus 1 \oplus 21 = 21354$$
+                            此时 $p \oplus 1 = 213$，由已知 $|S_n(213)| = C_n \le 4^n$（取 $C_p = 4$）；且 $1 \oplus q = 132$，由已知 $|S_n(132)| = C_n \le 4^n$（取 $C_q = 4$）。直接代入定理 (14.15)：
+                            $$|S_n(21354)| \le \left(\sqrt{4} + \sqrt{4}\right)^{2n} = 4^{2n} = \mathbf{16^n}$$
+                            （Bóna 在 Ch 14 正是反复运用这一分解证明了所有分层置换都满足 Stanley-Wilf 界！）</li>
+                        <li><strong>为何 $1324$ 不能直接写成非空 $p \oplus 1 \oplus q$：</strong> 在 $1324$ 中，按照直和分解只有 $1324 = 1 \oplus 21 \oplus 1$（中间部分是一个不可分的块 $21$），或者 $1 \oplus 213$、$132 \oplus 1$（其中必有一端为空）。由于它不存在位于“左下块”与“右上块”之间的孤立分割点“1”，因此不能直接套用非空 $p \oplus 1 \oplus q$ 对长度 3 模式的降维结论（事实上，$S_n(1324)$ 的精确增长率至今仍是组合数学著名的未解难题！）。</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>模拟题 4（Ch 16）：Dilworth 定理与偏序集建模应用（区间图 / 偏序覆盖）</span>
+                    <span style="color: var(--accent-cyan);">[点击展开解答]</span>
+                </summary>
+                <div class="faq-body">
+                    <p><strong>题目：</strong> 给定平面上的 10 个闭区间 $I_1, I_2, \dots, I_{10}$。定义一个偏序关系：称 $I_a \lt I_b$ 当且仅当区间 $I_a$ <strong>严格位于 $I_b$ 的左侧</strong>（即 $\text{right}(I_a) \lt \text{left}(I_b)$）。</p>
+                    <ol>
+                        <li>(a) 验证这是一个合法的偏序（补上自反性 $I_a \le I_a$），并解释一条“链”和一条“反链”在时间调度问题中分别代表什么？</li>
+                        <li>(b) 假设已知任意时刻最多只有 3 个区间同时重叠（即任意实数点 $t$ 至多被 3 个区间包含）。利用 Dilworth 定理证明：最少只需 3 台机器即可无冲突地执行完所有 10 个区间任务！</li>
+                    </ol>
+                    <p><strong>解答：</strong></p>
+                    <ol>
+                        <li><strong>(a) 公理与含义：</strong> 自反性（定义 $I_a \le I_a$）；传递性（若 $\text{right}(I_a) \lt \text{left}(I_b) \le \text{right}(I_b) \lt \text{left}(I_c)$，则 $\text{right}(I_a) \lt \text{left}(I_c)$）；反对称性（若 $a \ne b$，无法同时有 $\text{right}(a)\lt\text{left}(b)$ 和 $\text{right}(b)\lt\text{left}(a)$）。
+                        <br>• <strong>链：</strong> 一系列互不重叠、按时间先后排列的任务，可以由<strong>同一台机器</strong>依次完成。
+                        <br>• <strong>反链：</strong> 一组两两不可比的任务，即其中任意两个区间都有重叠交集！</li>
+                        <li><strong>(b) Helly 性质 + Dilworth：</strong> 在一维实数轴上，如果一组闭区间两两都有公共交集（构成反链），由一维 Helly 定理（所有左端点的最大值 $\max \text{left}(I_k)$ 必小于等于所有右端点的最小值 $\min \text{right}(I_k)$），这组区间必然存在一个<strong>共同交点 $t$</strong>！既然任意 $t$ 至多被 3 个区间覆盖，那么该偏序集中<strong>最大反链的大小至多为 3</strong>。由 <strong>Dilworth 定理</strong>，最小链覆盖数等于最大反链大小 $\le 3$，即至多只需 3 条链（3 台机器）就能覆盖所有区间！</li>
+                    </ol>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>模拟题 5（Ch 16）：利用整除偏序的莫比乌斯反演推导欧拉函数 $\phi(n)$</span>
+                    <span style="color: var(--accent-cyan);">[点击展开解答]</span>
+                </summary>
+                <div class="faq-body">
+                    <p><strong>题目：</strong> 设 $\phi(n)$ 为欧拉总计函数（$1$ 到 $n$ 中与 $n$ 互素的整数个数）。已知基础恒等式 $n = \sum_{d \mid n} \phi(d)$。请利用<strong>整除偏序集 $(\mathbb{N}, \mid)$ 的莫比乌斯反演公式</strong>推导出 $\phi(n) = n \prod_{p \mid n} \left(1 - \frac{1}{p}\right)$。</p>
+                    <p><strong>解答：</strong></p>
+                    <ol>
+                        <li>在整除偏序集 $P = (\mathbb{N}, \mid)$ 中（$d \le n \iff d \mid n$），定义 $f(d) = \phi(d)$ 与 $g(n) = n$。题目给出：
+                            $$g(n) = \sum_{d \le n} f(d)$$
+                        </li>
+                        <li>直接应用莫比乌斯反演公式：
+                            $$\phi(n) = f(n) = \sum_{d \mid n} g(d)\,\mu_{\mathbb{N}}(d, n) = \sum_{d \mid n} d\,\mu\!\left(\frac{n}{d}\right) = \sum_{k \mid n} \mu(k)\frac{n}{k}$$
+                            （这里令 $k = n/d$，且 $\mu_{\mathbb{N}}(d, n) = \mu_{\mathbb{N}}(1, n/d) = \mu(n/d)$。）
+                        </li>
+                        <li>设 $n = p_1^{e_1} p_2^{e_2} \dots p_r^{e_r}$ 为素因数分解。由于只要 $k$ 含有任何素数的平方因子，$\mu(k) = 0$，因此和式中唯一存活的 $k$ 只是 $\{p_1, p_2, \dots, p_r\}$ 的无平方因子乘积子集 $S \subseteq \{1,\dots,r\}$（此时 $k = \prod_{i\in S} p_i$ 且 $\mu(k) = (-1)^{|S|}$）：
+                            $$\phi(n) = n \sum_{S \subseteq \{1,\dots,r\}} \frac{(-1)^{|S|}}{\prod_{i \in S} p_i} = n \prod_{i=1}^r \left(1 - \frac{1}{p_i}\right)$$
+                            证毕！</li>
+                    </ol>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>模拟题 6（Ch 16）：划分格 $\Pi_5$ 中的特定区间莫比乌斯函数与 Weisner 验证</span>
+                    <span style="color: var(--accent-cyan);">[点击展开解答]</span>
+                </summary>
+                <div class="faq-body">
+                    <p><strong>题目：</strong> 在划分格 $\Pi_5$ 中，设 $P = \{1\}\{2\}\{3\}\{4\}\{5\} = \hat{0}$，且 $Q = \{1, 2, 3\}\{4, 5\}$。</p>
+                    <ol>
+                        <li>(a) 计算 $\mu_{\Pi_5}(P, Q)$ 与 $\mu_{\Pi_5}(Q, \hat{1})$。</li>
+                        <li>(b) 验证以共原子 $a = \{1,2,3,4\}\{5\}$ 代入 Weisner 定理计算 $\mu_{\Pi_5}(\hat{0}, \hat{1}) = 24$ 是否与公式 $(-1)^{5+1}(5-1)!$ 吻合。</li>
+                    </ol>
+                    <p><strong>解答：</strong></p>
+                    <ol>
+                        <li><strong>(a) 区间同构与乘积定理：</strong>
+                            <br>• 考察区间 $[P, Q]$：$Q$ 有两个块 $\{1,2,3\}$（被 $P$ 分为 $r_1 = 3$ 块）与 $\{4,5\}$（被 $P$ 分为 $r_2 = 2$ 块），故 $[P, Q] \cong \Pi_3 \times \Pi_2$。从而：
+                            $$\mu_{\Pi_5}(P, Q) = \mu_{\Pi_3}(\hat{0}, \hat{1}) \cdot \mu_{\Pi_2}(\hat{0}, \hat{1}) = \big((-1)^{4} 2!\big)\cdot\big((-1)^3 1!\big) = (2)(-1) = \mathbf{-2}$$
+                            <br>• 考察区间 $[Q, \hat{1}]$：$\hat{1}$ 有 1 块，被 $Q$ 分为 $2$ 块，故 $[Q, \hat{1}] \cong \Pi_2$，从而 $\mu_{\Pi_5}(Q, \hat{1}) = (-1)^3 1! = \mathbf{-1}$。</li>
+                        <li><strong>(b) Weisner 定理直接验算：</strong> 取 $a = \{1,2,3,4\}\{5\}$。所有满足 $x \wedge a = \hat{0}$ 且 $x \ne \hat{0}$ 的划分 $x$ 必须使 $\{1,2,3,4\}$ 中任意两元素不在同一块内，于是 5 必须恰好与 1, 2, 3, 4 中的某一个合并：共有 4 个这样的划分 $x_1, x_2, x_3, x_4$（各自有 4 个块）。每个 $[x_i, \hat{1}] \cong \Pi_4$，其 $\mu_{\Pi_4}(\hat{0},\hat{1}) = (-1)^{4+1} 3! = -6$。由 Weisner 定理：
+                            $$\mu_{\Pi_5}(\hat{0}, \hat{1}) = -\sum_{i=1}^4 (-6) = \mathbf{+24} = (-1)^{5+1}(5-1)!$$
+                            完全吻合！</li>
+                    </ol>
+                </div>
+            </details>
+
+        </section>
+
+    </main>
+</div>
+
+<script>
+    function setTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem('math184-theme', theme); } catch (e) {}
+        const icon = document.getElementById('theme-toggle-icon');
+        const text = document.getElementById('theme-toggle-text');
+        if (theme === 'dark') {
+            if (icon) icon.textContent = '🌙';
+            if (text) text.textContent = '深色模式';
+        } else {
+            if (icon) icon.textContent = '☀️';
+            if (text) text.textContent = '浅色模式';
+        }
+        typesetNode(document.body);
+    }
+
+    function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        setTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+    function typesetNode(node) {
+        if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise(node ? [node] : undefined).catch(function(){});
+        }
+    }
+
+    // ============ LAB 1: Permutation Grid, Stack Sort, Pattern Detection, Levels ============
+    function setLab1Preset(permStr, patStr) {
+        document.getElementById('lab1-perm').value = permStr;
+        document.getElementById('lab1-pat').value = patStr;
+        runLab1();
+    }
+
+    function findPatternOccurrence(perm, pat) {
+        const n = perm.length;
+        const m = pat.length;
+        function checkTuple(idxs) {
+            const sub = idxs.map(i => perm[i]);
+            for (let a = 0; a < m; a++) {
+                for (let b = a + 1; b < m; b++) {
+                    if ((sub[a] < sub[b]) !== (pat[a] < pat[b])) return false;
+                }
+            }
+            return true;
+        }
+        if (m === 3) {
+            for (let i = 0; i < n; i++)
+                for (let j = i + 1; j < n; j++)
+                    for (let k = j + 1; k < n; k++)
+                        if (checkTuple([i, j, k])) return [i, j, k];
+        } else if (m === 4) {
+            for (let i = 0; i < n; i++)
+                for (let j = i + 1; j < n; j++)
+                    for (let k = j + 1; k < n; k++)
+                        for (let l = k + 1; l < n; l++)
+                            if (checkTuple([i, j, k, l])) return [i, j, k, l];
+        }
+        return null;
+    }
+
+    function simulateStackSort(perm) {
+        const n = perm.length;
+        const stack = [];
+        const out = [];
+        const steps = [];
+        let nextExpected = 1;
+        for (let i = 0; i < n; i++) {
+            const val = perm[i];
+            while (stack.length > 0 && stack[stack.length - 1] < val) {
+                const popped = stack.pop();
+                out.push(popped);
+                steps.push(`Pop ${popped} (栈顶 ${popped} &lt; 新输入 ${val})`);
+                if (popped === nextExpected) nextExpected++;
+            }
+            stack.push(val);
+            steps.push(`Push ${val} → 栈: [${stack.join(', ')}]`);
+        }
+        while (stack.length > 0) {
+            const popped = stack.pop();
+            out.push(popped);
+            steps.push(`Pop ${popped} (输入结束清栈)`);
+        }
+        const sorted = out.every((v, idx) => v === idx + 1);
+        return { sorted, out, steps };
+    }
+
+    function runLab1() {
+        const raw = document.getElementById('lab1-perm').value.trim();
+        const patStr = document.getElementById('lab1-pat').value;
+        const outEl = document.getElementById('lab1-result');
+
+        const nums = raw.split(/[\s,]+/).filter(Boolean).map(Number);
+        const n = nums.length;
+        if (n < 1 || n > 9 || nums.some(x => !Number.isInteger(x))) {
+            outEl.innerHTML = '<span style="color: var(--accent-rose);">请输入 1 到 9 个整数组成的置换（用空格或逗号分隔）。</span>';
+            return;
+        }
+        const sortedCopy = [...nums].sort((a, b) => a - b);
+        for (let i = 0; i < n; i++) {
+            if (sortedCopy[i] !== i + 1) {
+                outEl.innerHTML = `<span style="color: var(--accent-rose);">输入必须是 1 到 ${n} 的全排列（每个数字恰好出现一次）。</span>`;
+                return;
+            }
+        }
+
+        const pat = patStr.split('').map(Number);
+        const occ = findPatternOccurrence(nums, pat);
+
+        // LtR minima & RtL maxima
+        const ltrSet = new Set();
+        let minSoFar = Infinity;
+        for (let i = 0; i < n; i++) {
+            if (nums[i] < minSoFar) {
+                minSoFar = nums[i];
+                ltrSet.add(i);
+            }
+        }
+        const rtlSet = new Set();
+        let maxSoFar = -Infinity;
+        for (let i = n - 1; i >= 0; i--) {
+            if (nums[i] > maxSoFar) {
+                maxSoFar = nums[i];
+                rtlSet.add(i);
+            }
+        }
+
+        // Level decomposition (Thm 14.12)
+        const levels = [];
+        const remaining = nums.map((v, i) => ({ i, v }));
+        while (remaining.length > 0) {
+            const lvl = [];
+            const nextRem = [];
+            let curMin = Infinity;
+            for (const pt of remaining) {
+                if (pt.v < curMin) {
+                    curMin = pt.v;
+                    lvl.push(pt);
+                } else {
+                    nextRem.push(pt);
+                }
+            }
+            levels.push(lvl);
+            remaining.length = 0;
+            remaining.push(...nextRem);
+        }
+
+        // Build SVG Grid
+        const cell = 30;
+        const pad = 28;
+        const gridPx = n * cell;
+        const svgW = gridPx + pad + 14;
+        const svgH = gridPx + pad + 14;
+        let svg = `<svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}">`;
+        svg += `<g transform="translate(${pad}, 8)">`;
+        svg += `<rect x="0" y="0" width="${gridPx}" height="${gridPx}" fill="var(--grid-cell-bg)" stroke="var(--grid-cell-stroke)" stroke-width="1.5"/>`;
+        for (let k = 1; k < n; k++) {
+            svg += `<line x1="${k * cell}" y1="0" x2="${k * cell}" y2="${gridPx}" stroke="var(--grid-cell-stroke)" stroke-width="1.2"/>`;
+            svg += `<line x1="0" y1="${k * cell}" x2="${gridPx}" y2="${k * cell}" stroke="var(--grid-cell-stroke)" stroke-width="1.2"/>`;
+        }
+        for (let k = 0; k < n; k++) {
+            svg += `<text x="${k * cell + cell / 2}" y="${gridPx + 16}" font-size="12" fill="var(--text-muted)" text-anchor="middle" font-family="monospace">${k + 1}</text>`;
+            svg += `<text x="-11" y="${(n - 1 - k) * cell + cell / 2 + 4}" font-size="12" fill="var(--text-muted)" text-anchor="middle" font-family="monospace">${k + 1}</text>`;
+        }
+        const occSet = new Set(occ || []);
+        for (let i = 0; i < n; i++) {
+            const val = nums[i];
+            const cx = i * cell + cell / 2;
+            const cy = (n - val) * cell + cell / 2;
+            const rx = i * cell + 2;
+            const ry = (n - val) * cell + 2;
+            if (occSet.has(i)) {
+                svg += `<rect x="${rx}" y="${ry}" width="${cell - 4}" height="${cell - 4}" fill="rgba(251,191,36,0.22)" stroke="var(--accent-amber)" stroke-width="2.5"/>`;
+            }
+            if (ltrSet.has(i)) {
+                svg += `<rect x="${rx + 3}" y="${ry + 3}" width="${cell - 10}" height="${cell - 10}" fill="none" stroke="var(--accent-rose)" stroke-width="2"/>`;
+            }
+            if (rtlSet.has(i)) {
+                svg += `<circle cx="${cx}" cy="${cy}" r="${cell / 2 - 4}" fill="none" stroke="var(--accent-purple)" stroke-width="2"/>`;
+            }
+            svg += `<text x="${cx}" y="${cy + 5}" font-size="15" font-weight="700" fill="var(--text-heading)" text-anchor="middle">X</text>`;
+        }
+        svg += `</g></svg>`;
+
+        const stackRes = simulateStackSort(nums);
+        const occ231 = findPatternOccurrence(nums, [2, 3, 1]);
+
+        const ltrDesc = [...ltrSet].map(i => `(${i + 1}, ${nums[i]})`).join(', ');
+        const rtlDesc = [...rtlSet].sort((a, b) => a - b).map(i => `(${i + 1}, ${nums[i]})`).join(', ');
+        const lvlDesc = levels.map((lvl, idx) => `第 ${idx + 1} 层: [${lvl.map(p => p.v).join(', ')}]`).join(' &nbsp;|&nbsp; ');
+
+        outEl.innerHTML = `
+            <div style="display:flex; flex-wrap:wrap; gap:1.5rem; align-items:flex-start;">
+                <div>${svg}</div>
+                <div style="flex:1; min-width:260px; font-size:0.93rem;">
+                    <div style="margin-bottom:0.55rem;">
+                        <strong>模式 $\\rho = ${patStr}$ 检测：</strong>
+                        ${occ
+                            ? `<span style="color:var(--accent-amber); font-weight:700;">包含副本！</span> 下标 (${occ.map(i => i + 1).join(', ')}) $\\to$ 值 (${occ.map(i => nums[i]).join(', ')})`
+                            : `<span style="color:var(--accent-emerald); font-weight:700;">完全回避 ${patStr}！</span> ($\\pi \\in S_{${n}}(${patStr})$)`
+                        }
+                    </div>
+                    <div style="margin-bottom:0.55rem;">
+                        <strong>栈排序判定：</strong>
+                        ${stackRes.sorted
+                            ? `<span style="color:var(--accent-emerald); font-weight:700;">可栈排序 ✔</span>（回避 231，最终输出 <code>${stackRes.out.join(' ')}</code>）`
+                            : `<span style="color:var(--accent-rose); font-weight:700;">不可栈排序 ✘</span>（贪心输出 <code>${stackRes.out.join(' ')}</code>；含 231 副本值 (${occ231.map(i => nums[i]).join(', ')})）`
+                        }
+                    </div>
+                    <div style="margin-bottom:0.45rem;"><span style="color:var(--accent-rose); font-weight:600;">■ LtR 极小值：</span> ${ltrDesc}</div>
+                    <div style="margin-bottom:0.45rem;"><span style="color:var(--accent-purple); font-weight:600;">○ RtL 极大值：</span> ${rtlDesc}</div>
+                    <div style="margin-bottom:0.6rem;"><strong>Thm 14.12 极小值分层 (共 ${levels.length} 层 = 最长递增子序列长度)：</strong><br>${lvlDesc}</div>
+                    <details style="background:var(--bg-card-subtle); padding:0.5rem 0.8rem; border-radius:6px; border:1px solid var(--border-light);">
+                        <summary style="cursor:pointer; font-weight:600; font-size:0.86rem;">查看栈操作逐步追踪 (${stackRes.steps.length} 步)</summary>
+                        <div style="margin-top:0.5rem; font-family:monospace; font-size:0.82rem; line-height:1.6;">
+                            ${stackRes.steps.map((s, idx) => `${idx + 1}. ${s}`).join('<br>')}
+                        </div>
+                    </details>
+                </div>
+            </div>
+        `;
+        typesetNode(outEl);
+    }
+
+    // ============ LAB 2: 123 vs 132 Bijection Explorer ============
+    function getPermutations(n) {
+        const res = [];
+        const used = Array(n + 1).fill(false);
+        const cur = [];
+        function bt() {
+            if (cur.length === n) { res.push([...cur]); return; }
+            for (let v = 1; v <= n; v++) {
+                if (!used[v]) {
+                    used[v] = true; cur.push(v); bt(); cur.pop(); used[v] = false;
+                }
+            }
+        }
+        bt();
+        return res;
+    }
+
+    function runLab2() {
+        const n = parseInt(document.getElementById('lab2-n').value, 10) || 3;
+        const outEl = document.getElementById('lab2-result');
+        const perms = getPermutations(n);
+
+        // Group by valid LtR minima sets
+        const mapByS = new Map();
+        for (const p of perms) {
+            let mn = Infinity;
+            const ltrPairs = [];
+            for (let i = 0; i < n; i++) {
+                if (p[i] < mn) {
+                    mn = p[i];
+                    ltrPairs.push(`(${i + 1},${p[i]})`);
+                }
+            }
+            const key = ltrPairs.join(' ');
+            if (!mapByS.has(key)) mapByS.set(key, ltrPairs);
+        }
+
+        const rows = [];
+        for (const [key, pairStrs] of mapByS.entries()) {
+            const fixedPos = new Map();
+            const usedVals = new Set();
+            for (const s of pairStrs) {
+                const m = s.match(/\((\d+),(\d+)\)/);
+                const idx = parseInt(m[1], 10) - 1;
+                const val = parseInt(m[2], 10);
+                fixedPos.set(idx, val);
+                usedVals.add(val);
+            }
+
+            // Build 123-avoiding (Slide 19): non-LtR-minima decreasing
+            const unusedDesc = [];
+            for (let v = n; v >= 1; v--) if (!usedVals.has(v)) unusedDesc.push(v);
+            const p123 = Array(n);
+            let ptr = 0;
+            for (let i = 0; i < n; i++) {
+                p123[i] = fixedPos.has(i) ? fixedPos.get(i) : unusedDesc[ptr++];
+            }
+
+            // Build 132-avoiding (Slide 20): smallest unused > prev LtR min
+            const avail = new Set();
+            for (let v = 1; v <= n; v++) if (!usedVals.has(v)) avail.add(v);
+            const p132 = Array(n);
+            let prevMin = Infinity;
+            for (let i = 0; i < n; i++) {
+                if (fixedPos.has(i)) {
+                    p132[i] = fixedPos.get(i);
+                    prevMin = p132[i];
+                } else {
+                    let chosen = null;
+                    for (let v = prevMin + 1; v <= n; v++) {
+                        if (avail.has(v)) { chosen = v; break; }
+                    }
+                    p132[i] = chosen;
+                    avail.delete(chosen);
+                }
+            }
+
+            rows.push(`<tr><td><code>${key}</code></td><td><code>${p123.join(' ')}</code></td><td><code>${p132.join(' ')}</code></td></tr>`);
+        }
+
+        outEl.innerHTML = `
+            <div style="margin-bottom:0.65rem;">
+                <strong>$n = ${n}$ 共生成 ${rows.length} 个合法 LtR 极小值集合（恰好等于卡特兰数 $C_{${n}} = ${rows.length}$）：</strong>
+            </div>
+            <div class="table-container" style="margin:0; max-height:360px; overflow-y:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>左至右极小值点集 $S$ (位置, 值)</th>
+                            <th>唯一 $123$-avoiding 置换 (非极小值降序)</th>
+                            <th>唯一 $132$-avoiding 置换 (大于前极小值之最小可用)</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rows.join('')}</tbody>
+                </table>
+            </div>
+        `;
+        typesetNode(outEl);
+    }
+
+    // ============ LAB 3: Posets & Mobius Calculator ============
+    function mobiusClassical(k) {
+        if (k === 1) return 1;
+        let cnt = 0;
+        let x = k;
+        for (let p = 2; p * p <= x; p++) {
+            if (x % p === 0) {
+                x = Math.floor(x / p);
+                if (x % p === 0) return 0; // square factor
+                cnt++;
+            }
+        }
+        if (x > 1) cnt++;
+        return (cnt % 2 === 0) ? 1 : -1;
+    }
+
+    function runLab3Divisors() {
+        const m = parseInt(document.getElementById('lab3-m').value, 10);
+        const outEl = document.getElementById('lab3-div-result');
+        if (isNaN(m) || m < 2 || m > 120) {
+            outEl.innerHTML = '<span style="color: var(--accent-rose);">请输入 2 到 120 之间的整数！</span>';
+            return;
+        }
+        const divs = [];
+        for (let d = 1; d <= m; d++) if (m % d === 0) divs.push(d);
+
+        let sum1d = 0;
+        const rows = divs.map(d => {
+            const mu1d = mobiusClassical(d);
+            const mudm = mobiusClassical(Math.floor(m / d));
+            sum1d += mu1d;
+            return `<tr><td><strong>${d}</strong></td><td>${m / d}</td><td><strong>${mu1d}</strong></td><td><strong>${mudm}</strong></td></tr>`;
+        });
+
+        // Level by total prime factors (Omega(d)) = longest chain from 1 to d
+        function omega(x) {
+            let c = 0, t = x;
+            for (let p = 2; p * p <= t; p++) {
+                while (t % p === 0) { c++; t = Math.floor(t / p); }
+            }
+            if (t > 1) c++;
+            return c;
+        }
+        const byLevel = new Map();
+        for (const d of divs) {
+            const lv = omega(d);
+            if (!byLevel.has(lv)) byLevel.set(lv, []);
+            byLevel.get(lv).push(d);
+        }
+        let maxLevelSize = 0;
+        const levelLines = [];
+        for (const lv of [...byLevel.keys()].sort((a, b) => b - a)) {
+            const arr = byLevel.get(lv);
+            if (arr.length > maxLevelSize) maxLevelSize = arr.length;
+            levelLines.push(`秩 ${lv}: [${arr.join(', ')}]`);
+        }
+
+        outEl.innerHTML = `
+            <div style="margin-bottom:0.6rem;">
+                <strong>整除区间 $[1, ${m}]$ 共 ${divs.length} 个因子：</strong>
+                验证 $\\sum_{d \\mid ${m}} \\mu(1, d) = ${sum1d}$ （必定等于 $\\delta(1, ${m}) = 0$ ✔）
+            </div>
+            <div style="margin-bottom:0.75rem; font-size:0.9rem; color:var(--text-muted);">
+                <strong>哈斯分层 (各层均构成反链)：</strong> ${levelLines.join(' &nbsp;|&nbsp; ')}
+                <br>最大对称秩层反链大小 $\\ge ${maxLevelSize}$（由对称链分解知该层恰为最大反链，Dilworth 最小链覆盖数 $= ${maxLevelSize}$）。
+            </div>
+            <div class="table-container" style="margin:0; max-height:260px; overflow-y:auto;">
+                <table>
+                    <thead><tr><th>因子 $d$</th><th>商 $m/d$</th><th>$\\mu(1, d)$</th><th>$\\mu(d, m)$</th></tr></thead>
+                    <tbody>${rows.join('')}</tbody>
+                </table>
+            </div>
+        `;
+        typesetNode(outEl);
+    }
+
+    function factorial(k) {
+        let r = 1;
+        for (let i = 2; i <= k; i++) r *= i;
+        return r;
+    }
+
+    function runLab3Pin() {
+        const raw = document.getElementById('lab3-pin').value.trim();
+        const outEl = document.getElementById('lab3-pin-result');
+        const rs = raw.split(/[\s,]+/).filter(Boolean).map(Number);
+        if (rs.length === 0 || rs.some(r => !Number.isInteger(r) || r < 1 || r > 12)) {
+            outEl.innerHTML = '<span style="color: var(--accent-rose);">请输入 1 到 12 之间的正整数列表（用逗号分隔），例如 3, 2, 1。</span>';
+            return;
+        }
+        const k = rs.length;
+        const rSum = rs.reduce((a, b) => a + b, 0);
+        if (rSum > 15) {
+            outEl.innerHTML = '<span style="color: var(--accent-rose);">为防止整数溢出，块数总和 $r = \\sum r_i$ 请控制在 15 以内。</span>';
+            return;
+        }
+
+        let prod = 1;
+        const factorParts = [];
+        for (const r of rs) {
+            const sign = ((r - 1) % 2 === 0) ? 1 : -1;
+            const val = sign * factorial(r - 1);
+            prod *= val;
+            factorParts.push(`\\mu_{\\Pi_{${r}}}(\\hat{0},\\hat{1}) = ${val}`);
+        }
+        const fullSign = ((rSum - k) % 2 === 0) ? 1 : -1;
+        const bnVal = ((rSum - k) % 2 === 0) ? 1 : -1;
+
+        outEl.innerHTML = `
+            <div style="font-size:0.94rem;">
+                <p style="margin-bottom:0.5rem;">
+                    <strong>区间结构分析：</strong> $Q$ 有 $k = ${k}$ 个块，由 $P$ 拆分为总计 $r = \\sum r_i = ${rSum}$ 个子块，因此区间 $[P, Q]$ 同构于：
+                    $$[P, Q] \\cong ${rs.map(r => `\\Pi_{${r}}`).join(' \\times ')}$$
+                </p>
+                <p style="margin-bottom:0.5rem;">
+                    <strong>各因子莫比乌斯值：</strong> $${factorParts.join(',\\quad ')}$
+                </p>
+                <p style="margin-bottom:0.4rem;">
+                    <strong>乘积公式结果：</strong>
+                    $$\\mu_{\\Pi_n}(P, Q) = (-1)^{${rSum} - ${k}} \\prod_{i=1}^{${k}} (r_i - 1)! = \\mathbf{${prod.toLocaleString()}}$$
+                </p>
+                <p style="margin-bottom:0; color:var(--text-muted); font-size:0.88rem;">
+                    对比布尔格 $B_n$：若仅看大小差 $|T|-|S| = ${rSum} - ${k}$，布尔格莫比乌斯值为 $(-1)^{${rSum}-${k}} = ${bnVal}$。
+                </p>
+            </div>
+        `;
+        typesetNode(outEl);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        let savedTheme = 'dark';
+        try { savedTheme = localStorage.getItem('math184-theme') || 'dark'; } catch (e) {}
+        setTheme(savedTheme);
+        runLab1();
+        runLab2();
+        runLab3Divisors();
+        runLab3Pin();
+
+        document.querySelectorAll('details').forEach(el => {
+            el.addEventListener('toggle', () => {
+                if (el.open) typesetNode(el);
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
